@@ -58,6 +58,8 @@ A product that ships a binary includes a generated third-party notices file in t
 
 Web and Electron (npm deliverables): the build that ships the file generates it, and it is git-ignored, never committed. The web workspace runs `devkit-notices` before the bundler in both its build and its dev server, so the About link works in development too, and CI confirms the built image or package contains the file. A committed copy goes stale on every dependency bump and fails each Dependabot pull request. Reference: `persistent/apps/web/package.json` (D-128).
 
+Windows: the kit's packaging script writes the file into the MSIX and fails when the package lacks it, and the About page opens the bundled copy. Apps do not commit it (D-128).
+
 A `NOTICE` file describes the repo it sits in. A repo generated from another gets its own, not a copy of its parent's (FIX-024).
 
 Android: the notices file is generated at build time per variant into the APK's assets (`third_party_notices.txt`), and the build fails when a module's POM chain names no licence or names one outside the app's allowed list. On AGP 8.13 or later the AboutLibraries Gradle plugin collects the licences (strict mode), with no AboutLibraries runtime library in the APK, and a small task renders its export to the text file. Reference: `persistent/apps/mobile/android-plugin/third-party-notices.gradle`. A repo still held at AGP 8.5.2 (D-095), where AboutLibraries registers no tasks, keeps the hand-written `generate<Variant>ThirdPartyNotices` task in sonarbridge's `android/app/build.gradle.kts` until its AGP upgrade. Proof of a working setup: the module list in the APK equals the variant's runtime classpath.

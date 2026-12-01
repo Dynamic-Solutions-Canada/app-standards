@@ -109,6 +109,7 @@ Shared projects consumed by apps: winui-app-kit, apps-promo, devkit. The rules b
 | LOC-3: Fully localized or English only, with named exemptions | Decided |
 | LOC-13: Text that stays English is listed, not accidental | Decided |
 | LOC-14: German addresses the user as "du" | Decided |
+| LOC-15: Shared terms are the same in every app | Decided |
 
 ## [Logging, diagnostics and privacy disclosure](../standards/logging.md)
 

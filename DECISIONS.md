@@ -985,6 +985,12 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** generation still fails on a package with no usable licence, so the image or package build catches a bad dependency on its pull request. Windows apps follow from winui-app-kit v3.0.0 (decided the same day): the packaging script writes the file into each MSIX from the restores that build used and fails if the package lacks it, and the About page opens that bundled copy instead of a GitHub link, so apps stop committing it as they adopt the kit at their next release. PrintStream keeps its committed files, which are part of its open-core export; that is open for a separate decision.
 - **Reversibility:** cheap; untracking is undone by committing the generated file and restoring the check. **Repos:** PER, SSC, DK, KIT, CMX, HDS, IMD, LL, REP, WSL.
 
+### D-129 Shared translation terms across the family
+`locales`
+- **Decided (2026-12-01):** the family's apps use one term for a shared concept in each language: Spanish "Configuración" for Settings in Windows and web apps (Android-only apps keep "Ajustes"), Japanese "サインイン" for sign in, French "courriel" for email, and German "Infobereich" for the tray. Each app keeps a glossary, and an OS term follows that OS's own translation, checked on a device.
+- **Consequence:** PrintStream and Persistent change "Ajustes" to "Configuración"; Little Launcher and Persistent change ログイン to サインイン; Persistent changes "e-mail" to "courriel"; German tray terms are unified. Persistent gains a glossary. An AI review pass (not a native review, LOC-12) found the splits.
+- **Reversibility:** cheap; catalog edits. **Repos:** PS, PER, LL, CMX, WSL, KIT.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

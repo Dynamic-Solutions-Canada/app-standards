@@ -207,3 +207,20 @@ Every localized app states in writing which catalogs are AI-drafted and which ha
 - **Why:** One product family should speak to a German user one way; a mix of "du" and "Sie" across apps, or within one, reads as careless.
 
 German interface text, listing text, hero text and release notes use informal "du" and its forms, including imperatives ("Wähle eine Aktion", not "Wählen Sie eine Aktion"). Product names and quoted Windows terms stay as Windows writes them.
+
+### LOC-15: Shared terms are the same in every app
+
+- **Status:** Decided (D-129). Converting (2026-12-01: fixes from the AI review pass are being applied app by app)
+- **Applies to:** Windows, Web, Android, Kit
+- **Why:** A user who runs two of the family's apps should not see two words for the same thing. An AI review of every catalog (2026-12-01) found the same English term translated differently between apps, and within an app that had no glossary.
+
+Each app keeps a glossary (usually `docs/localization.md`) and these family-wide terms win over any per-app choice:
+
+| English | Language | Term | Note |
+| --- | --- | --- | --- |
+| Settings | es-ES | Configuración | Windows and web apps; Android-only apps say "Ajustes", as Android does |
+| Sign in | ja-JP | サインイン | Not ログイン |
+| Email | fr-FR | courriel | The French catalog also serves fr-CA |
+| Tray (notification area) | de-DE | Infobereich | Windows' term; not "Tray" or "Taskleiste" |
+
+An OS term follows that OS's own translation (Windows on Windows and the web, Android on Android), checked on a device rather than from memory.

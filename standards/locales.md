@@ -219,7 +219,7 @@ Each app keeps a glossary (usually `docs/localization.md`) and these family-wide
 | English | Language | Term | Note |
 | --- | --- | --- | --- |
 | Settings | es-ES | Configuración | Windows and web apps; Android-only apps say "Ajustes", as Android does |
-| Sign in | ja-JP | サインイン | Not ログイン |
+| Sign in | ja-JP | サインイン | Windows and web apps; Android-only apps say ログイン, as Android does |
 | Email | fr-FR | courriel | The French catalog also serves fr-CA |
 | Tray (notification area) | de-DE | Infobereich | Windows' term; not "Tray" or "Taskleiste" |
 

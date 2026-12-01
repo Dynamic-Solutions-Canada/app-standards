@@ -987,7 +987,7 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 
 ### D-129 Shared translation terms across the family
 `locales`
-- **Decided (2026-12-01):** the family's apps use one term for a shared concept in each language: Spanish "Configuración" for Settings in Windows and web apps (Android-only apps keep "Ajustes"), Japanese "サインイン" for sign in, French "courriel" for email, and German "Infobereich" for the tray. Each app keeps a glossary, and an OS term follows that OS's own translation, checked on a device.
+- **Decided (2026-12-01):** the family's apps use one term for a shared concept in each language: Spanish "Configuración" for Settings in Windows and web apps (Android-only apps keep "Ajustes"), Japanese "サインイン" for sign in (Android-only apps keep ログイン, which AOSP uses throughout), French "courriel" for email, and German "Infobereich" for the tray. Each app keeps a glossary, and an OS term follows that OS's own translation, checked on a device.
 - **Consequence:** PrintStream and Persistent change "Ajustes" to "Configuración"; Little Launcher and Persistent change ログイン to サインイン; Persistent changes "e-mail" to "courriel"; German tray terms are unified. Persistent gains a glossary. An AI review pass (not a native review, LOC-12) found the splits.
 - **Reversibility:** cheap; catalog edits. **Repos:** PS, PER, LL, CMX, WSL, KIT.
 

@@ -229,7 +229,7 @@ No entry is open. D-113 to D-116, raised by the containers and reverse-proxy rul
 
 ### D-114 Where server health problems are reported
 `containers` `logging`
-- **Decided (2026-11-18):** (a), push notifications through ntfy.
+- **Decided (2026-11-18; amended 2026-12-01):** push notifications to the maintainer's phone through the Home Assistant companion app, sent by an Uptime Kuma monitor that runs at home, off the servers it watches. It checks each site from outside, certificate expiry, and heartbeats from scheduled jobs. ntfy was the original choice; an alert path hosted on the monitored server would go silent in the outage it should report.
 - **Question:** how does the maintainer hear about an unhealthy container, a failed certificate renewal or a stopped deploy?
 - **Options:** (a) push notifications through the ntfy service already run for phonelock; (b) email; (c) nothing [today].
 - **Recommend:** (a). Reason: it is already on the server and reaches a phone without a new account.

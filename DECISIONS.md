@@ -997,6 +997,12 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** apps-promo v2.2.1 carries the 12 catalog commits made since v2.2.0. The apps-promo README, `AGENTS.md` and `release` skill stop treating catalog-only changes as unreleased. Each app's release skill adds the bump before its bump commit, and a new major is still taken together with the edits it needs (KIT-6).
 - **Reversibility:** cheap; a release-procedure step. **Repos:** PROMO, HDS, WSL, LL, REP, IMD, PER, CMX.
 
+### D-131 Desktop app session worktrees
+`ai-docs` `repo-layout`
+- **Decided (2026-12-03):** `.claude/worktrees/<name>/` is accepted as a second worktree location beside `.worktrees/<name>/` (D-032). The Claude desktop app creates its session worktrees there, and for sessions running in WSL it cannot be moved: the app's Worktree location setting is not read by WSL sessions, the `worktree.location` setting covers SSH sessions only, a symlinked `.claude/worktrees` makes creation fail, and the `WorktreeCreate` hook is not documented to run for desktop sessions. Worktrees an agent creates itself stay in `.worktrees/`.
+- **Consequence:** the shared ignore block (HYG-6) gains `/.claude/worktrees/`, in winui-app-kit's `build/shared.gitignore` and in every repo's copy, and every repo excludes `.claude/worktrees/` from its Docker build context and its lint, format, test and file-watcher settings, as it does `.worktrees/`. devkit's Vite watch exclusion and test discovery cover it, and winui-app-kit's `scripts/format` skips it. The Windows apps pin older kit releases (v2.8.0 and v2.10.2) whose block check would reject a changed block, so each carries `/.claude/worktrees/` as a project rule until it adopts a kit release with the new block, then drops it. printstream-home-assistant gets it from printstream's export template on its next generation. Found in Persistent, where a desktop session's worktree showed as an untracked folder and was not skipped by lint or format. Rolled out to every in-scope repo on 2026-12-03.
+- **Reversibility:** cheap; ignore and exclude entries. **Repos:** all.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

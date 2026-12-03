@@ -110,13 +110,14 @@ Every repo has a `.gitignore` in three parts, in this order. The shared block co
 | `.env`, `.env.*`, with `!.env*.example` | Environment files, keeping the examples |
 | `tmp/`, `.backups/` | Scratch and local backups |
 | `/.worktrees/` | Nested git worktrees, which live in `.worktrees/<name>/` (D-032) |
+| `/.claude/worktrees/` | Session worktrees the Claude desktop app creates, which it always puts in `.claude/worktrees/<name>/` (D-131) |
 | `*.pfx`, `*.cer`, `*.der`, `*.keystore`, `*.jks` | Signing material, as a backstop |
 | `local.properties` | Android SDK path |
 | Editor and OS files | `.vs/`, `.idea/`, `.DS_Store`, `Thumbs.db` |
 
 The Visual Studio template's `[Rr]elease/` rule also matches `.agents/skills/release/`, the standard `release` skill (AI-7, REL-8). A Windows repo that has the skill re-includes it in its project rules with `!/.agents/skills/release/`, and checks it with `git check-ignore`. Reference: winui-app-kit's `.gitignore`.
 
-Worktrees are created inside the main checkout at `.worktrees/<name>/`. That location is stated once in the maintainer's user-level rules, not in a project file (D-032, FIX-041), and besides ignoring it in git, each repo excludes the folder from its Docker build context and from its lint, format, test and file-watcher settings.
+Worktrees are created inside the main checkout at `.worktrees/<name>/`. That location is stated once in the maintainer's user-level rules, not in a project file (D-032, FIX-041). The Claude desktop app puts its own session worktrees in `.claude/worktrees/<name>/` and cannot be pointed elsewhere for WSL sessions, so that is a second, accepted location (D-131). Besides ignoring both in git, each repo excludes both folders from its Docker build context and from its lint, format, test and file-watcher settings.
 
 Directory rules end with a slash. A rule copied from another repo is checked for that repo's names before it is committed, and lines that match nothing are removed. What counts as a secret and where one may live are in [security.md](security.md); which agent folders are tracked is in [ai-docs.md](ai-docs.md).
 

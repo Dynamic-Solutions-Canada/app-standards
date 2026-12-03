@@ -132,7 +132,7 @@ One shared post-release skill, delivered as AI-9 in [ai-docs.md](ai-docs.md) des
 | Step | When |
 | --- | --- |
 | Verify the Release, the store submission and the update path on an installed copy | Every release |
-| Refresh the promo catalog (see [promo.md](promo.md)) | When the listing name, blurb or icon changed, or the app is newly listed |
+| Refresh the promo catalog and tag an apps-promo patch release (see PROMO-3 and PROMO-5 in [promo.md](promo.md)) | When the listing name, blurb or icon changed, or the app is newly listed |
 | Update the product's website page and screenshots | When features, the minimum OS version, price or screenshots changed |
 | Run exports to mirrors and satellites (REL-10) | Products that have them |
 | Bump kit pins in consumers (REL-11) | After a kit release |
@@ -156,7 +156,7 @@ A satellite is developed in its parent and published as a generated snapshot who
 - **Reference:** `devkit` tags and the tag pin in `persistent/package.json`
 - **Why:** A bare commit pin says nothing about what changed, and six consumers currently sit on four different apps-promo commits.
 
-Every kit release is an annotated `vX.Y.Z` tag with a Release created by CI and notes per REL-6. Consumers pin the tag, by npm git reference or by a submodule checked out at the tag. After a kit release, the pin bump is opened in each consumer as its own change; how far a consumer may fall behind, and the bump commit's subject, are KIT-6 in [shared-kits.md](shared-kits.md). Data that shipped apps fetch at runtime (the promo catalog) is not versioned this way; see [promo.md](promo.md). When to use each kit is in [shared-kits.md](shared-kits.md).
+Every kit release is an annotated `vX.Y.Z` tag with a Release created by CI and notes per REL-6. Consumers pin the tag, by npm git reference or by a submodule checked out at the tag. After a kit release, the pin bump is opened in each consumer as its own change; how far a consumer may fall behind, and the bump commit's subject, are KIT-6 in [shared-kits.md](shared-kits.md). The promo catalog is also fetched by shipped apps at runtime, but each catalog change is still released as an apps-promo patch tag so the copy bundled in each app stays current; see PROMO-3 in [promo.md](promo.md). When to use each kit is in [shared-kits.md](shared-kits.md).
 
 ### REL-12: Release checklist per stack
 
@@ -178,7 +178,7 @@ Additions per stack:
 
 | Stack | Additions |
 | --- | --- |
-| Windows | Version in `Directory.Build.props`. CI builds x64 and ARM64 and prepares the Store upload; the Store "What's new" text is the notes file. Assets follow [distribution.md](distribution.md). Post-release: promo catalog, website page, and submodule bumps only when kit or promo code changed |
+| Windows | Version in `Directory.Build.props`. CI builds x64 and ARM64 and prepares the Store upload; the Store "What's new" text is the notes file. Assets follow [distribution.md](distribution.md). Before the bump commit: apps-promo pinned to its newest tag in the same major (PROMO-3). Post-release: promo catalog, website page, and winui-app-kit bumps when kit code changed |
 | Web | Version in the root `package.json`, mirrored to workspaces and checked. Deploy staging, then production, with the deploy script; tag the deployed commit (REL-4). Companion apps follow the Windows or Android list on their own lane tag. Post-release: exports and mirrors |
 | Android | No file to bump for new apps; the tag is the version (REL-1). CI runs unit tests, builds the bundle, uploads to Play with the notes for each listing locale (REL-6; text over the store's limit fails the run), then attaches the Play-signed APK. Post-release: track status check, website and promo |
 | HA | Bump `manifest.json` in the parent. Run the parent's tests, then the export. Pushing the export creates the tag and Release (REL-10) |

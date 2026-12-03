@@ -991,6 +991,12 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** PrintStream and Persistent change "Ajustes" to "Configuración"; Little Launcher and Persistent change ログイン to サインイン; Persistent changes "e-mail" to "courriel"; German tray terms are unified. Persistent gains a glossary. An AI review pass (not a native review, LOC-12) found the splits.
 - **Reversibility:** cheap; catalog edits. **Repos:** PS, PER, LL, CMX, WSL, KIT.
 
+### D-130 Every app release takes the newest apps-promo tag
+`promo` `shared-kits` `releases`
+- **Decided (2026-12-03):** every release of an app that includes apps-promo bumps its pin to the newest apps-promo tag in the same major version, even when only the catalog changed, so the catalog bundled with the app lists every app that existed when it shipped. Every catalog change is released as an apps-promo patch tag so the newest tag carries it. This amends PROMO-3, which said a catalog-only change needs no bump and is never released. The live catalog already reaches installed apps when the page opens; the bundled copy is what a first visit shows offline or while GitHub is unreachable, and on a first online visit it showed briefly before the live one (Little Launcher, pinned at v2.2.0, showed four apps and then seven).
+- **Consequence:** apps-promo v2.2.1 carries the 12 catalog commits made since v2.2.0. The apps-promo README, `AGENTS.md` and `release` skill stop treating catalog-only changes as unreleased. Each app's release skill adds the bump before its bump commit, and a new major is still taken together with the edits it needs (KIT-6).
+- **Reversibility:** cheap; a release-procedure step. **Repos:** PROMO, HDS, WSL, LL, REP, IMD, PER, CMX.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

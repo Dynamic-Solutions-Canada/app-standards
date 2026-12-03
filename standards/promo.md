@@ -41,12 +41,15 @@ The pre-rename URL (`technicallyreal-promo` under the personal account) is not u
 
 ### PROMO-3: Pin policy
 
-- **Status:** Decided (D-005). Existing (7 of 7 consumers pin a tag, across three tags, rechecked 2026-11-25)
+- **Status:** Decided (D-005, amended by D-130). Existing (7 of 7 consumers pin a tag, across three tags, rechecked 2026-11-25); the bump on every release is Proposed
 - **Applies to:** Windows, Kit
 - **Reference:** none yet; devkit's tag pins are the model (see KIT-6)
-- **Why:** The catalog reaches shipped apps at runtime without a bump, so pins only matter for page code. Left alone they scatter, and a fix such as the localization hook then exists in one app and is re-implemented in three.
+- **Why:** Installed apps fetch the live catalog when the page opens, but the catalog bundled with the app is what a first visit shows offline, or while GitHub is unreachable, so it should list every app that existed when the app shipped. Left alone, pins scatter, and a fix such as the localization hook then exists in one app and is re-implemented in three.
 
-Pin policy for every kit is KIT-6 in [shared-kits.md](shared-kits.md) (tagged releases, every consumer on the same tag, the wording of the bump commit) and is not restated here. Two points are specific to apps-promo: a consumer bumps its pin when the page's code changes (layout, localization, fetch logic), in its next release at the latest, and a catalog-only change needs no bump, because the catalog reaches shipped apps at runtime.
+Pin policy for every kit is KIT-6 in [shared-kits.md](shared-kits.md) (tagged releases, every consumer on the same tag, the wording of the bump commit) and is not restated here. Two points are specific to apps-promo (D-130):
+
+- Every release of an app that includes apps-promo, Windows or web, first bumps its pin to the newest apps-promo tag in the same major version, whether or not the page's code changed. A new major is taken together with the edits it requires (KIT-6).
+- Every catalog change (`ids.json`, `Assets/PromotedApps/`) is released as an apps-promo patch tag once it lands, so the newest tag always carries the current catalog.
 
 ### PROMO-4: Placement in navigation
 
@@ -68,7 +71,7 @@ The page is a footer item of the settings window's `NavigationView`, directly ab
 - An entry has a stable `appId` that never changes when a product is renamed, one link per platform the product ships on, and appears exactly once in `appOrder`, which is alphabetical by display name, ignoring case. A renamed product keeps its `appId` (DisplaySwitchr is still `hub-display-switch`).
 - The display name is the product's canonical name (D-012, see [branding.md](branding.md)); the catalog still shows "ImmichDrive".
 - Icons are 256 px, supplied through `iconUrl`, not the Store's 50 px logo (D-070, see [assets.md](assets.md)).
-- Adding or updating the entry and running `scripts/refresh-catalog.ps1` is a step of every release (D-063, see [releases.md](releases.md)). No release procedure includes it today.
+- Adding or updating the entry and running `scripts/refresh-catalog.ps1` is a step of every release (D-063, see [releases.md](releases.md)), followed by an apps-promo patch tag (PROMO-3, D-130). No release procedure includes it today.
 
 ### PROMO-6: The manifest URL is a permanent identifier
 

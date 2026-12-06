@@ -122,7 +122,7 @@ Notes approval and the go-ahead for the commit, tag and push may come from the m
 
 ### REL-9: Post-release steps are part of the release
 
-- **Status:** Decided (D-063). Proposed (no releasing repo names the website or promo catalog step; printstream names its exports)
+- **Status:** Decided (D-063, D-133). Proposed (no releasing repo names the website or promo catalog step; printstream names its exports); D-133 puts the website step in every app's `release` skill on 2026-12-06
 - **Applies to:** all
 - **Reference:** `printstream/.agents/skills/release/SKILL.md` for a procedure that names every downstream step; `scripts/refresh-catalog.ps1` in apps-promo, documented in its README, for the catalog refresh
 - **Why:** The website and the promo catalog are updated by hand outside every release document today, so they go stale without anyone deciding to leave them.
@@ -139,6 +139,8 @@ One shared post-release skill, delivered as AI-9 in [ai-docs.md](ai-docs.md) des
 | Record the accepted store submission | Store apps |
 
 Website and catalog mechanics are documented by their own repos; this rule only makes the steps part of every release.
+
+**The website step is done, not handed off (D-133).** Until the shared post-release skill exists, each app's `release` skill carries the step itself, and the agent running the release does it without being asked: after the tag, it compares the app's product page and privacy policy in `dynamic-solutions-website` (`<slug>.php`, `privacy/<slug>.php`, `images/<slug>/`) with the release (its notes, the listing's tagline and short description, the store screenshots, and anything the app newly stores, sends or listens for), updates whatever no longer matches, and commits, pushes and deploys it as that repo's `AGENTS.md` ("Deploying") describes, then checks the live page. A privacy change goes live before the store submission is submitted. When nothing needs changing, the release report says so. The website repo's own rules (PHP 7.4 lint, local preview, no moved policy URLs) apply.
 
 ### REL-10: Satellite repos release from the parent's export
 

@@ -1009,6 +1009,12 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** README-2 gains the main image and the supporting row. Each app's README replaces its first screenshot with the hero or feature graphic and drops a screenshot the hero already shows; displayswitchr moves its Home Assistant feature image into the row.
 - **Reversibility:** cheap; README markup only. **Repos:** HDS, WSL, LL, REP, IMD, CMX, PER, PL, SNB.
 
+### D-133 The release updates the website itself
+`releases` `website`
+- **Decided (2026-12-06):** every app's `release` skill includes the website step, and the agent running the release does it without being reminded: it checks the app's product page and privacy policy against the release, updates and deploys whatever no longer matches, checks the live page, and reports what changed or that nothing needed to. A privacy change goes live before the store submission is submitted.
+- **Consequence:** REL-9 gains the rule. Each releasing repo's `release` skill replaces "post-release steps go to the maintainer" with the website step; the website repo's `AGENTS.md` documents deploying (push, then pull on the host). The promo catalog step stays with the maintainer until the shared post-release skill (AI-9) exists.
+- **Reversibility:** cheap; a skill step. **Repos:** HDS, WSL, LL, REP, IMD, CMX, PER, PS, PL, SNB, website.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

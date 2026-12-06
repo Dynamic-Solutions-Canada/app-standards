@@ -1003,6 +1003,12 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** the shared ignore block (HYG-6) gains `/.claude/worktrees/`, in winui-app-kit's `build/shared.gitignore` and in every repo's copy, and every repo excludes `.claude/worktrees/` from its Docker build context and its lint, format, test and file-watcher settings, as it does `.worktrees/`. devkit's Vite watch exclusion and test discovery cover it, and winui-app-kit's `scripts/format` skips it. The Windows apps pin older kit releases (v2.8.0 and v2.10.2) whose block check would reject a changed block, so each carries `/.claude/worktrees/` as a project rule until it adopts a kit release with the new block, then drops it. printstream-home-assistant gets it from printstream's export template on its next generation. Found in Persistent, where a desktop session's worktree showed as an untracked folder and was not skipped by lint or format. Rolled out to every in-scope repo on 2026-12-03.
 - **Reversibility:** cheap; ignore and exclude entries. **Repos:** all.
 
+### D-132 The README's main image is the store's main promotional image
+`readme` `store-listings` `assets`
+- **Decided (2026-12-06):** every product README shows its store listing's main promotional image as its main image, straight after the badges: the Microsoft Store hero (D-123) for Windows apps, in en-US, and the Google Play feature graphic for Android-only apps. Up to three supporting images (screenshots or single-feature images) follow in one row, without repeating what the main image shows, and no header image sits elsewhere in the README.
+- **Consequence:** README-2 gains the main image and the supporting row. Each app's README replaces its first screenshot with the hero or feature graphic and drops a screenshot the hero already shows; displayswitchr moves its Home Assistant feature image into the row.
+- **Reversibility:** cheap; README markup only. **Repos:** HDS, WSL, LL, REP, IMD, CMX, PER, PL, SNB.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

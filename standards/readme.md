@@ -37,11 +37,15 @@ Use these exact headings, so the same section can be found in every repo. Today 
 
 ### README-2: Centred header
 
-- **Status:** Decided (D-034). Existing (5 of 11: little-launcher, repilot, immich-drive, persistent, store-sign-controller)
+- **Status:** Decided (D-034, D-132). Existing (5 of 11: little-launcher, repilot, immich-drive, persistent, store-sign-controller); the main image (D-132) is new on 2026-12-06
 - **Applies to:** Windows, Web, Android
-- **Reference:** `repilot/README.md` lines 1 to 31
+- **Reference:** `repilot/README.md` lines 1 to 31; `displayswitchr/README.md` for the main image
 
-A centred HTML block with: the app icon (one size, from the repo's asset folder; see [assets.md](assets.md)), `<h1>` with the product name, a one-sentence tagline, the store badges or primary call to action, and up to three screenshots. The product name (D-012) and tagline must match the store listing (see [store-listings.md](store-listings.md)).
+A centred HTML block with: the app icon (one size, from the repo's asset folder; see [assets.md](assets.md)), `<h1>` with the product name, a one-sentence tagline, the store badges or primary call to action, the main image, and up to three supporting images. The product name (D-012) and tagline must match the store listing (see [store-listings.md](store-listings.md)).
+
+- **Main image (D-132):** the store listing's main promotional image, the same file the listing uses, so the README and the store make the same first impression. For a Microsoft Store app it is the generated hero, the listing's first screenshot (D-123), in en-US: `store-assets/microsoft/screenshots/en-US/00-hero-dark.png` (or `store-assets/microsoft/screenshots/00-hero-dark.png` where the hero is not localized). For an Android-only app it is the Google Play feature graphic, `store-assets/play/feature-graphic.png`. An app with both uses its Microsoft Store hero. It comes straight after the badges, wider than the supporting images (about 760 px), with the same alt text the store-assets manifest gives it.
+- **Supporting images:** a single row of up to three, each about 250 px wide, under the main image: screenshots, or a feature image that markets one feature (a panel with a headline beside real UI, kept beside the docs it illustrates). They don't repeat what the main image already shows, so a hero built from the tray flyout is not followed by the same flyout screenshot. Every image in the header sits in this block; a feature image is not placed further down the README on its own.
+- **No store image yet:** an app without a hero or feature graphic keeps up to three screenshots in the row and gains the main image when its listing does.
 
 ### README-3: Official store badges
 

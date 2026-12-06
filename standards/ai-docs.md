@@ -190,7 +190,7 @@ Repos are worked on from WSL and Linux, where git checks symlinks out correctly.
 
 A skill that is the same in every repo (`desktop`, the generic `commit`, the post-release steps in D-063) is installed once at user level, in `~/.agents/skills/` with `~/.claude/skills` linked to it the same way as AI-8. A repo that must work in cloud sessions keeps a copy, checked against the shared original for drift. A repo that opts into the `external/standards` submodule may symlink from it instead.
 
-A project skill with the same name as a shared one says in its first line what it adds, for example persistent's data-isolation review in `commit`. Claude Code loads a personal skill in place of a project skill with the same name (its docs: "personal over project"), so the project version never runs on its own. Each shared skill therefore starts by reading the repo's `.agents/skills/<name>/SKILL.md`, or `.claude/skills/<name>/SKILL.md`, and following it when it exists, as the shared `commit` does. Verified 2026-12-06 in persistent, where only the shared `commit` was listed.
+A project skill with the same name as a shared one says in its first line what it adds, for example persistent's data-isolation review in `commit`. Claude Code loads a personal skill in place of a project skill with the same name (its docs: "personal over project"), so the project version never runs on its own. A shared skill that a repo may extend therefore starts by reading the repo's `.agents/skills/<name>/SKILL.md`, or `.claude/skills/<name>/SKILL.md`, and following it when it exists, as the shared `commit` does. Verified 2026-12-06 in persistent, where only the shared `commit` was listed.
 
 ### AI-10: No `.codex/`; `.claude/` holds only what Claude Code requires
 

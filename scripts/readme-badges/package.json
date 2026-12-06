@@ -1,0 +1,13 @@
+{
+  "name": "readme-badges",
+  "private": true,
+  "type": "module",
+  "description": "Draws the shared README badges in assets/readme-badges/ (README-3).",
+  "scripts": {
+    "draw": "node draw.mjs",
+    "check": "node draw.mjs --check"
+  },
+  "dependencies": {
+    "opentype.js": "2.0.0"
+  }
+}

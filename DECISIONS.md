@@ -1015,6 +1015,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** REL-9 gains the rule. Each releasing repo's `release` skill replaces "post-release steps go to the maintainer" with the website step; the website repo's `AGENTS.md` documents deploying (push, then pull on the host). The promo catalog step stays with the maintainer until the shared post-release skill (AI-9) exists.
 - **Reversibility:** cheap; a skill step. **Repos:** HDS, WSL, LL, REP, IMD, CMX, PER, PS, PL, SNB, website.
 
+### D-134 One badge set for store and direct downloads
+`readme` `assets`
+- **Decided (2026-12-06):** README headers keep the official Microsoft Store and Google Play badges and use a shared set, drawn in this repo, for every other way to get an app: Linux, the web app and GitHub Releases. The shared badges copy the Microsoft Store badge's shape and are copied into each app; up to three badges share one row, stores first; with four or more, stores take the first row and the shared badges the second; all show at one visible height.
+- **Consequence:** README-3 gains the shared badges, the layout and the one-line link markup; ASSET-10 allows the copied badges in `assets/badges/`. This repo gains `assets/readme-badges/` and `scripts/readme-badges/`. PER replaces its shields.io Linux and web badges (done with this decision). LL and PL link GitHub Releases without a badge and gain `github.svg`. Every README with a store badge (HDS, WSL, LL, REP, IMD, CMX, SNB) puts its links on one line; SNB's Play badge goes from 80 to 83 px and PS's Microsoft Store badge from 54 to 56. PS, GIU and SSC gain `web.svg` only where their README links a hosted app (none checked yet).
+- **Reversibility:** cheap; README markup and three SVG files. **Repos:** PER, HDS, WSL, LL, REP, IMD, CMX, SNB, PL, PS, GIU, SSC.
+- **Note:** numbered while another session had uncommitted standards edits; recheck the number at merge.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

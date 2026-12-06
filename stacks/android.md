@@ -163,7 +163,7 @@ Native Android apps and Android shells of web products. The rules below apply to
 | --- | --- |
 | README-1: Product README section order | Decided |
 | README-2: Centred header | Decided |
-| README-3: Official store badges | Existing |
+| README-3: Store badges and download badges | Decided |
 | README-4: Developers section links out | Decided |
 | README-5: License section last | Decided |
 | README-6: No changelog or feature inventory | Proposed |

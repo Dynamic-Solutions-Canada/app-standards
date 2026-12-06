@@ -4,3 +4,10 @@ audit/
 # Per-machine Claude Code settings (permission rules)
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+
+# Dependencies of scripts/readme-badges (npm ci there to run it)
+node_modules/
+
+# Worktrees inside the checkout (D-131)
+.worktrees/
+.claude/worktrees/

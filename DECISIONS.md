@@ -1028,6 +1028,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** TRAY-11 is added. winui-app-kit gains `GlobalShortcuts`, `Shortcut` and `ShortcutRecorder` with shared labels in all seven languages. DisplaySwitchr adopts them for per-setup and next/previous shortcuts; ChatMixr replaces its own `MixShortcuts`, `Shortcut` and recorder with the kit's at its next kit bump (its saved shortcuts load unchanged).
 - **Reversibility:** cheap for an app (a setting that starts off); a kit API once released. **Repos:** KIT, HDS, CMX.
 
+### D-136 Home Assistant control: one shared ESPHome module and a port block
+`tray` `shared-kits` `distribution`
+- **Decided (2026-12-06):** apps that let Home Assistant control them do it as an ESPHome device through one winui-app-kit module (protocol, Noise encryption, mDNS, pairing, the Public-network check and the aioesphomeapi interop test), each app keeping its own entities (TRAY-12). Each app prefers a fixed port from the block 6720 to 6729, saves the port it gets, and falls back to one Windows picks instead of failing; none prefers ESPHome's 6053. displayswitchr 6720, tray-control-for-wsl 6721, chatmixr 6722.
+- **Rejected:** one shared add-on or service that every app registers with. The Store cannot require another app, a framework package cannot run a resident service, and it would mix several apps' entities into one Home Assistant device under one key, so one bad update would break every app.
+- **Consequence:** TRAY-12 is added. winui-app-kit gains the module (3.2.0, in progress). displayswitchr moves to it and off 6053 in one change, with a release note that a device added by hand in Home Assistant needs its port edited once. tray-control-for-wsl and chatmixr adopt it. Each app's firewall rule covers the block and Windows' dynamic range.
+- **Reversibility:** a kit API once released; a port can change later without losing anyone, because the saved port and rediscovery carry installs across. **Repos:** KIT, HDS, WSL, CMX.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

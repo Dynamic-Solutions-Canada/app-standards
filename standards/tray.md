@@ -159,3 +159,28 @@ An app that offers global keyboard shortcuts uses the kit's `GlobalShortcuts`, `
 - **Saved as `{Modifiers, Key}`** in `settings.json`. Where a default can change (one that follows a list position), save null for "the default" and `{0, 0}` for "removed", so the two stay apart.
 - **Taken is said, not hidden.** When another app holds a combination, the Settings page says so beside it, and the log names it.
 - **A press acts like the same action from the tray,** including the on-screen popup, and is logged with its own reason.
+
+### TRAY-12: Home Assistant control over the ESPHome API
+
+- **Status:** Decided (D-136). Existing (1 of 6: displayswitchr, with its own copy of the code on port 6053). The shared module is in progress for winui-app-kit 3.2.0; displayswitchr moves to it and to port 6720 in one change, then tray-control-for-wsl and chatmixr adopt it
+- **Applies to:** Windows
+- **Reference:** `displayswitchr/docs/home-assistant.md` for the user's side; `displayswitchr/HubDisplaySwitch/Services/HomeAssistant/HomeAssistantBridge.cs` for an app's entities and policy, until the kit module is released
+- **Why:** Home Assistant's built-in ESPHome integration finds and controls a device with no add-on or broker, but several of our apps can run on one PC, and each must get its own port without colliding with each other or with other tools that copy ESPHome.
+
+An app that lets Home Assistant control it presents the PC as an ESPHome device through the kit's shared module, never its own copy of the protocol, encryption or discovery code. Each app keeps only its own entities and the rules for acting on them.
+
+- **Off by default.** A Settings switch turns it on; nothing listens or is announced while it is off. The card shows the encryption key to copy, a New key action, whether Home Assistant is connected, "Listening on port N", and a warning while a network Home Assistant could use is Public.
+- **Encrypted, with a stored key.** Every connection uses ESPHome's Noise encryption. The key and the device id are kept in the protected store (SEC-1), never in `settings.json`, so they survive Reset and are not copied to another PC. The device id never changes, because Home Assistant keys the device on it.
+- **Entity names are fixed English** and never translated, because Home Assistant builds each entity's unique id from its name. Entity keys come from something stable (a fixed constant, or a distro's or setup's own id), never a list position.
+- **One preferred port per app, from the family's block below.** On first start the app tries its preferred port; if another program has it, the app lets Windows pick a free one. Either way it saves the port it got, reuses it on later starts, and picks and saves a new one only if that port is taken, then announces the change over mDNS. Home Assistant follows a discovered device to its new port by itself; a device added by hand needs the new port typed in, which is why the card shows it. The app never stops with "port in use". It listens with exclusive address use, so no other program can share the port.
+- **No app prefers 6053,** ESPHome's own default, or a neighbour such as 6054: other PC tools that copy ESPHome take those.
+- **The firewall rule is in the package.** The MSIX manifest's `desktop2:FirewallRules` allows inbound TCP for the app's own executable only, on private and domain networks only, for the family's block and Windows' dynamic range 49152 to 65535 (where a fallback port lands), so Windows never prompts and the port stays closed on Public networks.
+
+| Port | App |
+| --- | --- |
+| 6720 | displayswitchr |
+| 6721 | tray-control-for-wsl |
+| 6722 | chatmixr |
+| 6723 to 6729 | Unassigned: the next app takes the lowest free one and adds it here in the same change |
+
+The block 6720 to 6729 sits inside 6717 to 6766, which IANA listed as unassigned when it was chosen (2026-12-06). A port here is a preference, not a permanent identifier, so it is not in the BRAND-10 registry: an app that changes it loses nothing, because the saved port and Home Assistant's rediscovery carry installs across.

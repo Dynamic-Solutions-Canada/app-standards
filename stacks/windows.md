@@ -309,6 +309,8 @@ WinUI tray and desktop apps, including Windows desktop hosts inside web monorepo
 | TRAY-8: Closing a window never exits | Existing |
 | TRAY-9: One running copy | Existing |
 | TRAY-10: Start with Windows | Existing |
+| TRAY-11: Global keyboard shortcuts | Decided |
+| TRAY-12: Home Assistant control over the ESPHome API | Decided |
 
 ## [UI](../standards/ui.md)
 

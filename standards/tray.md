@@ -142,3 +142,20 @@ Mechanics, all provided by the kit's `StartupRegistration`:
 State (D-073): the switch shows the live `StartupStatus` read from Windows and is disabled, with the reason, when Windows Settings or a policy decides. Any copy kept in `settings.json` is overwritten with the live state and never competes with it, and "reset settings" leaves the startup task alone (see CONF-4 in [settings-config.md](settings-config.md)).
 
 The switch is labelled "Start with Windows" (D-072) and sits on the Settings page (UI-4 in [ui.md](ui.md)). A non-resident app has no startup switch and no startup setting.
+
+### TRAY-11: Global keyboard shortcuts
+
+- **Status:** Decided (D-135). Existing (2 of 6: chatmixr with its own code; displayswitchr through the kit from 1.3.0). ChatMixr moves to the kit's types at its next kit bump
+- **Applies to:** Windows
+- **Reference:** winui-app-kit README "Keyboard shortcuts" (`Shortcuts/GlobalShortcuts.cs`, `Shortcuts/Shortcut.cs`, `Xaml/Settings/ShortcutRecorder.xaml`); `displayswitchr/HubDisplaySwitch/Services/SetupShortcuts.cs`
+- **Why:** A global shortcut takes its keys from every other app while it is registered, so how apps offer them, choose defaults and show them must be the same everywhere, and each app writing its own registration and recorder drifts.
+
+An app that offers global keyboard shortcuts uses the kit's `GlobalShortcuts`, `Shortcut` and `ShortcutRecorder`, and:
+
+- **Off by default.** One switch on the Settings page turns all of the app's shortcuts on; nothing is registered while it is off. Its caption says what they do and that other apps don't get these keys while it is on.
+- **Defaults use three modifiers.** Ctrl+Shift with a key, or Ctrl+Alt+Shift when Ctrl+Shift combinations are common in other apps (Excel uses Ctrl+Shift+digits). Never Ctrl+Alt alone, which is AltGr on many European keyboards, and avoid combinations a widely used app already binds (VS Code's column selection is Ctrl+Alt+Shift+arrows) and Windows' own Win combinations. Check a proposed default against common apps before shipping it.
+- **A modifier and a real key, never repeated within the app.** `Shortcut.Problem` enforces it; a default that would repeat a shortcut the user recorded is dropped, not registered twice.
+- **Recorded, not typed,** with the kit's recorder: click, press the keys, Esc or clicking away cancels; an arrow restores the default and, where a shortcut is optional on its own, a cross removes it. The app suspends its shortcuts while one is recorded.
+- **Saved as `{Modifiers, Key}`** in `settings.json`. Where a default can change (one that follows a list position), save null for "the default" and `{0, 0}` for "removed", so the two stay apart.
+- **Taken is said, not hidden.** When another app holds a combination, the Settings page says so beside it, and the log names it.
+- **A press acts like the same action from the tray,** including the on-screen popup, and is logged with its own reason.

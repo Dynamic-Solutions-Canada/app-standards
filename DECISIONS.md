@@ -1022,6 +1022,12 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Reversibility:** cheap; README markup and three SVG files. **Repos:** PER, HDS, WSL, LL, REP, IMD, CMX, SNB, PL, PS, GIU, SSC.
 - **Note:** numbered while another session had uncommitted standards edits; recheck the number at merge.
 
+### D-135 Global keyboard shortcuts follow one convention, through the kit
+`tray` `shared-kits` `ui`
+- **Decided (2026-12-06):** global keyboard shortcuts are off by default, recorded with the kit's recorder, saved as `{Modifiers, Key}`, refuse plain keys and repeats, report combinations another app holds, and use three-modifier defaults chosen to avoid common apps and AltGr (TRAY-11). The registration, rules and recorder live in winui-app-kit (3.1.0), because a second app (DisplaySwitchr, after ChatMixr) needed them.
+- **Consequence:** TRAY-11 is added. winui-app-kit gains `GlobalShortcuts`, `Shortcut` and `ShortcutRecorder` with shared labels in all seven languages. DisplaySwitchr adopts them for per-setup and next/previous shortcuts; ChatMixr replaces its own `MixShortcuts`, `Shortcut` and recorder with the kit's at its next kit bump (its saved shortcuts load unchanged).
+- **Reversibility:** cheap for an app (a setting that starts off); a kit API once released. **Repos:** KIT, HDS, CMX.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

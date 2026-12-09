@@ -64,7 +64,7 @@ Use this skeleton. Sections marked optional are omitted, not left empty.
 
 ## Standards
 
-This repo follows the shared standards at https://github.com/Dynamic-Solutions-Canada/app-standards. Read the index for this stack, https://github.com/Dynamic-Solutions-Canada/app-standards/blob/main/stacks/<stack>.md, then the topic file for the area you are changing. If `external/standards/` exists, it is the same content pinned for offline use. Where this file differs from the standards, this file wins and says why.
+This repo follows the shared standards at https://github.com/Dynamic-Solutions-Canada/app-standards. Read the index for this stack, https://github.com/Dynamic-Solutions-Canada/app-standards/blob/main/stacks/<stack>.md, then the topic file for the area you are changing. Where this file differs from the standards, this file wins and says why.
 
 ## Architecture
 
@@ -126,7 +126,7 @@ The root `AGENTS.md` stays under about 1,500 words. Anything longer moves to a g
 
 Every `AGENTS.md` has a `## Standards` section, directly after the intro, with the GitHub URL of the standards repo and of the stack index that applies. That section is a pointer, not a summary: it does not restate any rule. The standards repo is public (D-004), so the link resolves for outside readers, CI and cloud sessions as well as for the maintainer; the URL is filled into the skeleton once the repo has been pushed.
 
-A repo may also add the standards as a submodule at `external/standards` for offline reading. The link remains the source of truth, and a repo that adds the submodule documents initialising it like its other submodules (LAYOUT-7 in [repo-layout.md](repo-layout.md)). The repo never refers to the standards by a host path.
+A repo may also add the standards as a submodule at `external/standards` for offline reading. The link remains the source of truth, and a repo that adds the submodule documents initialising it like its other submodules (LAYOUT-7 in [repo-layout.md](repo-layout.md)) and says in its `AGENTS.md` that `external/standards/` is the same content pinned for offline use. A repo without the submodule does not mention it. The repo never refers to the standards by a host path.
 
 ### AI-5: One tool-neutral instruction file
 

@@ -214,3 +214,16 @@ The listing source is the reference text. These must match it:
 - The README uses relative paths into `store-assets/` and `assets/`; it does not hot-link a hosted copy, and it does not keep a separate screenshot set in `docs/`.
 - Store badges in the README follow [readme.md](readme.md), README-3.
 - Updating the website page and the promo catalog is a release step, owned by the shared post-release skill (D-063); see [promo.md](promo.md) and [releases.md](releases.md).
+
+### LIST-13: A UI change that a screenshot shows updates every screenshot of it
+
+- **Status:** Decided (D-138). Proposed (no repo checks it yet)
+- **Applies to:** Windows, Web, Android
+- **Reference:** `little-launcher/store-assets/README.md` for the capture, render and check commands
+- **Why:** Screenshots drift one small UI change at a time. Each change looks too minor to recapture for, and together they leave the Store, the README and the website showing an app that no longer exists, in some languages and not others.
+
+**When a shot is justified.** A change justifies new screenshots when it visibly changes something an existing screenshot shows (layout, controls, wording, icons, the look of a surface), or adds a feature the listing claims or should claim and no screenshot shows. A change too small to notice at listing size, or to a surface no screenshot shows, does not; say so in the change's report rather than staying silent.
+
+**What gets updated.** Every set that shows the surface, together: each store's screenshots in every listing locale (and the generated hero when its right side shows the surface), the manifest and captions (LIST-8), `store-assets/web/screenshots/` and the README images that use them (README-3, D-132), and the website page's images (LIST-12). One stale set is the drift this rule exists to stop, so a set is never updated alone.
+
+**When.** The agent making the UI change flags the affected screenshots in its report, and the release that ships the change recaptures them: captures follow LIST-8 (real installed app, synthetic data, dark mode, approval by the maintainer before commit) and go live with that release, so no listing shows UI newer than the installed build. The release's website step (D-133) then publishes the same images on the website.

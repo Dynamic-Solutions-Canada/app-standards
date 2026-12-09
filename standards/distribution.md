@@ -50,6 +50,8 @@ Packaging scripts contain no fallback that signs with a certificate file kept be
 
 `windows-build.json` names a dev identity that differs from the Store identity, plus the Store identity and the switch that selects it. Dev builds use the dev identity by default; building with the Store identity is an explicit opt-in used to test an update over a Store install. The Store identity itself is a permanent identifier and is recorded in the identifier registry (BRAND-10 in [branding.md](branding.md)).
 
+**A dev copy is installed for the length of a test and no longer (D-137).** Before installing or launching it, stop the running Store copy's processes (never uninstall it): an app's copies typically share its tray icon identifiers and single-instance mutex. When the test ends, uninstall the dev-identity package, confirm only the Store copy remains, and start the Store copy again if it was running. Two installed copies leave the user unsure which shortcut opens which. A Store-identity install is never left behind either: the Store never updates a developer-signed package, even under its own identity, and replacing it with the Store build in place works only once the Store version is newer; otherwise it takes an uninstall, which deletes the app's data. After a Store-identity test, return the machine to the Store build.
+
 ### DIST-4: The Microsoft Store is the primary Windows channel
 
 - **Status:** Decided (D-014). Existing (4 of 6 WinUI apps have a Store-assigned identity: little-launcher, repilot, immich-drive, persistent; displayswitchr and tray-control-for-wsl carry an unreserved placeholder)

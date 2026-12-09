@@ -1035,6 +1035,20 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** TRAY-12 is added. winui-app-kit gains the module (3.2.0, in progress). displayswitchr moves to it and off 6053 in one change, with a release note that a device added by hand in Home Assistant needs its port edited once. tray-control-for-wsl and chatmixr adopt it. Each app's firewall rule covers the block and Windows' dynamic range.
 - **Reversibility:** a kit API once released; a port can change later without losing anyone, because the saved port and rediscovery carry installs across. **Repos:** KIT, HDS, WSL, CMX.
 
+### D-137 A dev copy lives only as long as its test
+`distribution` `platform`
+- **Decided (2026-12-09):** a dev build is tested with its dev identity (DIST-3). The running Store copy is stopped first, never uninstalled, and the dev-identity package is uninstalled as soon as the test ends, after which the Store copy is started again. A Store-identity install is only for an explicit update-over-Store test, and the machine goes back to the Store build afterwards.
+- **Rejected:** installing dev builds over the Store copy with the Store identity, so one copy keeps its settings. The Store never services a developer-signed package, even under its own identity; Little Launcher was left on one, and returning to the Store build took an uninstall, a data backup and a restore. Also rejected: leaving the dev copy installed beside the Store copy, which left two shortcuts with no way to tell them apart.
+- **Consequence:** DIST-3 gains the paragraph on a dev copy's lifetime. Repo skills and docs that install dev builds say to stop the Store copy first and remove the dev copy after.
+- **Reversibility:** cheap. **Repos:** LL, REP, IMD, PER, HDS, WSL, CMX.
+
+### D-138 A visible UI change refreshes every screenshot of it
+`store-listings` `assets` `releases`
+- **Decided (2026-12-09):** when a UI change visibly alters something a screenshot shows, or adds a feature no screenshot shows that the listing should, the release that ships it recaptures every affected screenshot: each store and listing locale, the hero where it shows the surface, the README and web set, and the website page (LIST-13). The agent making the change flags the shots in its report. Approval stays with the maintainer (LIST-8).
+- **Rejected:** recapturing only when someone notices the drift, which is how listings, the README and the website came to show different versions of the same app; and updating one set at a time, which creates the drift.
+- **Consequence:** LIST-13 is added. Each app's `release` skill checks the release range for UI changes against its screenshot manifest before the website step.
+- **Reversibility:** cheap. **Repos:** every app with a store listing or website page.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

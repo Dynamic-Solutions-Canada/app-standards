@@ -254,6 +254,7 @@ Native Android apps and Android shells of web products. The rules below apply to
 | LIST-9: CI is the only publisher, and it validates first | Existing |
 | LIST-10: Store release notes come from the release-notes source | Decided |
 | LIST-12: README, listing, website page and promo catalog say the same thing | Decided |
+| LIST-13: A UI change that a screenshot shows updates every screenshot of it | Decided |
 
 ## [Testing](../standards/testing.md)
 

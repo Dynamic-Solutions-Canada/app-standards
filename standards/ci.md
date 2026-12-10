@@ -47,12 +47,14 @@ The Windows compile job (`windows-2025`, x64 and ARM64) runs on pull requests an
 
 ### CI-4: Publishing workflows run the gate first
 
-- **Status:** Existing (most repos now comply, rechecked 2026-11-25; recount pending)
+- **Status:** Existing (most repos now comply, rechecked 2026-11-25; recount pending). Same-commit reuse decided (D-139); printstream does it
 - **Applies to:** all
-- **Reference:** `immich-drive/.github/workflows/store-publish.yml` (tests before submission); `printstream/.github/workflows/play-publish.yml` (lint and unit tests before the bundle); `persistent/.github/workflows/release-linux.yml`
+- **Reference:** `immich-drive/.github/workflows/store-publish.yml` (tests before submission); `printstream/.github/workflows/play-publish.yml` (lint and unit tests before the bundle); `persistent/.github/workflows/release-linux.yml`; `printstream/.github/workflows/ci.yml` and `scripts/ci/find-passed-gate.mjs` for same-commit reuse
 - **Why:** A tag push is the one moment code reaches users, and most tag workflows today build and publish without running the repo's tests.
 
 Any workflow that publishes (a GitHub Release, a store submission, a container image, a package) either runs the gate as its first job or declares `needs:` on a job that does. A workflow triggered by a push to `main` does not rely on `ci.yml` having passed separately; it gates itself. The release-side view of this rule, including the notes-file check, is in [releases.md](releases.md).
+
+**One commit is proved once (D-139).** When several gated workflows run for the same commit (a release that pushes one commit to two branches, or a release pushed while CI runs on it), the gate may reuse a pass instead of repeating it. Each workflow still calls the gate; the gate job queues per commit (`concurrency` keyed on the SHA, never cancelled, `queue: max`), and its first step looks for a successful gate job in another `push` or `workflow_dispatch` run of the same `head_sha`. If one exists, the remaining steps are skipped. Pull-request runs never reuse or get reused, because they test a merge commit, and each takes its own concurrency group so two gates on one PR do not run in series. Any doubt (an API error, a missing `actions: read` grant on the calling job) means the gate runs in full.
 
 ### CI-5: Permissions, timeouts and concurrency on every workflow
 

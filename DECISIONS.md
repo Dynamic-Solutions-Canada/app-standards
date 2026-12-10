@@ -1049,6 +1049,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** LIST-13 is added. Each app's `release` skill checks the release range for UI changes against its screenshot manifest before the website step.
 - **Reversibility:** cheap. **Repos:** every app with a store listing or website page.
 
+### D-139 A gate proves each commit once
+`ci` `releases`
+- **Decided (2026-12-09):** a gated workflow may reuse a gate that already passed for the same commit in another `push` or `workflow_dispatch` run, instead of validating it again (CI-4). Gate jobs queue per commit so the later ones find the earlier result. Pull-request runs always run in full.
+- **Rejected:** validating every caller from scratch, which made a printstream release prove one commit up to eight times (CI, cloud image, server and bridge packages, each on `main` and `staging`) and kept the staging cloud image queued and re-validating for 55 to 78 minutes. Also rejected: dropping CI's push-to-`main` run (breaks CI-1) and relying on `ci.yml` without each publisher calling the gate (breaks the self-gating half of CI-4).
+- **Consequence:** CI-4 gains the reuse paragraph. A repo that adopts it grants `actions: read` on every calling `gate` job. A red commit fails more slowly, since its queued gates each run in full in turn.
+- **Reversibility:** cheap. **Repos:** PS first; any repo whose release fans out to several gated workflows.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

@@ -82,13 +82,16 @@ A web monorepo gets its development hostname, ports and database from devkit, co
 
 ### KIT-6: Versioning and pinning
 
-- **Status:** Decided (D-005). Existing (3 of 3 kits are tagged; consumers are not on one tag, devkit pins range from v0.24.0 to v0.29.0, rechecked 2026-11-25)
-- **Applies to:** Kit, Windows, Web
-- **Reference:** devkit's `vX.Y.Z` tags and the `#vX.Y.Z` pins in its consumers' `package.json`
+- **Status:** Decided (D-005, D-140). Existing (every kit is tagged and every consumer pins a tag, though not all the same one; the release check is in every in-scope app's skill that pins a kit, 2026-12-11)
+- **Applies to:** Kit, Windows, Web, Android
+- **Reference:** devkit's `vX.Y.Z` tags and the `#vX.Y.Z` pins in its consumers' `package.json`; `scripts/check-newest-kits.mjs` for the check
 - **Why:** A bare commit says nothing about what changed or whether it is safe to take, and without tags the six promo consumers ended up on four different commits.
 
 - Every kit is tagged `vX.Y.Z` with SemVer meaning: a breaking change is a major version. Tag and release-note rules are in [releases.md](releases.md).
-- Consumers pin a tag. All consumers of a kit are on the same tag; a consumer that falls behind catches up in its next release at the latest. devkit's consumers agree with each other today but trail devkit's newest tag.
+- Consumers pin a tag. All consumers of a kit are on the same tag; a consumer that falls behind catches up in its next release at the latest.
+- **A release requires the newest kits (D-140).** The first step of every app's `release` skill, or of its `deploy` skill when deploying is how it ships, runs `scripts/check-newest-kits.mjs` from this repo against the app. It compares every kit submodule, npm git pin and reusable-workflow reference with the kit's newest tag, and the release stops while any is behind. The bump is its own commit, following the kit's release notes, before the version bump.
+- For a fix that cannot wait, or a new major whose edits are work of their own, the maintainer may allow the release to go out behind: `--allow-behind "<reason>"`, with the reason repeated in the release report. A check that could not run (exit code 2) is not a pass.
+- The check is not part of `validate` or CI. It needs the network, and one kit release would turn every app red at once.
 - A breaking kit change is made together with the consumer updates, in the same pass, as the winui-app-kit README already requires.
 - The commit that bumps a pin has the subject `Update <Kit name>: <what it changes for this app>` ("Update WinUI App Kit: ..."), which is the existing practice. This rule owns that wording; HYG-5 in [repo-hygiene.md](repo-hygiene.md) links here.
 - Kit dependency versions (Windows App SDK, NLog, .NET SDK, Node) follow the family pins in [platform.md](platform.md), so a kit never forces an app onto a different version.

@@ -28,6 +28,7 @@ This repo is public, so the link resolves for everyone (D-004). `audit/` and the
 | [FIXES.md](FIXES.md) | Concrete defects found in the audit that need fixing regardless of any decision. Security fixes (FIX-001 to FIX-010) are tracked privately and cited by ID only. |
 | [SCOPE.md](SCOPE.md) | Which repos are held to these standards. |
 | `assets/readme-badges/`, `scripts/readme-badges/` | The shared README badges for Linux, the web app and GitHub Releases (README-3), and the script that draws them. Apps copy the SVGs; `npm ci && npm run check` in the script folder fails if they no longer match the script. |
+| `scripts/check-newest-kits.mjs` | Checks that a repo pins the newest tag of every shared kit (KIT-6). Each app's release or deploy skill runs it first. |
 | `scripts/build-stacks.mjs` | Regenerates `stacks/` from the rules. Run it after changing any rule's ID, title, status, or "Applies to" line; `--check` fails if the indexes are stale. |
 | `audit/` | The evidence the rules were written from, and the security fixes. Private: git-ignored and not published (D-004). Not a standard; it may go stale. |
 

@@ -169,7 +169,7 @@ Every kit release is an annotated `vX.Y.Z` tag with a Release created by CI and 
 
 Common to every stack:
 
-1. The working tree is clean and `HEAD` equals the remote default branch.
+1. The working tree is clean, `HEAD` equals the remote default branch, and every shared kit is pinned at its newest tag (KIT-6 in [shared-kits.md](shared-kits.md)).
 2. Choose the version. Write the notes (REL-6) and get them approved before touching version files.
 3. Bump the version source and commit it with the notes (REL-2).
 4. Create the annotated tag (REL-3) and push the branch and the tag together. Invoking the `release` skill is the request for these steps (D-013).

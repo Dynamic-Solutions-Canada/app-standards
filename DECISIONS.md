@@ -1056,6 +1056,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** CI-4 gains the reuse paragraph. A repo that adopts it grants `actions: read` on every calling `gate` job. A red commit fails more slowly, since its queued gates each run in full in turn.
 - **Reversibility:** cheap. **Repos:** PS first; any repo whose release fans out to several gated workflows.
 
+### D-140 A release requires the newest shared kits
+`shared-kits` `releases`
+- **Decided (2026-12-11):** an app's `release` skill, or its `deploy` skill when deploying is how it ships, first checks that every shared kit is pinned at its newest tag, and stops when one is behind. `scripts/check-newest-kits.mjs` in this repo does the check. The maintainer may let an urgent fix, or a release that meets a large new major, go out behind with a stated reason. This enforces the deadline KIT-6 already set, and covers every kit the way D-130 covers apps-promo.
+- **Rejected:** putting the check in `validate` or CI, where one kit release would fail every app's unrelated changes; and leaving the deadline unchecked, which let devkit publish three releases that most consumers never took.
+- **Consequence:** KIT-6 and the REL-12 checklist name the check, and each app's skill runs it in its first step. A kit release may reach an app only at that app's next release.
+- **Reversibility:** cheap; a release-procedure step. **Repos:** every app that pins a shared kit.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

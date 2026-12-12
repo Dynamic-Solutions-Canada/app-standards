@@ -236,6 +236,7 @@ Native Android apps and Android shells of web products. The rules below apply to
 
 | Rule | Status |
 | --- | --- |
+| KIT-6: Versioning and pinning | Decided |
 | KIT-7: The third copy moves into a kit | Existing as the conventions rule in the user-level agent rules; applied across apps in 2 of 6 WinUI apps |
 | KIT-11: What is deliberately not a kit | Decided |
 

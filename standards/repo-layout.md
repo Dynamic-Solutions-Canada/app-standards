@@ -91,9 +91,9 @@ A WinUI app inside a web monorepo (persistent) keeps this same set under `apps/d
 ├── apps/
 │   ├── api/                    Express API; src/server.ts (entry), src/app.ts, src/lib/, src/routes/
 │   ├── web/                    Vite and React; src/pages/, src/components/, src/lib/
-│   ├── mobile/                 Capacitor shell, if any
+│   ├── mobile/                 Capacitor shell, if any (Android and iOS)
 │   ├── desktop/                Windows host, if any (LAYOUT-1 shape inside)
-│   └── linux-desktop/          Electron host, if any
+│   └── electron-desktop/       Electron host for Linux and macOS, if any
 ├── packages/
 │   └── shared/                 contracts shared by api and web
 ├── integrations/               add-ons published elsewhere, if any (see LAYOUT-5)
@@ -305,6 +305,8 @@ Examples: `LittleLauncher-1.43.0-windows-x64-portable.zip`, `Persistent-0.30.1-a
 | Any release with downloadable files | One `SHA256SUMS` file |
 
 The pattern applies to new products now, and to an existing asset only where no installed updater fetches it by name. phonelock's updater does, and the little-launcher and persistent Linux updaters have not been checked, so those names stay until each is checked; a rename attaches both names for one release. Which files a release attaches is in [releases.md](releases.md) and [distribution.md](distribution.md).
+
+A package that is only uploaded to a store and never offered for download, such as the Mac App Store `.pkg`, is outside this pattern.
 
 ### LAYOUT-13: No build output is committed
 

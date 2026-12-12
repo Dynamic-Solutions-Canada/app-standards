@@ -88,7 +88,7 @@ A settings file, a preferences file or a settings export never holds an API key,
 
 - **Status:** Existing (1 of 3 hosts has the full shape: printstream's desktop app; persistent's Linux desktop app writes atomically; little-launcher's Linux app was not examined)
 - **Applies to:** Web (Electron and Linux hosts)
-- **Reference:** `printstream/apps/desktop/electron/src/state-store.ts` and `app-profile.ts`; `persistent/apps/linux-desktop/src/settings.ts` for validating loaded settings
+- **Reference:** `printstream/apps/desktop/electron/src/state-store.ts` and `app-profile.ts`; `persistent/apps/electron-desktop/src/settings.ts` for validating loaded settings
 - **Why:** These hosts were written separately and each re-decided where state goes; printstream's is the only one that keeps a development build from writing into a production profile.
 
 A host keeps its settings in one state store under the platform's user-data folder (XDG paths on Linux): written atomically (CONF-2), with file mode `0600`, validated against the current shape on load, and with a separate data folder per build channel (development, staging, production). Host logs sit beside it. The contract between a host and the web app it loads is PLAT-13 in [platform.md](platform.md) (D-057).

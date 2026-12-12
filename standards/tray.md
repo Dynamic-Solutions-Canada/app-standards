@@ -1,6 +1,6 @@
 # Tray
 
-How a resident Windows app lives in the notification area: its icon, clicks, menu, flyout, host window, and how it starts and exits.
+How a resident Windows app lives in the notification area: its icon, clicks, menu, flyout, host window, and how it starts and exits. TRAY-13 covers the menu bar on macOS.
 
 These rules apply to the 5 resident WinUI apps (displayswitchr, tray-control-for-wsl, little-launcher, immich-drive, and persistent's desktop app), and counts are out of those 5 unless a rule says otherwise. repilot is deliberately not resident (its key press is handled by a separate short-lived process), so it has no tray icon and only TRAY-9 applies to it. Android's nearest equivalent, the foreground-service notification, is not covered here.
 
@@ -184,3 +184,20 @@ An app that lets Home Assistant control it presents the PC as an ESPHome device 
 | 6723 to 6729 | Unassigned: the next app takes the lowest free one and adds it here in the same change |
 
 The block 6720 to 6729 sits inside 6717 to 6766, which IANA listed as unassigned when it was chosen (2026-12-06). A port here is a preference, not a permanent identifier, so it is not in the BRAND-10 registry: an app that changes it loses nothing, because the saved port and Home Assistant's rediscovery carry installs across.
+
+### TRAY-13: The macOS menu bar
+
+- **Status:** Decided (D-142). Existing (1 of 1: persistent)
+- **Applies to:** Apple (macOS menu-bar apps)
+- **Reference:** `persistent/apps/electron-desktop/src/platform/macos.ts`
+- **Why:** The behaviour should match the family's tray apps, but the words and system mechanics must be the Mac's own, or the app feels like a port.
+
+| Concern | On macOS |
+| --- | --- |
+| Presence | A menu-bar icon with no Dock icon (`LSUIElement`), even while a window is open |
+| Click | Opens or closes the window under the icon, as TRAY-4 |
+| Right-click or Control-click | Opens the menu, in the order of TRAY-5. The last item is "Quit", not "Exit". persistent's menu lacks "Open logs folder", which is parity work |
+| Closing a window | Never quits (TRAY-8). Quit in the menu and Cmd+Q are the two ways out |
+| Standard shortcuts | An application menu exists although it is never shown, because Cmd+C, Cmd+V and Cmd+Q work only through it |
+| Starting at sign-in | The system's own login item. It is off until the user turns it on, as App Review requires. The switch shows the state read from macOS, never a stored copy (the D-073 principle) |
+| Icon states | The menu bar may also show short text, for example the title of a ringing reminder, when the state matters more than the space |

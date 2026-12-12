@@ -110,3 +110,16 @@ The WinUI page uses the family page standard (UI-3): the same padding, max width
 - **Why:** phonelock is a parental-control tool and sonarbridge is a single-purpose utility; a sibling-apps page fits neither and would need new UI in two toolkits.
 
 The native Android apps do not show sibling apps. They still appear in the catalog once listed (PROMO-5), so the Windows apps and the website can show them. A Capacitor shell shows whatever its web app shows.
+
+### PROMO-10: Apple apps do not push other platforms
+
+- **Status:** Decided (D-143). Existing (1 of 1: persistent)
+- **Applies to:** Apple
+- **Reference:** `persistent/apps/web/src/components/appPromotion.ts`
+- **Why:** App Review guideline 2.3.10 objects to apps and listings that name or show other mobile platforms or app marketplaces. The rule covers Windows and Linux as well, so nobody has to judge where the line falls.
+
+- An Apple app shows no banner, card or prompt for a product's Android, Windows or Linux version on its main screens, and leaves out controls that only work on another platform. Hiding a control never clears its saved value.
+- Other platforms may still be listed on the app's own Apps page in Settings (D-143). If App Review objects, that list is removed from the Apple app.
+- The family's other apps may be listed there too, under the same condition. An Apple app does not need the promo page (PROMO-1 is for Windows).
+- The App Store listing, its keywords and its screenshots name no other platform.
+- A privacy policy or terms page that describes the whole service may name every app.

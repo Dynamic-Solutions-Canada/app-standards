@@ -50,11 +50,11 @@ A centred HTML block with: the app icon (one size, from the repo's asset folder;
 ### README-3: Store badges and download badges
 
 - **Status:** Decided (D-134). Existing (4 of the 6 apps with a store listing use an official badge image: little-launcher, repilot, immich-drive, persistent; printstream uses badges but a plain header); the shared download badges and the two-row layout are new on 2026-12-06
-- **Applies to:** Windows, Web, Android apps with a store listing or a direct download
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing or a direct download
 - **Reference:** `persistent/README.md` (Play, Microsoft Store, Linux and web app)
 - **Why:** Badges from four sources in four styles make the header look unfinished; one set, at one height, reads as one product.
 
-- **Stores:** use the official Microsoft Store and Google Play badge images, linked to the listing. Do not use plain text links in place of badges, and do not hardcode a release tag (as `sonarbridge/README.md` does), because it goes stale on every release.
+- **Stores:** use the official Microsoft Store, Google Play and App Store badge images, linked to the listing. An App Store badge is added once the app is live, not before. Do not use plain text links in place of badges, and do not hardcode a release tag (as `sonarbridge/README.md` does), because it goes stale on every release.
 - **Everything else:** a way to get the app that has no official badge (a Linux build, the web app, a GitHub Release) uses the shared badges in this repo's [`assets/readme-badges/`](../assets/readme-badges/): `linux.svg`, `web.svg` and `github.svg`. They copy the Microsoft Store badge's shape, so the whole set matches. Copy the file into the app's `assets/badges/` and link it by relative path (LIST-12); do not hot-link it or draw a shields.io badge. A new kind of badge is added to `scripts/readme-badges/draw.mjs` here, not drawn in one app.
 - **Layout:** up to three badges sit on one row, store badges first and Android first where both exist. With four or more, the store badges take the first row and the shared badges the second. Every badge is 56 px tall except Google Play, whose image carries its own clear space and is 83 px tall so the badge itself shows at the same height. Each `<img>` has `align="middle"` so a row with Google Play stays centred. The example below has four badges, so it uses two rows.
 - **Markup:** write each badge as `<a href="..."><img ...></a>` on one line. A line break inside the link renders on GitHub as an underlined space beside the badge.

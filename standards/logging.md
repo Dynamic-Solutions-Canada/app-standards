@@ -10,7 +10,7 @@ Counts are against the in-scope repos in [SCOPE.md](../SCOPE.md). "WinUI apps" m
 | --- | --- | --- |
 | Windows | One text file per launch in the app's data folder, written by NLog (LOG-1, LOG-2) | `winui-app-kit/build/NLog.config` |
 | Web API | Standard output through one `logger` module, captured by Docker with a size cap (LOG-3, LOG-4) | `printstream/apps/api/src/lib/logs.ts` |
-| Electron and Linux hosts | One capped `host.log` in the host's data folder (LOG-5) | `persistent/apps/linux-desktop` |
+| Electron and Linux hosts | One capped `host.log` in the host's data folder (LOG-5) | `persistent/apps/electron-desktop` |
 | Android | The platform log only; no log file (LOG-5) | `phonelock` |
 | HA | One module-level `_LOGGER` per file, into Home Assistant's own log (LOG-5) | `printstream/integrations/home-assistant/custom_components/printstream/` |
 
@@ -74,7 +74,7 @@ Every service in a production compose file sets Docker log options with a maximu
 
 - **Status:** Proposed (the pieces exist in one repo each)
 - **Applies to:** Web (Electron and Linux hosts), Android, HA
-- **Reference:** `persistent/apps/linux-desktop` (`host.log`); `printstream/integrations/home-assistant/custom_components/printstream/`
+- **Reference:** `persistent/apps/electron-desktop` (`host.log`); `printstream/integrations/home-assistant/custom_components/printstream/`
 - **Why:** These hosts are few, so each has invented its own answer; writing the answer down stops a fourth variant.
 
 - **Electron and Linux hosts:** one `host.log` under the host's user-data folder, readable only by the user, rolled to a single previous file when it passes a size cap.
@@ -149,7 +149,7 @@ Adding any reporting that leaves the user's device or server is a new decision f
 ### LOG-11: Notifications
 
 - **Status:** Existing (2 of 2 Android apps follow the channel naming); Windows part Proposed
-- **Applies to:** Android, Windows
+- **Applies to:** Android, Apple, Windows
 - **Reference:** `phonelock` and `sonarbridge` (channels); `persistent/apps/desktop/Persistent.Desktop/Notifications/ToastNotifier.cs` (Windows toasts)
 - **Why:** Channel ids are permanent once users have set preferences on them, and toast code is the next thing likely to be copied between Windows apps.
 

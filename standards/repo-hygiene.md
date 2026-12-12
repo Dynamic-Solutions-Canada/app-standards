@@ -50,7 +50,7 @@ Source files carry no SPDX or copyright header. little-launcher's partial set is
 ### HYG-3: Third-party notices for shipped binaries
 
 - **Status:** Decided (D-085). Existing (most repos now comply, rechecked 2026-11-25; recount pending)
-- **Applies to:** Windows, Web, Android (anything that ships a binary or image to users)
+- **Applies to:** Windows, Web, Android, Apple (anything that ships a binary or image to users)
 - **Reference:** `printstream/NOTICE`; `persistent/apps/web/package.json` for build-time generation (D-128)
 - **Why:** Most open-source licences require attribution to travel with the binary, and a hand-kept list is wrong after the next dependency update.
 

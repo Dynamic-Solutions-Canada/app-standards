@@ -30,7 +30,7 @@ Display names are spaced words in title case, except the ones settled as one wor
 - **Reference:** `repilot/RepilotMSIX/Package.appxmanifest`
 - **Why:** The Microsoft Store rejects a package whose publisher display name does not match the account exactly.
 
-The publisher display name is "Dynamic Solutions (CA)", used unchanged in every manifest; it must match what Partner Center shows for the account. Persistent's desktop app is corrected to it. The same name is used in store listings and on the promo page.
+The publisher display name is "Dynamic Solutions (CA)", used unchanged in every manifest; it must match what Partner Center shows for the account. Persistent's desktop app is corrected to it. The same name is used in store listings and on the promo page. The App Store is the exception: it shows the account holder's name (BRAND-12).
 
 ### BRAND-3: Copyright holder
 
@@ -82,12 +82,12 @@ A permanent identity may carry an old product name; Repilot's does. That is reco
 
 ### BRAND-7: Android application ids
 
-- **Status:** Decided (D-011). Existing (1 of 4 Android ids uses the company namespace: sonarbridge; 2 of 4 use the product's own domain: persistent, printstream)
+- **Status:** Decided (D-011). Existing (2 of 4 Android ids use the company namespace: sonarbridge and persistent's Play app; printstream uses the product's own domain)
 - **Applies to:** Android
 - **Reference:** `sonarbridge/android/app/build.gradle.kts`
 - **Why:** An application id cannot change after the first Play upload, and it should show who published the app.
 
-A new Android app uses `ca.dynamicsolutions.<app>`, or the reversed product domain when the product has its own (`app.printstream`, `ca.persistent.app`). No other namespace is used for new apps. phonelock's Play-bound parent app is renamed to `ca.dynamicsolutions.phonelock.parent` before its first Play upload. Published ids are permanent and are recorded in the registry.
+A new Android app uses `ca.dynamicsolutions.<app>`, or the reversed product domain when the product has its own (`app.printstream`). No other namespace is used for new apps. phonelock's Play-bound parent app is renamed to `ca.dynamicsolutions.phonelock.parent` before its first Play upload. Published ids are permanent and are recorded in the registry.
 
 ### BRAND-8: About block and support links
 
@@ -153,7 +153,7 @@ Values below are as found in the audit on 2026-11-16, with the decisions of the 
 | Little Launcher | Little Launcher | `Dynamic-Solutions-Canada/little-launcher` | Public | Store identity `27766TechnicallyReal.LittleLauncher`; Linux desktop app ID `io.github.RyanEwen.LittleLauncher` (and `.Web`), which keys menu and autostart entries, the KWin helper's window matching and the OneDrive wallet entry, so it is kept | Release check on the repo; About source link (FIX-013); promo catalog |
 | Repilot | Repilot | Resolves to `Dynamic-Solutions-Canada/repilot`; app strings use the old owner (FIX-015) | Public | Store identity `27766TechnicallyReal.CopilotKeyRemapper`, an old product name kept permanently | Release check and About link on the old owner; promo catalog |
 | ImmichDrive | ImmichDrive (D-012; the English Store listing was corrected 2026-11-16; the site still says "Drive for Immich") | `Dynamic-Solutions-Canada/immich-drive` (app strings fixed, FIX-016) | Public | Store identity `27766TechnicallyReal.ImmichDrive`; tray GUID `48633E3A-477E-41D2-8596-F1851C4D2045`; host window "ImmichDrive Host"; single-instance mutex `ImmichDrive.Instance`; startup task `ImmichDriveAutoStart` | Release check and About link on `Dynamic-Solutions-Canada/immich-drive`; promo catalog |
-| Persistent | Persistent | `Dynamic-Solutions-Canada/persistent` | Public | Store identity `27766TechnicallyReal.Persistent`; Android id `ca.persistent.app` | Release check and About link on the old owner (FIX-014); privacy page on the product domain; promo catalog |
+| Persistent | Persistent | `Dynamic-Solutions-Canada/persistent` | Public | Store identity `27766TechnicallyReal.Persistent`; Android ids `ca.dynamicsolutions.persistent` (Play, and GitHub since then) and `ca.persistent.app` (earlier direct installs); Apple bundle ID `ca.dynamicsolutions.persistent`, App Store app ID `6841319269`; Linux desktop app ID `ca.persistent.desktop` | Release check and About link on the old owner (FIX-014); privacy page on the product domain; promo catalog |
 | PrintStream | PrintStream | `PrintStreamApp/printstream` (the published snapshot; stays under this owner, D-009) | Private, with a public snapshot | Android id `app.printstream` | Product domain; package `homepage` (FIX-018) |
 | PrintStream for Home Assistant | PrintStream (D-012; the manifest and strings still say "PrintStream Bridge") | `PrintStreamApp/printstream-home-assistant` (stays, D-009) | Public | Integration domain `printstream` | Documentation URL in the cards (FIX-018) |
 | Game's Up | Game's Up | Personal account (stays; a personal project, D-009) | Public | None recorded | None recorded |
@@ -194,3 +194,15 @@ Before a repo, product, or published file is renamed or moved:
 4. Update the registry.
 
 Release assets that an updater fetches by file name are covered the same way; see [releases.md](releases.md) before renaming one.
+
+### BRAND-12: Apple bundle IDs
+
+- **Status:** Decided (D-142). Existing (1 of 1: persistent)
+- **Applies to:** Apple
+- **Reference:** `persistent/apps/electron-desktop/package.json` (`build.mas.appId`)
+- **Why:** A bundle ID cannot change after the first upload, and sharing one across macOS and iOS is what makes them a single product in the store.
+
+- The bundle ID is `ca.dynamicsolutions.<app>`, or the reversed product domain when the product has its own (the rule BRAND-7 sets for Android), and it is the same for macOS and iOS. Extensions and helpers add a suffix to it.
+- The App Store name is unique across the store, so it may need a descriptive suffix ("Persistent: Reminders That Nag"). The name under the app's icon stays the product name (BRAND-1).
+- The apps are published from the maintainer's individual Apple developer account, so the store shows that account holder's name as the seller. The copyright line follows BRAND-3.
+- The bundle ID and the App Store's numeric app ID are permanent and are recorded in the registry (BRAND-10).

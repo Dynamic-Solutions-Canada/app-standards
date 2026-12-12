@@ -86,6 +86,7 @@ Tests that need a database live behind `test:integration`, so the local `validat
 | Windows | The localization check (see [locales.md](locales.md)); at least one portable harness for the app's core non-UI policy; `verify:desktop` before finishing a task; a written manual acceptance list for installed-package behaviour | Check, harnesses and compile: yes. Installed-app and pointer tests: never |
 | Web | Root `test` and `validate`; unit tests for shared contracts and API logic; database tests per TEST-7 | Yes, with a Postgres service |
 | Android | JVM unit tests for protocol and state logic; Gradle lint; `verify:android`; a device or emulator smoke run before a release | Unit tests and lint: yes. Emulator: optional |
+| Apple | Unit tests for the host's non-UI logic; a check of the built app's sandbox, signature, purpose strings and languages; a written TestFlight list (sign-in, notifications, starting at sign-in) | Unit tests and build checks: yes. TestFlight: never |
 | HA | Contract tests against generated fixtures, in the parent | Yes, in printstream |
 | Kit | devkit and apps-promo: `node --test`. winui-app-kit: a compile check, and a harness once it holds non-UI policy | Yes, in the kit's own repo |
 
@@ -104,6 +105,9 @@ Use the lowest rung that can prove the thing:
 | Builder container | Gradle builds, lint and JVM unit tests for Android |
 | Windows (host toolchain or the Windows build VM, through `scripts/windows-build`) | XAML compile (`verify:desktop`), packaging, install of the dev package, guarded native UI suites |
 | Android VM or emulator | UI checks and screenshots that need a running Android system but no real hardware |
+| Mac | Building and running the Mac and iOS apps; the iOS Simulator; a development-signed sandbox build |
+| macOS virtual machine | Screenshots and clean-profile checks on a desktop with nothing personal on it. The store build does not run there, so it uses a local build with an ad hoc signature |
+| TestFlight | The uploaded build itself, with its real sandbox and signature: required before every Apple submission |
 | Physical device | Hardware paths, pairing, lock and power behaviour, and the final check before a store release |
 
 immich-drive supports Windows 10 22H2, and displayswitchr and chatmixr do from their next releases (D-018, PLAT-6 in [platform.md](platform.md)), so their Windows rung includes a Windows 10 22H2 machine: every release of those apps is installed and exercised there before it ships. When no Windows 10 machine or VM run is available, the maintainer may accept other evidence for a release (for example a user report on the published version); the decision and exactly what it covers are recorded in the repo's `docs/development.md` "Compatibility verification" section, and the release skill cites that record instead of skipping the step.

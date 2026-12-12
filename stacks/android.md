@@ -149,6 +149,7 @@ Native Android apps and Android shells of web products. The rules below apply to
 | PLAT-1: Every toolchain version is pinned in one file that tools read | Existing in part |
 | PLAT-11: Android SDK levels and JDK | Existing |
 | PLAT-12: Gradle conventions | Decided |
+| PLAT-13: One host technology per platform for web products | Decided |
 
 ## [Promo](../standards/promo.md)
 

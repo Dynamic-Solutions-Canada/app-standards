@@ -11,6 +11,7 @@ No signing material, host name or credential appears in this file. Where a rule 
 | Windows | Microsoft Store (MSIX) | Sideload or portable build for unpackaged use, where the product offers one (DIST-5) | The Store; the About page button (DIST-6) |
 | Web | Hosted deploy from a container image (DIST-12) | Published images for self-hosted products | Deploy |
 | Android | Google Play | None for a Play-only app; otherwise a GitHub Release with the Play-signed APK (DIST-9), or a `github` flavour for an app not on Play | Play; an in-app updater only in non-Play flavours (DIST-10) |
+| Apple | Mac App Store and iOS App Store (DIST-13) | None | The store |
 | HA | HACS custom repository (DIST-11) | Manual copy | HACS |
 | Kit | Git: tag-pinned npm reference or submodule (see [releases.md](releases.md) REL-11) | none | Consumers bump the pin |
 
@@ -120,7 +121,7 @@ A Play app that has no reason to ship outside Play attaches no APK: its GitHub R
 - **Reference:** `persistent/apps/linux-desktop/` (update manifest published with the Release, install only with consent); `phonelock/tools/publish-release.sh` (version file beside the assets)
 - **Why:** Outside a store the app is the only thing that can tell the user about an update, and whatever it fetches becomes a permanent interface.
 
-- A store build has no self-updater. Play forbids one, so it exists only in the non-Play flavour (DIST-7).
+- A store build has no self-updater. Play and Apple's stores forbid one; on Android it exists only in the non-Play flavour (DIST-7).
 - A direct-download build may update itself. It reads a small version manifest published with the Release, verifies what it downloads (same signer on Android, checksum elsewhere), and installs only with the user's consent.
 - Every URL and asset name an installed copy fetches is recorded in the identifier registry (BRAND-10 in [branding.md](branding.md)) and treated as permanent: a repo move or an asset rename keeps the old name working. FIX-013 to FIX-017 are the cases where this was missed.
 
@@ -148,3 +149,26 @@ The public repo follows the HACS layout (`custom_components/<domain>/`, `hacs.js
 - The API serves the web app's shell (`index.html`) for any GET that matches no file, so client routes load directly, except a path whose last segment has a file extension, which gets a 404 with `Cache-Control: no-store` (Cloudflare caches 404s for static extensions otherwise). A missing image then fails as an image instead of returning HTML with a 200. App routes keep their last segment free of a dot. Reference: `game-is-up/apps/api/src/lib/web-static.ts`.
 
 Container conventions for development belong to devkit; see `devkit/README.md`.
+
+### DIST-13: Apple apps ship only through Apple's stores
+
+- **Status:** Decided (D-142). Existing (1 of 1: persistent)
+- **Applies to:** Apple
+- **Reference:** `persistent/.github/workflows/mac-app-store.yml` and `persistent/apps/electron-desktop/build/entitlements.mas.plist`
+- **Why:** One channel means one signer, one sandbox and no updater to maintain. A second, directly downloaded Mac build would need its own certificate, notarization and update path.
+
+- There is no directly downloaded Mac build and no updater in the app. Update checks and their controls are left out of the store build, not just disabled.
+- macOS and iOS versions of one product share one bundle ID, so one App Store record holds both (BRAND-12).
+- The app is sandboxed with the fewest entitlements it needs. Adding one is a reviewed change that says why.
+- CI builds and signs what is uploaded, in a keychain created for the job and deleted at its end. Nothing built on a maintainer's Mac is sent to Apple. The workflow checks the signature, the sandbox entitlement and the bundled third-party notices before uploading.
+- Each upload has a build number App Store Connect has not seen, taken from the workflow run number.
+- The export-compliance answer is declared in `Info.plist` (`ITSAppUsesNonExemptEncryption`), so it is reviewed once and not asked per build.
+
+### DIST-14: Permission wording is specific and true
+
+- **Status:** Decided (D-142). Existing (1 of 1: persistent)
+- **Applies to:** Apple
+- **Reference:** `persistent/apps/electron-desktop/package.json` (`extendInfo`) and `src/mac-purpose-strings.test.ts`
+- **Why:** App Review questions vague purpose strings, and a person who sees one should learn what will happen. Frameworks add their own: Electron ships "This app needs access to the microphone" in every app.
+
+Every `NS…UsageDescription` in the built app says in plain words what this app does with the permission. Where a framework adds one for something the app never uses, it is replaced with text saying so, not removed, because Apple can require the string when bundled code links the API. A test fails if a framework's default text returns.

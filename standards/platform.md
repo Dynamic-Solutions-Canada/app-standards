@@ -32,6 +32,8 @@ This table is from 2026-11-16 apart from the .NET SDK row (recount pending). The
 | Android | `minSdk` | app build script | 29 (sonarbridge); 33 (phonelock); 24 (persistent's Capacitor shell) | PLAT-11 |
 | Android | `targetSdk` | app build script | 36 (2 of 2, and persistent's shell) | PLAT-11 |
 | Android | `compileSdk` | app build script | 36 (sonarbridge, a documented hold); 37 (phonelock) | PLAT-11 |
+| Apple | Minimum macOS | `build.mac.minimumSystemVersion` in the Electron host's `package.json` | 26.0 (persistent, 2026-12-12) | PLAT-16 |
+| Apple | Minimum iOS and iPadOS | Xcode project `IPHONEOS_DEPLOYMENT_TARGET` | 26.0 decided for persistent; no app yet | PLAT-16 |
 | HA | Minimum Home Assistant | `hacs.json` | 2024.6.0 | PLAT-14 |
 
 ## Rules
@@ -198,14 +200,15 @@ sonarbridge keeps its documented Android Gradle Plugin and Kotlin holds; "latest
 ### PLAT-13: One host technology per platform for web products
 
 - **Status:** Decided (D-057). Existing (3 of 3 repos with host shells follow the same technology per platform: persistent, printstream, little-launcher; store-sign-controller dropped its shells when it became web only)
-- **Applies to:** Web products with native shells; Windows for the WebView2 hosts
-- **Reference:** `persistent/apps/desktop/` (WinUI with WebView2), `persistent/apps/linux-desktop/` (Electron), `persistent/apps/mobile/` (Capacitor)
+- **Applies to:** Web products with native shells, Apple; Windows for the WebView2 hosts
+- **Reference:** `persistent/apps/desktop/` (WinUI with WebView2), `persistent/apps/electron-desktop/` (Electron, Linux and macOS), `persistent/apps/mobile/` (Capacitor)
 - **Why:** The technology per platform is already consistent. What is missing is a written contract between the host and the page it loads, which is where version skew breaks users.
 
 | Platform | Host |
 | --- | --- |
 | Windows | WinUI with WebView2 |
 | Linux | Electron |
+| macOS | Electron, the same host as Linux behind a platform seam, sandboxed for the Mac App Store (D-142) |
 | Android and iOS | Capacitor |
 
 A new host shell uses the technology in the table. D-057 leaves the existing host code as it is and writes down the host bridge contract (settings, notifications, updates, version negotiation); that contract is written as a contract document (DOCS-10 in [docs.md](docs.md)). Reference: `persistent/docs/host-bridge-contract.md`, which covers host detection, every message in each direction, version skew, security boundaries and how the contract changes; it changes in the same commit as the bridge code. Another product with host shells writes its own in the same shape. The toolkit for native Android UI (D-056) is in [ui.md](ui.md).
@@ -237,3 +240,14 @@ Every API has the same skeleton, with printstream as the reference (D-082).
 | Mail | One mailer module per API |
 
 The skeleton is written down here first and extracted into a shared package only when a third copy is confirmed (KIT-11 in [shared-kits.md](shared-kits.md)).
+
+### PLAT-16: Apple minimum versions and build tools
+
+- **Status:** Decided (D-142). Existing (1 of 1 for macOS: persistent)
+- **Applies to:** Apple
+- **Reference:** `persistent/apps/electron-desktop/package.json`, `persistent/.github/workflows/mac-app-store.yml`
+- **Why:** The minimum version decides who can install the app and which system features it may assume, and raising it strands installed users.
+
+- A new Apple app starts at the current major release: macOS 26, iOS 26 and iPadOS 26 (D-142). The floor is set in the build file, and the listing repeats it. It is raised only by the maintainer's decision.
+- The Xcode and Apple SDK versions come from the CI runner image, which the workflow names by version (`macos-15`), never `macos-latest`. A runner image is moved as its own change.
+- The app must build with the SDK App Store Connect currently requires. Apple announces each deadline, so it is treated like Play's `targetSdk` (PLAT-11).

@@ -10,6 +10,7 @@ Counts are out of the 9 in-scope apps that have, or are being prepared for, a Mi
 | --- | --- | --- | --- |
 | Microsoft Store | `store-assets/microsoft/` | CI, from the listing source (LIST-9) | `persistent/store-assets/microsoft/`, `displayswitchr/store-assets/microsoft/` |
 | Google Play | `store-assets/play/` | CI, from the listing source (LIST-9) | `persistent/apps/mobile/store/listings.json`, `persistent/.github/workflows/play-listing.yml` |
+| App Store (macOS and iOS) | `store-assets/apple/` | By hand from the listing source until a publisher exists (LIST-9 asks for one) | `persistent/store-assets/apple/` |
 | HACS | `hacs.json`, the README and `custom_components/<domain>/brand/`, where HACS requires them | The repo itself is the listing | `printstream-home-assistant/` |
 | Website page and README | `store-assets/web/` | The website pulls from the app repo (see [assets.md](assets.md), ASSET-12) | `persistent/README.md` (embeds its Play graphics directly) |
 
@@ -33,6 +34,10 @@ store-assets/
     feature-graphic.png            1024 x 500
     screenshots/phone/NN-subject-theme.png
     screenshots/tablet/NN-subject-theme.png
+  apple/
+    listings.json                  schemaVersion, locales{ title, subtitle, promotionalText, fullDescription, keywords }
+    listings.md                    limits, claims to keep true, and the console answers of LIST-14
+    screenshots/<locale>/NN-subject.png
   web/
     social-card.jpg                1200 x 630
     screenshots/                   the set the README and the website page use
@@ -48,7 +53,7 @@ HACS has no folder here: `hacs.json` and `brand/` stay where HACS requires them 
 ### LIST-1: Listing text lives in the repo
 
 - **Status:** Decided (D-066). Existing (also met by the three newer WinUI apps, rechecked 2026-11-25; recount pending)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `persistent/apps/mobile/store/listings.json`
 - **Why:** Text that exists only in a store console cannot be reviewed, translated in one pass, or checked against what the app does.
 
@@ -100,7 +105,7 @@ It does not hold a second copy of the listing text, and it never holds reviewer 
 ### LIST-5: Required fields and limits
 
 - **Status:** Existing (2 of 9 enforce limits in a validator: persistent, printstream; displayswitchr records them)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `persistent/apps/mobile/scripts/play-metadata.mjs` (Play limits in code), `displayswitchr/store-assets/microsoft/listings.md` (Microsoft limits)
 - **Why:** A translated string that is over the limit fails at upload time, in one locale, after the release is tagged. Checking in the repo moves that failure to review.
 
@@ -118,6 +123,12 @@ Every locale record carries every required field, and the validator rejects over
 | Google Play | `shortDescription` | 80 characters |
 | Google Play | `fullDescription` | 4,000 characters |
 | Google Play | release notes | 500 characters |
+| App Store | `title` | 30 characters |
+| App Store | `subtitle` | 30 characters |
+| App Store | `promotionalText` | 170 characters |
+| App Store | `fullDescription` | 4,000 characters |
+| App Store | `keywords` | 100 characters in total, separated by commas with no spaces |
+| App Store | release notes | 4,000 characters |
 
 The Microsoft `title` is the name reserved in Partner Center and must match it exactly (see [branding.md](branding.md)). These limits are the stores' and can change; when a store changes one, update this table and the validator together. French and German run longest, so write the English text with room to spare.
 
@@ -159,7 +170,7 @@ An app's listing is published in exactly the locales its interface supports ([lo
 ### LIST-9: CI is the only publisher, and it validates first
 
 - **Status:** Existing (2 of the 4 apps with a Play listing source publish from CI with a check mode: persistent, printstream)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `persistent/.github/workflows/play-listing.yml`, `printstream/apps/desktop/scripts/windows-store-listing.mjs`
 - **Why:** A listing edited by hand in a console is unreviewed and silently replaced by the next automated publish.
 
@@ -227,3 +238,15 @@ The listing source is the reference text. These must match it:
 **What gets updated.** Every set that shows the surface, together: each store's screenshots in every listing locale (and the generated hero when its right side shows the surface), the manifest and captions (LIST-8), `store-assets/web/screenshots/` and the README images that use them (README-3, D-132), and the website page's images (LIST-12). One stale set is the drift this rule exists to stop, so a set is never updated alone.
 
 **When.** The agent making the UI change flags the affected screenshots in its report, and the release that ships the change recaptures them: captures follow LIST-8 (real installed app, synthetic data, dark mode, approval by the maintainer before commit) and go live with that release, so no listing shows UI newer than the installed build. The release's website step (D-133) then publishes the same images on the website.
+
+### LIST-14: App Store answers are recorded, and the maintainer approves them
+
+- **Status:** Decided (D-142). Existing (1 of 1: persistent)
+- **Applies to:** Apple
+- **Reference:** `persistent/store-assets/apple/app-store-readiness.md`
+- **Why:** App Privacy, age rating, content rights and the EU trader status are legal declarations. Answers that exist only in a web form cannot be checked against what the app does when it changes.
+
+- The repo records each answer with its reason, and a change that alters one (new data collected, a new permission, a new kind of shared content) updates the record in the same commit. The answers agree with Play's data safety form, and a difference says why.
+- The maintainer approves the privacy, age rating, content rights and trader answers. An agent may draft them and enter the approved ones.
+- China mainland is left out of availability unless the product has the filings it requires.
+- The review notes say how to reach the app's main feature. This matters most for a menu-bar app, which opens no window of its own. Reviewer credentials follow SEC-14 and never go in the repo.

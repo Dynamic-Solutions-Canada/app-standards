@@ -161,12 +161,13 @@ The script is exposed as `check:l10n` (D-067; tray-control-for-wsl's `check:stri
 ### LOC-10: The supported list is declared to the OS
 
 - **Status:** Existing (6 of 7 on 2026-11-16; little-launcher's single declared language, FIX-020, is resolved since; recount pending)
-- **Applies to:** Windows, Android
+- **Applies to:** Windows, Android, Apple
 - **Reference:** `tray-control-for-wsl/WslMonitorMSIX/Package.appxmanifest`, `phonelock/companion/src/main/res/xml/locales_config.xml`
 - **Why:** Windows, Android and both stores decide what to offer a user from the declaration, not from the files the app happens to ship.
 
 - **MSIX:** one `<Resource Language>` entry per identity, nine in the standard order with `en-US` first, or exactly one for an English-only app.
 - **Android:** `res/xml/locales_config.xml` listing the nine identities, referenced by `android:localeConfig`, so the system per-app language setting works; `resourceConfigurations` limited to the shipped catalogs.
+- **Apple:** the built app holds `.lproj` folders, or a `CFBundleLocalizations` list, for the shipped catalogs only. The App Store takes the languages it shows from the build, and Electron adds about 55 unless electron-builder's `electronLanguages` limits them. Reference: `persistent/.github/workflows/mac-app-store.yml`, which fails on any other set.
 - **Web:** `<html lang>` is set to the resolved identity at runtime, not left at a hardcoded `en`, in a localized app.
 
 The declaration is checked against the supported list by LOC-9, so adding a catalog without declaring it fails the build.

@@ -117,7 +117,7 @@ A repo that consumes kits as submodules checks them out so calls resolve, but sc
 - **Reference:** `repilot/.github/workflows/` (`build-msix.yml` "Build and Package", `store-publish.yml` "Publish to Microsoft Store")
 - **Why:** The same job under the same name can be found, compared and copied across repos; today `release.yml` means an Android release in two repos and a GitHub Release in a third.
 
-One file name per job across repos, and a Title Case display name. All eight file names are set by D-048.
+One file name per job across repos, and a Title Case display name. The Apple file names are set by D-142 and the others by D-048.
 
 | Job | File | Display name |
 | --- | --- | --- |
@@ -128,6 +128,8 @@ One file name per job across repos, and a Title Case display name. All eight fil
 | Tag-triggered release for other stacks | `release.yml` | Release |
 | Play upload (reusable) | `play-publish.yml` | Publish to Google Play |
 | Play track status | `play-check.yml` (2 of 3 repos that have one: persistent, printstream) | Play Check |
+| Mac App Store build and upload | `mac-app-store.yml` | Mac App Store |
+| iOS App Store build and upload | `ios-app-store.yml` | iOS App Store |
 | Credential expiry reminder | `credential-expiry.yml` | Credential Expiry |
 
 A monorepo with several lanes adds the lane after the job word (`release-linux.yml`).
@@ -144,8 +146,11 @@ The baseline workflows for CI, CodeQL, MSIX build and Store publish are reusable
 ### CI-11: Store credentials in workflows
 
 - **Status:** Existing (shared secret names and the expiry reminder in most publishing repos, rechecked 2026-11-25; recount pending)
-- **Applies to:** Windows, Web, Android repos that publish to a store
+- **Applies to:** Windows, Web, Android, Apple repos that publish to a store
 - **Reference:** `repilot/.github/workflows/store-publish.yml` (Store secret names); `sonarbridge/.github/workflows/release.yml` (Play secret names); `persistent/.github/workflows/credential-expiry.yml` (reminder)
 - **Why:** One set of names lets a workflow move between repos unchanged, and an expired credential otherwise shows up as a failed release.
 
 Workflows that publish to a store use the secret names already shared by the reference workflows, and never a repo-specific name for the same credential. Every Microsoft Store app publishes through the one shared Entra app registration ("MS Store Publisher"), so the client and tenant IDs are the same in every repo and a new Store app reuses them rather than registering its own. The registration has one active client secret, used by every organisation that publishes (Dynamic-Solutions-Canada and PrintStreamApp), so a rotation is one new secret. All the apps are in one Partner Center account, so the seller ID is the same everywhere too. In Dynamic-Solutions-Canada the four credentials and the `STORE_SECRET_EXPIRES` variable (ISO date) are organisation secrets and an organisation variable, granted to the Store repos, and repos hold no copies (a repo-level secret of the same name would override them). Entra descriptions cannot be edited later, so a new secret's description names its purpose when it is created. A new secret is saved under the user-level credential rules when it is created, since Entra shows the value only once, and the old secret is deleted once a Store run has succeeded on the new one. Any repo whose workflows use a credential that expires carries a weekly reminder workflow that fails or opens an issue before the expiry date. How a secret may be used inside a job is SEC-10 in [security.md](security.md); how credentials are stored and rotated is in the user-level agent rules (kept outside this repo).
+
+Apple publishing uses `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID` and `APP_STORE_CONNECT_API_KEY` for the upload, and `MAC_APP_DISTRIBUTION_P12`, `MAC_INSTALLER_DISTRIBUTION_P12`, `MAC_CERTIFICATES_PASSWORD` and `MAC_APP_STORE_PROFILE` for signing a Mac build. The certificates and profiles last about a year, so `MAC_CERTIFICATES_EXPIRES` feeds the same reminder. Reference: `persistent/.github/workflows/mac-app-store.yml`.
+

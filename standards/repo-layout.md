@@ -91,9 +91,9 @@ A WinUI app inside a web monorepo (persistent) keeps this same set under `apps/d
 ├── apps/
 │   ├── api/                    Express API; src/server.ts (entry), src/app.ts, src/lib/, src/routes/
 │   ├── web/                    Vite and React; src/pages/, src/components/, src/lib/
-│   ├── mobile/                 Capacitor shell, if any
+│   ├── mobile/                 Capacitor shell, if any (Android and iOS)
 │   ├── desktop/                Windows host, if any (LAYOUT-1 shape inside)
-│   └── linux-desktop/          Electron host, if any
+│   └── electron-desktop/       Electron host for Linux and macOS, if any
 ├── packages/
 │   └── shared/                 contracts shared by api and web
 ├── integrations/               add-ons published elsewhere, if any (see LAYOUT-5)

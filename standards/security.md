@@ -31,13 +31,14 @@ No credential, token, or API key is written to `settings.json` or to a log. A Wi
 ### SEC-2: Credentials and app data on Android and other native hosts
 
 - **Status:** Decided (D-081). Existing (1 of 2 native Android apps declares its backup setting: phonelock; 3 of 3 Capacitor shells do). Encrypted token storage on Android is a proposed norm; the audit did not check how the Android apps store tokens
-- **Applies to:** Android, Web (Capacitor, Electron and Linux hosts)
+- **Applies to:** Android, Apple, Web (Capacitor, Electron and Linux hosts)
 - **Reference:** `phonelock` manifests (explicit backup setting); `printstream/apps/desktop/electron/src/state-store.ts` (owner-only state files)
 - **Why:** A token copied into a cloud backup or readable by another local account has left the app's control without anyone deciding it should.
 
 - **Android:** tokens and keys are stored encrypted with a key held by the platform keystore, never in plain preferences. The manifest always states its backup setting explicitly; the default is off, and turning it on needs a written reason and backup rules that exclude credentials. Cleartext traffic is off unless the product has a documented need (for example a self-hosted server on a local network), and then it is stated in the privacy policy.
+- **Apple:** a sandboxed Mac app keeps its data in its own container. Native tokens and keys go in the Keychain, available only after first unlock and only on this device, so they are not copied to another one through a backup.
 - **Electron and Linux hosts:** state and log files are readable only by the owning user, and credentials use the operating system's credential store where one exists.
-- **Capacitor shells:** follow the Android rules; the session stays in the web view.
+- **Capacitor shells:** follow the Android or Apple rules for their platform; the session stays in the web view.
 
 ### SEC-3: Credentials and secrets in web products
 
@@ -141,7 +142,7 @@ This rule adds the one requirement that is about the secrets themselves: a secre
 ### SEC-11: Signing key custody
 
 - **Status:** Proposed as a whole; Decided (D-021) for phonelock. Existing in part (no certificate or production keystore is tracked in any in-scope repo; which key signs debug builds was not verified for every app)
-- **Applies to:** Windows, Android
+- **Applies to:** Windows, Android, Apple
 - **Reference:** `sonarbridge/android/app/build.gradle.kts` and its release workflow
 - **Why:** A lost signing key ends an app's update path, and a leaked one lets someone else ship as the publisher. Neither can be patched afterwards.
 
@@ -150,6 +151,7 @@ This rule adds the one requirement that is about the secrets themselves: a secre
 - Production keys never sign debug builds. Debug and local development builds use a separate development key; the shared Windows development certificate is supplied by the build tooling and is git-ignored in every Windows-building repo (FIX-002).
 - One application id has one signer across every channel it ships on; DIST-8 in [distribution.md](distribution.md) owns that rule (D-021 for phonelock). Where a store holds the app signing key, the upload key is the only one the maintainer keeps, and the published signing certificate fingerprint is recorded so releases can be checked against it.
 - Which signer each build context uses is DIST-2 (Windows) and DIST-8 (Android) in [distribution.md](distribution.md).
+- **Apple:** the distribution certificates, their private keys, the provisioning profiles and the App Store Connect API key are production keys under this rule. Apple shows an API key file once, so it is saved when it is created. A lost certificate can be revoked and replaced without harming installed apps.
 - A throwaway certificate created for a single CI packaging check (DIST-2) is outside these custody rules: it is never a production or development signing key, is never stored, and signs nothing that is published.
 
 ### SEC-12: Dependency update cadence

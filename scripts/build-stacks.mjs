@@ -25,6 +25,7 @@ const STACKS = [
   { key: 'Windows', file: 'windows.md', title: 'Windows apps', blurb: 'WinUI tray and desktop apps, including Windows desktop hosts inside web monorepos.' },
   { key: 'Web', file: 'web.md', title: 'Web apps', blurb: 'Node and TypeScript monorepos.' },
   { key: 'Android', file: 'android.md', title: 'Android apps', blurb: 'Native Android apps and Android shells of web products.' },
+  { key: 'Apple', file: 'apple.md', title: 'Apple apps', blurb: 'Mac App Store and iOS App Store apps, including the Electron and Capacitor shells of web products.' },
   { key: 'HA', file: 'home-assistant.md', title: 'Home Assistant integration', blurb: 'Home Assistant integrations, including ones generated from a parent repo.' },
   { key: 'Kit', file: 'kits.md', title: 'Shared kits', blurb: 'Shared projects consumed by apps: winui-app-kit, apps-promo, devkit.' },
 ]

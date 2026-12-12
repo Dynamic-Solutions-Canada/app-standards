@@ -31,6 +31,7 @@ No repo follows every rule below. Copy the named part of each reference, as the 
 | Windows | `<Version>` in `Directory.Build.props`, three-part semver | The packaging script stamps the manifest; the fourth MSIX part is 0 for the Store and is used only for dev builds |
 | Web | Root `package.json` | The root version is the product version and every workspace is aligned to it, with a check script that fails on drift (D-060) |
 | Android | The tag | For new apps (D-059): version name is the tag without `v`, and the version code is computed from it. The three schemes already on devices (tag-encoded, run number plus offset, commit count) stay as they are |
+| Apple | The host's own version file (`package.json` for Electron, the Xcode project for iOS) | The marketing version. The build number is the workflow's run number (DIST-13). A Mac app that shares its host with Linux shares its version too |
 | HA | `manifest.json` in the parent repo | Independent of the parent product's version (REL-10) |
 | Kit | `package.json` (devkit) or `<Version>` in `Directory.Build.props` (winui-app-kit) | See REL-11 |
 
@@ -51,7 +52,7 @@ The notes for the version are written and approved first (REL-6). Then the versi
 - **Why:** One rule lets a reader tell what a tag released without knowing the repo's history.
 
 - `vX.Y.Z` is the product's primary deliverable.
-- Every other deliverable in the same repo is a lane, tagged `<lane>-vX.Y.Z` (`desktop-v1.2.3`, `android-v1.2.3`, `linux-v1.2.3`). The `v` is always present.
+- Every other deliverable in the same repo is a lane, tagged `<lane>-vX.Y.Z` (`desktop-v1.2.3`, `android-v1.2.3`, `linux-v1.2.3`, `mac-v1.2.3`, `ios-v1.2.3`). The `v` is always present.
 - Tags a person or release script pushes are annotated, always, and sit on the default branch. A tag a workflow creates through the Releases API (a CI-built lane such as printstream's desktop or server packages) may be lightweight.
 - Tags produced by automation for content-addressed builds (printstream's server packages) are outside this rule, as D-060 notes.
 - Existing tags are never renamed. persistent moves Android to `android-v*` at its next release so that `v*` can mean the product, and printstream's desktop lane gains the `v`.
@@ -101,13 +102,15 @@ There is no separate `CHANGELOG.md`; the per-version files are the changelog, an
 ### REL-7: A tag creates a store draft; publishing is a second step
 
 - **Status:** Decided (D-062). Existing (tag-triggered submission in 5 of 8 store flows; manual dispatch in 3 of 8)
-- **Applies to:** Windows, Android, and store lanes of Web products
+- **Applies to:** Windows, Android, Apple, and store lanes of Web products
 - **Reference:** `persistent/.github/workflows/store-publish.yml` (manual dispatch with a draft or publish choice)
 - **Why:** Tag-triggered publishing has already needed a hard-coded tag exclusion (FIX-029) and repair workflows in three repos.
 
 The tag workflow builds, runs the gate, and creates the store submission as a draft with the notes attached. Committing the draft for review is a separate, deliberate step: a manual workflow dispatch that checks the draft against the tag. A release that should skip a store is expressed by not running the second step, never by excluding a tag in a trigger.
 
 An app's first Microsoft Store submission is the exception: Microsoft's submission API cannot create or edit it, so it is completed in Partner Center by hand (package upload, listings, age rating, then Submit), with the package built from the tag by the same scripts CI uses. The tag's store job stops at its pending-submission guard while that draft is open, which is expected. Every later release follows the flow above.
+
+Apple's flow already has the two steps. The store workflow uploads a build, which reaches TestFlight and nobody else; attaching it to a version and submitting it for review is the second, deliberate step. The workflow is dispatched by hand, with a build-only mode as the default. The lane tag (REL-3) goes on the commit whose build was submitted.
 
 ### REL-8: The release procedure lives in a `release` skill
 
@@ -183,6 +186,7 @@ Additions per stack:
 | Windows | Version in `Directory.Build.props`. CI builds x64 and ARM64 and prepares the Store upload; the Store "What's new" text is the notes file. Assets follow [distribution.md](distribution.md). Before the bump commit: apps-promo pinned to its newest tag in the same major (PROMO-3). Post-release: promo catalog, website page, and winui-app-kit bumps when kit code changed |
 | Web | Version in the root `package.json`, mirrored to workspaces and checked. Deploy staging, then production, with the deploy script; tag the deployed commit (REL-4). Companion apps follow the Windows or Android list on their own lane tag. Post-release: exports and mirrors |
 | Android | No file to bump for new apps; the tag is the version (REL-1). CI runs unit tests, builds the bundle, uploads to Play with the notes for each listing locale (REL-6; text over the store's limit fails the run), then attaches the Play-signed APK. Post-release: track status check, website and promo |
+| Apple | Bump the host's version. Run the store workflow in upload mode from the tagged commit, wait for Apple to process the build, test it from TestFlight on a real device, attach it to the version, then submit (REL-7). The store's "What's New" is the notes file; a first version has none. Post-release: turn off reviewer access (SEC-14), website and promo |
 | HA | Bump `manifest.json` in the parent. Run the parent's tests, then the export. Pushing the export creates the tag and Release (REL-10) |
 | Kit | Bump, tag and let CI create the Release. Post-release: open the pin bump in each consumer (REL-11) |
 

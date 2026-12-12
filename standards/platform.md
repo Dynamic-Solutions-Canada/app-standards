@@ -200,7 +200,7 @@ sonarbridge keeps its documented Android Gradle Plugin and Kotlin holds; "latest
 ### PLAT-13: One host technology per platform for web products
 
 - **Status:** Decided (D-057). Existing (3 of 3 repos with host shells follow the same technology per platform: persistent, printstream, little-launcher; store-sign-controller dropped its shells when it became web only)
-- **Applies to:** Web products with native shells, Apple; Windows for the WebView2 hosts
+- **Applies to:** Web products with native shells, Android, Apple; Windows for the WebView2 hosts
 - **Reference:** `persistent/apps/desktop/` (WinUI with WebView2), `persistent/apps/electron-desktop/` (Electron, Linux and macOS), `persistent/apps/mobile/` (Capacitor)
 - **Why:** The technology per platform is already consistent. What is missing is a written contract between the host and the page it loads, which is where version skew breaks users.
 
@@ -248,6 +248,8 @@ The skeleton is written down here first and extracted into a shared package only
 - **Reference:** `persistent/apps/electron-desktop/package.json`, `persistent/.github/workflows/mac-app-store.yml`
 - **Why:** The minimum version decides who can install the app and which system features it may assume, and raising it strands installed users.
 
-- A new Apple app starts at the current major release: macOS 26, iOS 26 and iPadOS 26 (D-142). The floor is set in the build file, and the listing repeats it. It is raised only by the maintainer's decision.
-- The Xcode and Apple SDK versions come from the CI runner image, which the workflow names by version (`macos-15`), never `macos-latest`. A runner image is moved as its own change.
-- The app must build with the SDK App Store Connect currently requires. Apple announces each deadline, so it is treated like Play's `targetSdk` (PLAT-11).
+- A new Apple app starts at the floor D-142 set: macOS 26, iOS 26 and iPadOS 26. The floor is set in the build file, and the store shows it from there. It is raised only by the maintainer's decision.
+- **An Electron Mac app** is built with whatever Apple SDK its Electron version was, so the SDK moves with the Electron pin. The runner supplies only the signing, packaging and upload tools.
+- **An iOS app** is built by Xcode, so its workflow selects an Xcode version by number; a runner image holds several and its default changes. App Store Connect sets a minimum SDK for iOS uploads and announces each deadline, so it is treated like Play's `targetSdk` (PLAT-11).
+- The workflow names its runner image by version (`macos-15`), never `macos-latest`.
+

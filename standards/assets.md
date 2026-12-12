@@ -46,7 +46,7 @@ This rule owns the asset folder layout; README-9 in [readme.md](readme.md) and t
 ### ASSET-2: One vector master per mark
 
 - **Status:** Decided (D-069). Existing (1 of 11 generates everything from one source: game-is-up; printstream derives its Android icons from the web SVG)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Web, Android, Apple
 - **Reference:** `game-is-up/scripts/dev/generate-brand-icons.mjs`; `printstream/apps/mobile/scripts/android-branding.mjs`
 - **Why:** A mark drawn separately for each platform drifts. Persistent keeps one mark in three sources and asks, in a comment, that they be kept in step by hand.
 
@@ -58,7 +58,7 @@ This rule owns the asset folder layout; README-9 in [readme.md](readme.md) and t
 ### ASSET-3: One generator, sizing and packing only
 
 - **Status:** Decided (D-069). Proposed (3 on the shared generator, devkit-icons: chatmixr and displayswitchr since 2026-11-22, tray-control-for-wsl since 2026-11-23; little-launcher, repilot, immich-drive and persistent are moving, 2026-11-23). persistent, game-is-up and store-sign-controller have changed since 2026-11-23 (recount pending)
-- **Applies to:** Windows, Web, Android, Kit
+- **Applies to:** Windows, Web, Android, Apple, Kit
 - **Reference:** `game-is-up/scripts/dev/generate-brand-icons.mjs` (single entry point, resvg); `displayswitchr/assets/brand/icons.json` (a Windows target through devkit-icons, which writes the complete Windows size list)
 - **Why:** The size lists are identical for every app; only the art differs. Five copies of the list have already produced three different output sets.
 
@@ -159,8 +159,8 @@ The monochrome layer is required (it is what themed icons use) and comes from `i
 | Microsoft Store, desktop | `store-assets/microsoft/screenshots/` | PNG, 1366 x 768 or larger; one consistent size per listing | 1 to 10; aim for 4 or more |
 | Play, phone | `store-assets/play/screenshots/phone/` | PNG, 1080 x 1920 or larger, 9:16 or 16:9 | 2 to 8 |
 | Play, tablet | `store-assets/play/screenshots/tablet/` | PNG, 1200 x 1920 or larger | only if the app supports tablets |
-| App Store, Mac | `store-assets/apple/screenshots/<locale>/` | PNG with no alpha channel; 2560 x 1600 or 2880 x 1800 | 1 to 10; aim for 4 or more |
-| App Store, iPhone and iPad | `store-assets/apple/screenshots/<locale>/` | PNG with no alpha channel, at the largest size App Store Connect lists for each device family the app supports; it scales them down for smaller devices | 1 to 10 per family |
+| App Store, Mac | `store-assets/apple/screenshots/mac/<locale>/` | PNG with no alpha channel; the store takes four sizes, and the family uses 2560 x 1600 or 2880 x 1800 | 1 to 10; aim for 4 or more |
+| App Store, iPhone and iPad | `store-assets/apple/screenshots/iphone/<locale>/` and `ipad/<locale>/` | PNG with no alpha channel, at the largest size App Store Connect lists for each device family the app supports; it scales them down for smaller devices | 1 to 10 per family |
 | README and website | `store-assets/web/screenshots/` | PNG; the same files as a store set where one exists, not a recapture | up to three in the README header |
 
 The check (part of the listing validation in LIST-9) confirms dimensions, count, no alpha channel where the store forbids it, no duplicate files, that the extension matches the content, and that every file is named in `store-assets/manifest.json`. Play accepts smaller images than 1080 px but does not promote listings that use them; printstream's 390 x 844 set is below that line.
@@ -208,9 +208,16 @@ What an app repo owes the other surfaces is a stable set of paths:
 
 ### ASSET-13: Apple app icon
 
-- **Status:** Decided (D-142). Existing (1 of 1: persistent)
+- **Status:** Decided (D-142). Existing for the macOS app icon (1 of 1: persistent). Proposed for iOS and for the menu-bar icon
 - **Applies to:** Apple
-- **Reference:** `persistent/apps/electron-desktop/scripts/build.mjs` (renders the icon from `assets/brand/icon-maskable.svg`)
-- **Why:** The system masks the icon to its own shape, so art that already has rounded corners or transparent edges shows a border.
+- **Reference:** `persistent/apps/electron-desktop/scripts/build.mjs` (macOS)
+- **Why:** The two systems want opposite things. iOS masks the icon to its own shape, so rounded or transparent edges show a border; an `.icns` is drawn as supplied, so square art looks wrong beside every other Mac app.
 
-The icon is one 1024 x 1024 px square, opaque to its edges, generated from `icon-maskable.svg` (ASSET-2, ASSET-3). The packaging tool produces the smaller sizes. A menu-bar icon is separate artwork at 18 points with a 2x version, and stays legible on light and dark menu bars.
+Both come from `icon-maskable.svg` through the generator (ASSET-2, ASSET-3).
+
+| Icon | Form |
+| --- | --- |
+| macOS app (`.icns` from a packaging tool) | 1024 x 1024 px canvas, transparent, with the art clipped to an 824 px rounded square in the centre |
+| iOS and iPadOS app | 1024 x 1024 px, square and opaque to its edges |
+| Menu bar | Its own single-colour artwork at 18 points with a 2x version, legible on light and dark menu bars. persistent scales its colour app icon down today |
+

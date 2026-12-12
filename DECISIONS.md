@@ -1071,15 +1071,15 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Reversibility:** cheap. **Repos:** all.
 
 ### D-142 Apple platforms join the family
-`platform` `distribution` `branding` `store-listings` `releases` `tray` `security` `testing` `ci` `assets` `locales`
+`platform` `distribution` `branding` `store-listings` `releases` `tray` `security` `testing` `ci` `assets` `locales` `readme` `repo-layout`
 - **Decided (2026-12-12):** the standards cover Mac App Store and iOS apps as their own stack. Persistent's first Mac submission (0.3.0, 2026-12-12) supplied the practice the rules record. The maintainer settled the parts that are hard to undo: Apple's stores are the only channel, with no directly downloaded Mac build; the individual developer account is used; macOS and iOS share one bundle ID; the floor is the 26 releases; macOS uses the Electron host that Linux already has, and iOS uses Capacitor.
 - **Rejected:** a separate topic file for Apple, because each rule belongs beside its Windows and Android counterpart; and a native Swift Mac app, which would add a second copy of the host behaviour for one product.
-- **Consequence:** PLAT-16, DIST-13, DIST-14, BRAND-12, ASSET-13, LIST-14 and TRAY-13 are added, existing tables gain Apple rows, and `stacks/apple.md` is generated.
+- **Consequence:** PLAT-16, DIST-13, DIST-14, BRAND-12, ASSET-13, LIST-14 and TRAY-13 are added, existing rules and tables gain Apple (the `mac-v` and `ios-v` tags in REL-3 and the App Store badge in README-3 among them), and `stacks/apple.md` is generated.
 - **Reversibility:** permanent for bundle IDs and the App Store record; costly for the minimum version and the account; cheap for the rest. **Repos:** persistent first; any product that adds a Mac or iOS app.
 
 ### D-143 Apple apps do not push other platforms
 `promo`
-- **Decided (2026-12-12):** an Apple app does not promote the product's Android, Windows or Linux versions on its main screens or in its store listing, because App Review guideline 2.3.10 objects to that. The maintainer chose to keep them listed on the app's own Apps page, accepting the chance that App Review asks for the list to go.
+- **Decided (2026-12-12):** an Apple app does not promote the product's Android, Windows or Linux versions on its main screens or in its store listing, because App Review guideline 2.3.10 objects to other mobile platforms and app marketplaces; desktop platforms are included as a precaution. The maintainer chose to keep them listed on the app's own Apps page, accepting the chance that App Review asks for the list to go.
 - **Rejected:** hiding the Apps page on Apple platforms, which would leave people no way to find the other versions.
 - **Consequence:** PROMO-10 is added.
 - **Reversibility:** cheap. **Repos:** persistent; any product with an Apple app and apps on other platforms.

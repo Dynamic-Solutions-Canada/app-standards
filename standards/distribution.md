@@ -118,7 +118,7 @@ A Play app that has no reason to ship outside Play attaches no APK: its GitHub R
 
 - **Status:** Existing (3 repos ship an updater outside a store: phonelock, and the Linux AppImage builds of little-launcher and persistent). The artifact-name constraint is Decided (D-041)
 - **Applies to:** Android flavours not on Play; Linux desktop builds; any direct-download build
-- **Reference:** `persistent/apps/linux-desktop/` (update manifest published with the Release, install only with consent); `phonelock/tools/publish-release.sh` (version file beside the assets)
+- **Reference:** `persistent/apps/electron-desktop/` (update manifest published with the Release, install only with consent); `phonelock/tools/publish-release.sh` (version file beside the assets)
 - **Why:** Outside a store the app is the only thing that can tell the user about an update, and whatever it fetches becomes a permanent interface.
 
 - A store build has no self-updater. Play and Apple's stores forbid one; on Android it exists only in the non-Play flavour (DIST-7).
@@ -157,7 +157,7 @@ Container conventions for development belong to devkit; see `devkit/README.md`.
 - **Reference:** `persistent/.github/workflows/mac-app-store.yml` and `persistent/apps/electron-desktop/build/entitlements.mas.plist`
 - **Why:** One channel means one signer, one sandbox and no updater to maintain. A second, directly downloaded Mac build would need its own certificate, notarization and update path.
 
-- There is no directly downloaded Mac build and no updater in the app. Update checks and their controls are left out of the store build, not just disabled.
+- There is no directly downloaded Mac build and no updater in the app. The store build never starts an update check and shows no control for one.
 - macOS and iOS versions of one product share one bundle ID, so one App Store record holds both (BRAND-12).
 - The app is sandboxed with the fewest entitlements it needs. Adding one is a reviewed change that says why.
 - CI builds and signs what is uploaded, in a keychain created for the job and deleted at its end. Nothing built on a maintainer's Mac is sent to Apple. The workflow checks the signature, the sandbox entitlement and the bundled third-party notices before uploading.
@@ -171,4 +171,4 @@ Container conventions for development belong to devkit; see `devkit/README.md`.
 - **Reference:** `persistent/apps/electron-desktop/package.json` (`extendInfo`) and `src/mac-purpose-strings.test.ts`
 - **Why:** App Review questions vague purpose strings, and a person who sees one should learn what will happen. Frameworks add their own: Electron ships "This app needs access to the microphone" in every app.
 
-Every `NS…UsageDescription` in the built app says in plain words what this app does with the permission. Where a framework adds one for something the app never uses, it is replaced with text saying so, not removed, because Apple can require the string when bundled code links the API. A test fails if a framework's default text returns.
+Every `NS…UsageDescription` in the built app says in plain words what this app does with the permission. Where a framework adds one for something the app never uses, it is replaced with text saying so, not removed, because Apple can require the string when bundled code links the API. A unit test checks the replacements, and the store workflow fails if the built app still has a framework's default text.

@@ -36,8 +36,9 @@ store-assets/
     screenshots/tablet/NN-subject-theme.png
   apple/
     listings.json                  schemaVersion, locales{ title, subtitle, promotionalText, fullDescription, keywords }
-    listings.md                    limits, claims to keep true, and the console answers of LIST-14
-    screenshots/<locale>/NN-subject.png
+    listings.md                    limits and claims to keep true
+    app-store-readiness.md         the App Store answers and their reasons (LIST-14)
+    screenshots/<device>/<locale>/NN-subject-theme.png   device is mac, iphone or ipad
   web/
     social-card.jpg                1200 x 630
     screenshots/                   the set the README and the website page use
@@ -62,7 +63,7 @@ Every field a user can read on a listing (title, descriptions, feature bullets, 
 ### LIST-2: One `store-assets/` folder at the repo root
 
 - **Status:** Decided (D-066). Existing (also met by the three newer WinUI apps; printstream has root `store-assets/`, rechecked 2026-11-25; recount pending)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `persistent/store-assets/`
 - **Why:** One place per repo means one validator, one capture guide, and no sync step between two copies.
 
@@ -71,14 +72,14 @@ Use the layout above: one subfolder per store, plus `web/` for the README and we
 ### LIST-3: `listings.json` shape
 
 - **Status:** Decided (D-066). Existing (also met by the three newer WinUI apps, rechecked 2026-11-25; recount pending)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `persistent/apps/mobile/store/listings.json` (Play), `displayswitchr/store-assets/microsoft/listings.json` (Microsoft)
 - **Why:** The same shape for both stores lets one validator and one translation pass serve both, and it holds any number of locales without a schema change.
 
 Each store has one `listings.json`:
 
 - `schemaVersion` (currently `1`) and a `locales` object keyed by locale identity, in the order given in [locales.md](locales.md).
-- Each locale record uses semantic field names: `title`, `shortDescription`, `fullDescription` for both stores; the Microsoft file adds `features`, `keywords` and `screenshotCaptions`.
+- Each locale record uses semantic field names: `title` and `fullDescription` for every store; `shortDescription` for Microsoft and Play; `features`, `keywords` and `screenshotCaptions` for Microsoft; `subtitle`, `promotionalText` and `keywords` for the App Store.
 - An alias locale is `{ "copyFrom": "<identity>" }`, not a duplicated record (`en-CA` copies `en-US`, `fr-CA` copies `fr-FR`). The publisher expands aliases, because both stores need a full record per listing locale.
 - Field names are not the store's own import IDs. Mapping to Partner Center or Play fields is the publisher's job.
 - Fields that are not per-locale text (product ID, package name, privacy and website URLs, support contact, copyright, console settings) do not go in `listings.json`. A WinUI app keeps them in `windows-build.json` as today; a repo without such a build config keeps them in `store-assets/<store>/store.json`, which the publishers read and `listings.md` describes (decided 2026-11-23, PrintStream).
@@ -89,7 +90,7 @@ Ordered screenshot paths belong in `manifest.json` (LIST-8) and console-only set
 ### LIST-4: `listings.md` beside each `listings.json`
 
 - **Status:** Existing (also met by the three newer WinUI apps, rechecked 2026-11-25; recount pending)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `displayswitchr/store-assets/microsoft/listings.md` (limits and claims), `phonelock/play/data-safety.md` (answers with reasons)
 - **Why:** A listing makes promises. Writing down which ones must stay true, and why each console answer was given, is what lets a later release check them.
 
@@ -127,7 +128,7 @@ Every locale record carries every required field, and the validator rejects over
 | App Store | `subtitle` | 30 characters |
 | App Store | `promotionalText` | 170 characters |
 | App Store | `fullDescription` | 4,000 characters |
-| App Store | `keywords` | 100 characters in total, separated by commas with no spaces |
+| App Store | `keywords` | 100 bytes of UTF-8 in total, separated by commas with no spaces; a Chinese or Japanese character takes three |
 | App Store | release notes | 4,000 characters |
 
 The Microsoft `title` is the name reserved in Partner Center and must match it exactly (see [branding.md](branding.md)). These limits are the stores' and can change; when a store changes one, update this table and the validator together. French and German run longest, so write the English text with room to spare.
@@ -144,7 +145,7 @@ Where a tool demands its own layout (fastlane's `metadata/android/<locale>/` tex
 ### LIST-7: Listing locales equal UI locales
 
 - **Status:** Decided (D-010, D-125). Existing (2 of the 7 localized apps: persistent, sonarbridge)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `sonarbridge/fastlane/metadata/android/` (nine listing locales matching nine UI locales)
 - **Why:** A listing in English for an app that runs in Japanese hides the translation from the people it was made for, and a Japanese listing for an English-only app misleads them.
 
@@ -153,7 +154,7 @@ An app's listing is published in exactly the locales its interface supports ([lo
 ### LIST-8: Screenshots are named, ordered by a manifest, and captured from the real app
 
 - **Status:** Existing (also met by the three newer WinUI apps, rechecked 2026-11-25; recount pending)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Web, Android, Apple
 - **Reference:** `persistent/store-assets/manifest.json`, `persistent/store-assets/README.md`
 - **Why:** Order, caption and alt text are part of the listing. Keeping them beside the files means a reorder or a caption fix is a one-line change, not a recapture.
 
@@ -182,7 +183,7 @@ An app's listing is published in exactly the locales its interface supports ([lo
 ### LIST-10: Store release notes come from the release-notes source
 
 - **Status:** Decided (D-058, D-010). Existing (2 of 9 feed one committed file to both the store and GitHub and fail when it is missing: immich-drive, printstream; 2 of 9 publish localized notes: persistent, sonarbridge)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `immich-drive/release-notes/` with `.github/scripts/set-store-release-notes.ps1`; `persistent/apps/mobile/store/releases/<version>.json` for localized notes as they are kept today (JSON, which D-058 replaces with one Markdown file per wording catalog)
 - **Why:** Notes kept as a field in the listing file, a separate text file and a GitHub body are three texts for one release, and only one of them is what CI sends.
 
@@ -229,7 +230,7 @@ The listing source is the reference text. These must match it:
 ### LIST-13: A UI change that a screenshot shows updates every screenshot of it
 
 - **Status:** Decided (D-138). Proposed (no repo checks it yet)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Web, Android, Apple
 - **Reference:** `little-launcher/store-assets/README.md` for the capture, render and check commands
 - **Why:** Screenshots drift one small UI change at a time. Each change looks too minor to recapture for, and together they leave the Store, the README and the website showing an app that no longer exists, in some languages and not others.
 
@@ -247,6 +248,7 @@ The listing source is the reference text. These must match it:
 - **Why:** App Privacy, age rating, content rights and the EU trader status are legal declarations. Answers that exist only in a web form cannot be checked against what the app does when it changes.
 
 - The repo records each answer with its reason, and a change that alters one (new data collected, a new permission, a new kind of shared content) updates the record in the same commit. The answers agree with Play's data safety form, and a difference says why.
+- The trader status is the exception: it is a statement about the publisher, not the app, so the repo records only that it was answered and when.
 - The maintainer approves the privacy, age rating, content rights and trader answers. An agent may draft them and enter the approved ones.
 - China mainland is left out of availability unless the product has the filings it requires.
 - The review notes say how to reach the app's main feature. This matters most for a menu-bar app, which opens no window of its own. Reviewer credentials follow SEC-14 and never go in the repo.

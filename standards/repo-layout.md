@@ -306,6 +306,8 @@ Examples: `LittleLauncher-1.43.0-windows-x64-portable.zip`, `Persistent-0.30.1-a
 
 The pattern applies to new products now, and to an existing asset only where no installed updater fetches it by name. phonelock's updater does, and the little-launcher and persistent Linux updaters have not been checked, so those names stay until each is checked; a rename attaches both names for one release. Which files a release attaches is in [releases.md](releases.md) and [distribution.md](distribution.md).
 
+A package that is only uploaded to a store and never offered for download, such as the Mac App Store `.pkg`, is outside this pattern.
+
 ### LAYOUT-13: No build output is committed
 
 - **Status:** Decided (D-042). Existing (13 of 15; the exceptions are a `.vsix` in devkit and a firmware image in sonarbridge)

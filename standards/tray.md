@@ -196,8 +196,8 @@ The block 6720 to 6729 sits inside 6717 to 6766, which IANA listed as unassigned
 | --- | --- |
 | Presence | A menu-bar icon with no Dock icon (`LSUIElement`), even while a window is open |
 | Click | Opens or closes the window under the icon, as TRAY-4 |
-| Right-click or Control-click | Opens the menu, in the order of TRAY-5. The last item is "Quit", not "Exit" |
-| Closing a window | Never quits (TRAY-8) |
-| Standard shortcuts | An application menu exists although it is rarely seen, because Cmd+C, Cmd+V and Cmd+Q work only through it |
+| Right-click or Control-click | Opens the menu, in the order of TRAY-5. The last item is "Quit", not "Exit". persistent's menu lacks "Open logs folder", which is parity work |
+| Closing a window | Never quits (TRAY-8). Quit in the menu and Cmd+Q are the two ways out |
+| Standard shortcuts | An application menu exists although it is never shown, because Cmd+C, Cmd+V and Cmd+Q work only through it |
 | Starting at sign-in | The system's own login item. It is off until the user turns it on, as App Review requires. The switch shows the state read from macOS, never a stored copy (the D-073 principle) |
 | Icon states | The menu bar may also show short text, for example the title of a ringing reminder, when the state matters more than the space |

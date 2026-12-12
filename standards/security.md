@@ -169,7 +169,7 @@ This rule adds the one requirement that is about the secrets themselves: a secre
 ### SEC-13: Backup, export and deletion
 
 - **Status:** Decided (D-025). Existing (server backup in 1 of 4 web products: printstream; account controls in persistent)
-- **Applies to:** Web, Windows, Android
+- **Applies to:** Web, Windows, Android, Apple
 - **Reference:** printstream's server backups (self-hosted backup); persistent's account settings (account controls)
 - **Why:** Google Play requires an account-deletion path, self-hosters expect a stated answer, and a lost database cannot be recovered.
 
@@ -186,7 +186,7 @@ Client apps also document every place they write outside their own data folder a
 ### SEC-14: Demo mode and store-review access
 
 - **Status:** Decided (D-083). Existing (4 of 4 web products have a mechanism, each different; 1 of 4 refuses its development switch in production: store-sign-controller)
-- **Applies to:** Web, and any app whose store listing needs reviewer credentials
+- **Applies to:** Apple, Web, and any app whose store listing needs reviewer credentials
 - **Reference:** `store-sign-controller/apps/api/src/lib/env.ts`
 - **Why:** Reviewer logins are a recurring store requirement and a recurring way to leave a back door open.
 

@@ -106,7 +106,7 @@ Use the lowest rung that can prove the thing:
 | Windows (host toolchain or the Windows build VM, through `scripts/windows-build`) | XAML compile (`verify:desktop`), packaging, install of the dev package, guarded native UI suites |
 | Android VM or emulator | UI checks and screenshots that need a running Android system but no real hardware |
 | Mac | Building and running the Mac and iOS apps; the iOS Simulator; a development-signed sandbox build |
-| macOS virtual machine | Screenshots and clean-profile checks on a desktop with nothing personal on it. It cannot sign in to the App Store, so it runs an unsigned build, never the store build |
+| macOS virtual machine | Screenshots and clean-profile checks on a desktop with nothing personal on it. The store build does not run there, so it uses a local build with an ad hoc signature |
 | TestFlight | The uploaded build itself, with its real sandbox and signature: required before every Apple submission |
 | Physical device | Hardware paths, pairing, lock and power behaviour, and the final check before a store release |
 

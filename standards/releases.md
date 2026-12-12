@@ -38,7 +38,7 @@ No repo follows every rule below. Copy the named part of each reference, as the 
 ### REL-2: The bump is one commit that carries the notes
 
 - **Status:** Decided (D-097). Proposed (repos that bump a file spell the commit subject three ways, and none carries the notes file in that commit by rule)
-- **Applies to:** Windows, Web, Kit; Android has no file to bump
+- **Applies to:** Apple, Windows, Web, Kit; Android has no file to bump
 - **Reference:** `printstream/.agents/skills/release/SKILL.md` (notes approved before version files change)
 - **Why:** One commit that holds both the version and its notes makes the tag self-describing and lets CI check the pair.
 
@@ -80,6 +80,8 @@ The tag workflow creates the Release; nobody creates or edits one by hand. The R
 - Ends with the AI disclosure line that the user-level agent rules require on public GitHub posts, appended by CI to every Release in the one wording confirmed in D-097: `*AI disclosure: this release and the related code were written with the assistance of AI.*` It is written by 5 of the 7 CI-releasing repos today, in three wordings.
 - Is marked "Latest" only for the primary lane.
 - Carries the assets defined in [distribution.md](distribution.md), or none.
+
+An Apple lane has no GitHub Release: nothing can be downloaded from one (DIST-13), and the tag only marks what was submitted.
 
 A flow that must stay a local script (phonelock, until it has workflows) meets the same content rules.
 
@@ -186,7 +188,7 @@ Additions per stack:
 | Windows | Version in `Directory.Build.props`. CI builds x64 and ARM64 and prepares the Store upload; the Store "What's new" text is the notes file. Assets follow [distribution.md](distribution.md). Before the bump commit: apps-promo pinned to its newest tag in the same major (PROMO-3). Post-release: promo catalog, website page, and winui-app-kit bumps when kit code changed |
 | Web | Version in the root `package.json`, mirrored to workspaces and checked. Deploy staging, then production, with the deploy script; tag the deployed commit (REL-4). Companion apps follow the Windows or Android list on their own lane tag. Post-release: exports and mirrors |
 | Android | No file to bump for new apps; the tag is the version (REL-1). CI runs unit tests, builds the bundle, uploads to Play with the notes for each listing locale (REL-6; text over the store's limit fails the run), then attaches the Play-signed APK. Post-release: track status check, website and promo |
-| Apple | Bump the host's version. Run the store workflow in upload mode from the tagged commit, wait for Apple to process the build, test it from TestFlight on a real device, attach it to the version, then submit (REL-7). The store's "What's New" is the notes file; a first version has none. Post-release: turn off reviewer access (SEC-14), website and promo |
+| Apple | Bump the host's version and merge. The tag comes last instead of fourth: run the store workflow in upload mode from that commit, wait for Apple to process the build, test it from TestFlight on a real device, attach it to the version, submit (REL-7), then tag the submitted commit. The store's "What's New" is the notes file; a first version has none. Post-release: turn off reviewer access (SEC-14), website and promo |
 | HA | Bump `manifest.json` in the parent. Run the parent's tests, then the export. Pushing the export creates the tag and Release (REL-10) |
 | Kit | Bump, tag and let CI create the Release. Post-release: open the pin bump in each consumer (REL-11) |
 

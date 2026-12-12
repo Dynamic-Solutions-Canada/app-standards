@@ -25,6 +25,8 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 
 | Rule | Status |
 | --- | --- |
+| ASSET-2: One vector master per mark | Decided |
+| ASSET-3: One generator, sizing and packing only | Decided |
 | ASSET-8: Naming | Proposed |
 | ASSET-9: Screenshot sizes and checks | Existing |
 | ASSET-10: README images | Decided |
@@ -96,6 +98,7 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | DOCS-5: One copy per topic, with a scope header | Decided |
 | DOCS-6: Reference docs kept apart from working notes | Proposed |
 | DOCS-7: Link to shared documentation; do not copy it | Decided |
+| DOCS-8: Privacy policy | Decided |
 | DOCS-10: Protocol and contract documents | Decided |
 | DOCS-11: No changelog file; release notes are per version | Decided |
 | DOCS-12: Docs stay true and follow the writing rules | Existing |
@@ -107,6 +110,7 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | LOC-2: How the set is named | Proposed |
 | LOC-3: Fully localized or English only, with named exemptions | Decided |
 | LOC-10: The supported list is declared to the OS | Existing |
+| LOC-11: Listing and release-note locales track the UI locales | Decided |
 
 ## [Logging, diagnostics and privacy disclosure](../standards/logging.md)
 
@@ -114,6 +118,7 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | --- | --- |
 | LOG-6: What must not be logged | Proposed |
 | LOG-9: No telemetry and no hosted crash reporting | Decided |
+| LOG-11: Notifications | Existing |
 
 ## [Platform baselines](../standards/platform.md)
 
@@ -145,6 +150,7 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | Rule | Status |
 | --- | --- |
 | REL-1: One version source per deliverable | Existing |
+| REL-2: The bump is one commit that carries the notes | Decided |
 | REL-3: Tag format and lanes | Decided |
 | REL-5: CI creates the GitHub Release | Existing |
 | REL-6: Release notes are a committed file, written for users | Decided |
@@ -160,6 +166,7 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | --- | --- |
 | HYG-1: A licence file in every repo | Decided |
 | HYG-2: No licence headers in source files | Decided |
+| HYG-3: Third-party notices for shipped binaries | Decided |
 | HYG-4: Default branch and topic branches | Existing |
 | HYG-5: Commit subjects | Existing |
 | HYG-6: `.gitignore` | Decided |
@@ -189,6 +196,8 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | SEC-10: CI tokens, action pinning and secrets | Decided |
 | SEC-11: Signing key custody | Proposed as a whole; Decided |
 | SEC-12: Dependency update cadence | Decided |
+| SEC-13: Backup, export and deletion | Decided |
+| SEC-14: Demo mode and store-review access | Decided |
 | SEC-15: Reporting a vulnerability | Decided |
 
 ## [Shared kits](../standards/shared-kits.md)
@@ -202,9 +211,16 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | Rule | Status |
 | --- | --- |
 | LIST-1: Listing text lives in the repo | Decided |
+| LIST-2: One `store-assets/` folder at the repo root | Decided |
+| LIST-3: `listings.json` shape | Decided |
+| LIST-4: `listings.md` beside each `listings.json` | Existing |
 | LIST-5: Required fields and limits | Existing |
+| LIST-7: Listing locales equal UI locales | Decided |
+| LIST-8: Screenshots are named, ordered by a manifest, and captured from the real app | Existing |
 | LIST-9: CI is the only publisher, and it validates first | Existing |
+| LIST-10: Store release notes come from the release-notes source | Decided |
 | LIST-12: README, listing, website page and promo catalog say the same thing | Decided |
+| LIST-13: A UI change that a screenshot shows updates every screenshot of it | Decided |
 | LIST-14: App Store answers are recorded, and the maintainer approves them | Decided |
 
 ## [Testing](../standards/testing.md)

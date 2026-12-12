@@ -30,7 +30,7 @@ Display names are spaced words in title case, except the ones settled as one wor
 - **Reference:** `repilot/RepilotMSIX/Package.appxmanifest`
 - **Why:** The Microsoft Store rejects a package whose publisher display name does not match the account exactly.
 
-The publisher display name is "Dynamic Solutions (CA)", used unchanged in every manifest; it must match what Partner Center shows for the account. Persistent's desktop app is corrected to it. The same name is used in store listings and on the promo page.
+The publisher display name is "Dynamic Solutions (CA)", used unchanged in every manifest; it must match what Partner Center shows for the account. Persistent's desktop app is corrected to it. The same name is used in store listings and on the promo page. The App Store is the exception: it shows the account holder's name (BRAND-12).
 
 ### BRAND-3: Copyright holder
 
@@ -82,12 +82,12 @@ A permanent identity may carry an old product name; Repilot's does. That is reco
 
 ### BRAND-7: Android application ids
 
-- **Status:** Decided (D-011). Existing (1 of 4 Android ids uses the company namespace: sonarbridge; 2 of 4 use the product's own domain: persistent, printstream)
+- **Status:** Decided (D-011). Existing (2 of 4 Android ids use the company namespace: sonarbridge and persistent's Play app; printstream uses the product's own domain)
 - **Applies to:** Android
 - **Reference:** `sonarbridge/android/app/build.gradle.kts`
 - **Why:** An application id cannot change after the first Play upload, and it should show who published the app.
 
-A new Android app uses `ca.dynamicsolutions.<app>`, or the reversed product domain when the product has its own (`app.printstream`, `ca.persistent.app`). No other namespace is used for new apps. phonelock's Play-bound parent app is renamed to `ca.dynamicsolutions.phonelock.parent` before its first Play upload. Published ids are permanent and are recorded in the registry.
+A new Android app uses `ca.dynamicsolutions.<app>`, or the reversed product domain when the product has its own (`app.printstream`). No other namespace is used for new apps. phonelock's Play-bound parent app is renamed to `ca.dynamicsolutions.phonelock.parent` before its first Play upload. Published ids are permanent and are recorded in the registry.
 
 ### BRAND-8: About block and support links
 

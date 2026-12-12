@@ -163,7 +163,7 @@ The script is exposed as `check:l10n` (D-067; tray-control-for-wsl's `check:stri
 - **Status:** Existing (6 of 7 on 2026-11-16; little-launcher's single declared language, FIX-020, is resolved since; recount pending)
 - **Applies to:** Windows, Android, Apple
 - **Reference:** `tray-control-for-wsl/WslMonitorMSIX/Package.appxmanifest`, `phonelock/companion/src/main/res/xml/locales_config.xml`
-- **Why:** Windows, Android and both stores decide what to offer a user from the declaration, not from the files the app happens to ship.
+- **Why:** Windows, Android, Apple and their stores decide what to offer a user from the declaration, not from the files the app happens to ship.
 
 - **MSIX:** one `<Resource Language>` entry per identity, nine in the standard order with `en-US` first, or exactly one for an English-only app.
 - **Android:** `res/xml/locales_config.xml` listing the nine identities, referenced by `android:localeConfig`, so the system per-app language setting works; `resourceConfigurations` limited to the shipped catalogs.
@@ -175,7 +175,7 @@ The declaration is checked against the supported list by LOC-9, so adding a cata
 ### LOC-11: Listing and release-note locales track the UI locales
 
 - **Status:** Decided (D-010). Existing (2 of 7: persistent, sonarbridge)
-- **Applies to:** Windows, Web, Android apps with a store listing
+- **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `sonarbridge/fastlane/metadata/android/`
 - **Why:** The set is one promise to the user, made in the store before the app is installed and kept inside it.
 

@@ -1063,6 +1063,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** KIT-6 and the REL-12 checklist name the check, and each app's skill runs it in its first step. A kit release may reach an app only at that app's next release.
 - **Reversibility:** cheap; a release-procedure step. **Repos:** every app that pins a shared kit.
 
+### D-141 Delivery is a defined procedure, with a standards check
+`releases` `ai-docs`
+- **Decided (2026-12-11):** delivering finished work has one order: plan, review, commit and push, then the repo's own release or deploy skill, then a report (REL-13). The review also checks the change against the standards for the areas it touches. The standards own the procedure; the shared `deliver` skill that runs it stays in the maintainer's user-level configuration, because it also carries that person's authorizations.
+- **Rejected:** moving the skill into this repo, which would publish personal authorizations; checking every standard on every delivery, which is slow and mostly irrelevant; and repeating release-only rules in the delivery step, where they would be missed whenever a release is run without it.
+- **Consequence:** REL-13 is added. The `deliver` skill gains the check. A repo that deploys without a `deploy` skill gets one, starting with store-sign-controller.
+- **Reversibility:** cheap. **Repos:** all.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.

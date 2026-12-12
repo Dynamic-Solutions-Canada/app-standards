@@ -146,6 +146,7 @@ Home Assistant integrations, including ones generated from a parent repo. The ru
 | REL-9: Post-release steps are part of the release | Decided |
 | REL-10: Satellite repos release from the parent's export | Existing |
 | REL-12: Release checklist per stack | Proposed |
+| REL-13: Finished work is delivered in one order | Decided |
 
 ## [Repo hygiene](../standards/repo-hygiene.md)
 

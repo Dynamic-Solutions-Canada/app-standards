@@ -163,6 +163,7 @@ Shared projects consumed by apps: winui-app-kit, apps-promo, devkit. The rules b
 | REL-9: Post-release steps are part of the release | Decided |
 | REL-11: Kits are tagged and consumers pin tags | Decided |
 | REL-12: Release checklist per stack | Proposed |
+| REL-13: Finished work is delivered in one order | Decided |
 
 ## [Repo hygiene](../standards/repo-hygiene.md)
 

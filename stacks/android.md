@@ -182,6 +182,7 @@ Native Android apps and Android shells of web products. The rules below apply to
 | REL-8: The release procedure lives in a `release` skill | Existing |
 | REL-9: Post-release steps are part of the release | Decided |
 | REL-12: Release checklist per stack | Proposed |
+| REL-13: Finished work is delivered in one order | Decided |
 
 ## [Repo hygiene](../standards/repo-hygiene.md)
 

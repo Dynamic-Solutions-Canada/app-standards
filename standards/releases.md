@@ -185,3 +185,26 @@ Additions per stack:
 | Android | No file to bump for new apps; the tag is the version (REL-1). CI runs unit tests, builds the bundle, uploads to Play with the notes for each listing locale (REL-6; text over the store's limit fails the run), then attaches the Play-signed APK. Post-release: track status check, website and promo |
 | HA | Bump `manifest.json` in the parent. Run the parent's tests, then the export. Pushing the export creates the tag and Release (REL-10) |
 | Kit | Bump, tag and let CI create the Release. Post-release: open the pin bump in each consumer (REL-11) |
+
+### REL-13: Finished work is delivered in one order
+
+- **Status:** Decided (D-141)
+- **Applies to:** all
+- **Reference:** the maintainer's user-level `deliver` skill, installed as AI-9 in [ai-docs.md](ai-docs.md) describes
+- **Why:** A review, a standards check or a deploy that depends on someone remembering it is skipped on the day it matters.
+
+Delivering finished work means these steps, in this order:
+
+1. **Plan.** Confirm the change is the whole scope and nothing else is in the tree, and name the release or deploy steps that will follow.
+2. **Review.** Review the whole change, including commits not yet pushed, for bugs and against these standards, and fix what is found.
+3. **Commit and push**, through the repo's `commit` skill or the shared one.
+4. **Release or deploy** with the repo's own `release` and `deploy` skills. A repo that ships has the skill for how it ships (REL-8). Without one, delivery ends at the push and says so; a release or deploy is never improvised.
+5. **Report** what is live, what was only built, and what was skipped and why.
+
+**The standards check in step 2** covers the areas the change touches, not the whole repo:
+
+- Start from the index for the repo's stack under [`stacks/`](../stacks/), and read the topic files for the areas that changed. A change to agent files, scripts or workflows has a topic file as much as a change to code does.
+- A rule the change breaks is fixed before the commit. A rule that does not fit the repo is named in the report with the reason. Where the repo's own instructions differ from a rule, they win.
+- Something that already broke a rule before the change is reported, not fixed in the same delivery.
+
+Each rule is enforced in one place, so it holds however the work ships. What a script can decide belongs in `validate` (SCRIPT-4 in [dev-scripts.md](dev-scripts.md)). What matters only when shipping, such as the newest kits (KIT-6) and fresh screenshots (LIST-13), belongs in the `release` or `deploy` skill. The delivery step repeats neither; it covers the rules that need judgement.

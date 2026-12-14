@@ -2,8 +2,6 @@
 
 Which languages the apps ship in, how that set is named, and how strings are stored, keyed, resolved and checked on each stack. Listing text is in [store-listings.md](store-listings.md); the language setting's place on the Settings page is UI-4 in [ui.md](ui.md).
 
-Counts are out of the 11 end-user apps in scope unless a rule says otherwise. Seven of them are localized (displayswitchr, tray-control-for-wsl, little-launcher, repilot, persistent, phonelock, sonarbridge); "of 7" counts those. "Of 5" counts the localized Windows apps (the first four plus Persistent's desktop app). immich-drive is localized now too and is not yet in these counts (recount pending).
-
 ## The nine-locale set
 
 | Order | Identity | Native name shown in the app | Wording catalog |
@@ -24,16 +22,16 @@ Nine identities, seven wording catalogs. This table is the single statement of t
 
 ### LOC-1: The supported set is the nine-locale set
 
-- **Status:** Existing (repilot's native names now match, rechecked 2026-11-25; recount pending)
+- **Status:** In force
 - **Applies to:** Windows, Web, Android
 - **Reference:** `persistent/packages/shared/src/locales.ts`
 - **Why:** One set across the family means one translation pass per string, one listing matrix, and a user who changes app keeps their language.
 
-A localized app supports exactly the nine identities above, in that order, with those native names, wherever the list is shown or declared (language picker, package manifest, listing). The two Canadian identities are real choices a user can pick and that the OS and stores see, even though they share wording with `en-US` and `fr-FR` today. An app does not add a tenth locale or drop one on its own; a change to the set is a change to this file first, then to every localized app. Known drift: Repilot's native names for `zh-CN` and `ja-JP` differ from the table.
+A localized app supports exactly the nine identities above, in that order, with those native names, wherever the list is shown or declared (language picker, package manifest, listing). The two Canadian identities are real choices a user can pick and that the OS and stores see, even though they share wording with `en-US` and `fr-FR` (LOC-5). An app does not add a tenth locale or drop one on its own; a change to the set is a change to this file first, then to every localized app.
 
 ### LOC-2: How the set is named
 
-- **Status:** Proposed (4 of 7 define their languages by pointing at another app, such as "the same languages as Persistent": tray-control-for-wsl, little-launcher, persistent, phonelock)
+- **Status:** In force
 - **Applies to:** all
 - **Reference:** `phonelock/README.md` `## Languages` (wording of the user-facing sentence)
 - **Why:** Naming the set after one app makes that app the standard by accident, and the reference goes stale when it changes.
@@ -45,7 +43,7 @@ A localized app supports exactly the nine identities above, in that order, with 
 
 ### LOC-3: Fully localized or English only, with named exemptions
 
-- **Status:** Decided (D-010). Existing (11 of 11 are either all nine or English only in the interface; 2 of 7 localized apps also carry all nine in their listing)
+- **Status:** In force (D-010)
 - **Applies to:** all
 - **Reference:** `persistent/docs/localization.md`
 - **Why:** A partial set is worse than either extreme: the user cannot predict which screens, listings or notes will be in their language.
@@ -55,11 +53,11 @@ An app is in one of two states, and is in the same state everywhere (interface, 
 - **Localized:** the full nine-locale set.
 - **English only:** one language, `en-US`, declared as the only language everywhere, and stated in the README.
 
-The exemptions, decided in D-010: printstream is exempt until its localization ships (in progress since 2026-11-26, D-126); game-is-up, store-sign-controller and the Home Assistant integration are exempt; immich-drive is brought into the nine-locale set because it is a paid Store app sold in the same markets as the localized ones. Kits and developer tooling (devkit's CLI, agent docs, logs) are English and are not user-facing in this sense. A new app with a store listing is localized from its first release unless an exemption is recorded in D-010.
+The exemptions, decided in D-010: printstream is exempt until its localization ships (D-126); game-is-up, store-sign-controller and the Home Assistant integration are exempt; immich-drive is not exempt, because it is a paid Store app sold in the same markets as the localized ones. Kits and developer tooling (devkit's CLI, agent docs, logs) are English and are not user-facing in this sense. A new app with a store listing is localized from its first release unless an exemption is recorded in D-010.
 
 ### LOC-4: Default, fallback and resolution
 
-- **Status:** Existing (7 of 7 default to `en-US`; the full resolution order is written down in 1 of 7: persistent)
+- **Status:** In force
 - **Applies to:** Windows, Web, Android
 - **Reference:** `persistent/packages/shared/src/locales.ts` (`resolveLocale`)
 - **Why:** The edge cases (a Traditional Chinese user, a French-speaking Swiss user, a key missing from one catalog) should behave the same in every app.
@@ -75,7 +73,7 @@ On Android and with `.resw`, the platform's own resource resolution provides mos
 
 ### LOC-5: Aliases are a mapping, not duplicated files
 
-- **Status:** Decided (D-068). Existing (6 of 7; sonarbridge ships three duplicate catalogs)
+- **Status:** In force (D-068)
 - **Applies to:** Windows, Web, Android
 - **Reference:** `persistent/packages/shared/src/locales.ts` (`localeCatalogs`); `phonelock/companion/src/main/res/` for Android
 - **Why:** A duplicated catalog is hundreds of strings to keep in step by hand for no visible difference.
@@ -84,10 +82,10 @@ On Android and with `.resw`, the platform's own resource resolution provides mos
 
 ### LOC-6: Resource mechanism per stack
 
-- **Status:** Decided (D-067, D-005). Existing (2 of 5 localized Windows apps use the kit classes: displayswitchr, tray-control-for-wsl; 2 of 2 native Android apps use `strings.xml`; 1 of 1 localized web product uses shared JSON catalogs). Counts are from 2026-11-16; little-launcher, immich-drive, repilot and tray-control-for-wsl have changed since (recount pending)
+- **Status:** In force (D-005, D-067)
 - **Applies to:** Windows, Web, Android, HA
 - **Reference:** see table
-- **Why:** Five mechanisms across seven apps means five checkers and no shared tooling. One per stack is the minimum the platforms allow.
+- **Why:** Each extra mechanism means another checker and no shared tooling. One per stack is the minimum the platforms allow.
 
 | Stack | Mechanism | Reference |
 | --- | --- | --- |
@@ -98,13 +96,13 @@ On Android and with `.resw`, the platform's own resource resolution provides mos
 | Android (native) | `strings.xml` resources, split by area once a file grows past a screenful | `phonelock/companion/src/main/res/values/` |
 | HA | Home Assistant's `strings.json` with `translations/en.json` generated from it, not hand-kept as a pair | `printstream/integrations/home-assistant/custom_components/printstream/` |
 
-Under D-067, new Windows work and the two kit apps use the kit; little-launcher and Persistent's desktop app move from their private copies of the same design to the kit's classes when they adopt the kit; Repilot's `.resw` stays. An app does not write its own `UiText`. A product with clients on several platforms keeps one catalog set shared by all of them, as persistent and little-launcher do, not one per client.
+Under D-067, a Windows app on JSON catalogs uses the kit's classes, not a private copy of the same design; Repilot keeps `.resw`, the accepted second mechanism. An app does not write its own `UiText`. A product with clients on several platforms keeps one catalog set shared by all of them, as persistent and little-launcher do, not one per client.
 
 No user-facing string is a literal in code or markup in a localized app. Symbols and formatted values are the only exceptions.
 
 ### LOC-7: Key style and placeholder syntax
 
-- **Status:** Decided (D-067, D-099). Existing (dotted keys 2 of 5 Windows apps: tray-control-for-wsl, little-launcher; `{{name}}` 3 of 5 plus the kit: displayswitchr, tray-control-for-wsl, persistent; snake_case and positional placeholders 2 of 2 native Android apps; Web 1 of 1 as shown)
+- **Status:** In force (D-067, D-099)
 - **Applies to:** Windows, Web, Android
 - **Reference:** `tray-control-for-wsl/WslMonitor/Localization/Catalogs/en-US.json`
 - **Why:** A dotted key survives a wording fix; an English sentence used as the key changes in every catalog each time the English is corrected. Named placeholders let a translator reorder a sentence.
@@ -112,7 +110,7 @@ No user-facing string is a literal in code or markup in a localized app. Symbols
 | Stack | Key style | Example | Placeholder |
 | --- | --- | --- | --- |
 | Windows (kit catalogs) | Dotted, area first, lower-case kebab segments | `distro.files-tip` | `{{name}}` |
-| Web | Today: the English sentence as the key, with dotted codes for errors (persistent, the one localized web product). Under D-099, dotted ids for new web products and new areas; persistent's existing keys stay until a planned string pass. | `error.announcement-not-found` | `{{name}}`, `<v0/>` for rich-text slots |
+| Web | Dotted ids (D-099) | `error.announcement-not-found` | `{{name}}`, `<v0/>` for rich-text slots |
 | Windows (`.resw`) | `Name.Property`, as `x:Uid` requires | `NavHome.Content` | `{0}` |
 | Android | snake_case with an area prefix | `main_add_device` | `%1$s` (always positional) |
 | HA | Home Assistant's nested keys | per the platform | `{name}` |
@@ -120,16 +118,16 @@ No user-facing string is a literal in code or markup in a localized app. Symbols
 - The area is the page or feature (`settings.`, `tray.`, `error.`). Error and status codes shared with a server use the same dotted form (`error.announcement-not-found`).
 - A placeholder name says what it holds (`{{count}}`, `{{deviceName}}`), and the same names appear in every catalog.
 - Plural or gendered sentences are separate keys or the library's plural form, never string concatenation.
-- Existing English-sentence keys in displayswitchr are not rewritten for their own sake; under D-067 they move to dotted keys at the app's next string pass. `{name}` in little-launcher changes when it adopts the kit.
+- An existing English-sentence key is not rewritten for its own sake; it moves to a dotted key in a string pass (D-067, D-099).
 
 Shared labels that every app shows (D-072: Settings, About and tray wording such as "Start with Windows", "Our other apps", "Open logs folder") are supplied by winui-app-kit in its own catalogs under the `kit.` key prefix, in the same wording catalogs as the apps. Text lookup checks the app's catalog, then the kit's, then `en-US`. Apps do not define `kit.` keys: a different wording for a shared label is a change to the kit, so the label reads the same in every app. The catalog check (LOC-9) treats `kit.` keys as owned by the kit.
 
 ### LOC-8: Catalog location and file names
 
-- **Status:** Decided (D-067). Existing (1 of 5 Windows apps uses the decided path: displayswitchr; four different paths are in use). Counts are from 2026-11-16; little-launcher, immich-drive, repilot and tray-control-for-wsl have changed since (recount pending)
+- **Status:** In force (D-067)
 - **Applies to:** Windows, Web, Android
 - **Reference:** `displayswitchr/HubDisplaySwitch/Localization/Catalogs/`
-- **Why:** The folder is where every agent and translator looks first; four names for it across five apps costs a search each time.
+- **Why:** The folder is where every agent and translator looks first; a different name in each app costs a search each time.
 
 | Stack | Location | File name |
 | --- | --- | --- |
@@ -142,7 +140,7 @@ Seven files or folders, one per wording catalog; none for the two aliases (LOC-5
 
 ### LOC-9: A catalog check runs in the normal validate step
 
-- **Status:** Decided (D-067). Existing (7 of 7 have a check, in seven implementations; 6 of 7 fail the build, and sonarbridge's `android/scripts/check-localization.py` is run by hand: neither Gradle nor a workflow calls it)
+- **Status:** In force (D-067)
 - **Applies to:** Windows, Web, Android
 - **Reference:** `winui-app-kit/scripts/check-localization.py` (the one script every WinUI app runs); `phonelock/android/companion/build.gradle.kts` `lint` block (Android)
 - **Why:** A missing key is invisible in English testing and shows as English text, or a raw key, to exactly the users the translation was for.
@@ -156,11 +154,11 @@ The check fails the build, locally and in CI ([ci.md](ci.md), [testing.md](testi
 - The identities declared to the OS (LOC-10) equal the supported list, and the catalog files on disk equal the seven wording catalogs.
 - Text follows the house writing rules the script can test (tray-control-for-wsl's rejects em dashes).
 
-The script is exposed as `check:l10n` (D-067; tray-control-for-wsl's `check:strings` is renamed) and is part of `validate`; see [dev-scripts.md](dev-scripts.md). On Android the same guarantees come from lint configured to fail release builds on missing, extra or mismatched translations, as phonelock does, or from a script wired into the build. A shared checker for the kit catalogs belongs in winui-app-kit so the two kit apps stop carrying one each; see [shared-kits.md](shared-kits.md).
+The script is exposed as `check:l10n` (D-067) and is part of `validate`; see [dev-scripts.md](dev-scripts.md). On Android the same guarantees come from lint configured to fail release builds on missing, extra or mismatched translations, as phonelock does, or from a script wired into the build. The checker for the kit catalogs lives in winui-app-kit, and an app does not carry its own copy; see [shared-kits.md](shared-kits.md).
 
 ### LOC-10: The supported list is declared to the OS
 
-- **Status:** Existing (6 of 7 on 2026-11-16; little-launcher's single declared language, FIX-020, is resolved since; recount pending)
+- **Status:** In force
 - **Applies to:** Windows, Android, Apple
 - **Reference:** `tray-control-for-wsl/WslMonitorMSIX/Package.appxmanifest`, `phonelock/companion/src/main/res/xml/locales_config.xml`
 - **Why:** Windows, Android, Apple and their stores decide what to offer a user from the declaration, not from the files the app happens to ship.
@@ -174,7 +172,7 @@ The declaration is checked against the supported list by LOC-9, so adding a cata
 
 ### LOC-11: Listing and release-note locales track the UI locales
 
-- **Status:** Decided (D-010). Existing (2 of 7: persistent, sonarbridge)
+- **Status:** In force (D-010)
 - **Applies to:** Windows, Web, Android, Apple apps with a store listing
 - **Reference:** `sonarbridge/fastlane/metadata/android/`
 - **Why:** The set is one promise to the user, made in the store before the app is installed and kept inside it.
@@ -183,27 +181,27 @@ The locale set of the interface, the package declaration, the store listing and 
 
 ### LOC-12: Translations are marked as unreviewed until a native speaker reviews them
 
-- **Status:** Decided (D-100). Existing (4 of 7 say so in writing: sonarbridge, displayswitchr, persistent, phonelock). Counts are from 2026-11-16; little-launcher, immich-drive, repilot and tray-control-for-wsl have changed since (recount pending)
+- **Status:** In force (D-100)
 - **Applies to:** Windows, Web, Android
 - **Reference:** `persistent/docs/localization.md`
-- **Why:** Every catalog so far is AI-drafted. Recording that honestly tells a future reviewer what has and has not been checked, and stops a draft being mistaken for approved copy.
+- **Why:** Catalogs start AI-drafted. Recording that honestly tells a future reviewer what has and has not been checked, and stops a draft being mistaken for approved copy.
 
-Every localized app states in writing which catalogs are AI-drafted and which have had a native-speaker review, and updates the note when a review happens. The four apps keep the note in four different places: a localization doc, a listing companion file, a comment in a catalog file and the README. Under D-100, the app's localization doc (see [docs.md](docs.md)), as one row per wording catalog, beside the list of product terms that must be translated consistently so listing text and interface text agree.
+Every localized app states in writing which catalogs are AI-drafted and which have had a native-speaker review, and updates the note when a review happens. The note lives in the app's localization doc (see [docs.md](docs.md)), as one row per wording catalog (D-100), beside the list of product terms that must be translated consistently so listing text and interface text agree.
 
 ### LOC-13: Text that stays English is listed, not accidental
 
-- **Status:** Decided (D-101). Proposed (3 of 5 localized Windows apps each translate the shared promo page's strings by exact English match: tray-control-for-wsl, repilot, persistent). Counts are from 2026-11-16; little-launcher, immich-drive, repilot and tray-control-for-wsl have changed since (recount pending)
+- **Status:** In force (D-101)
 - **Applies to:** Windows, Web, Android, Kit
 - **Reference:** `persistent/docs/localization.md` (states what stays English and why)
-- **Why:** An untranslated screen in a localized app looks like a bug unless it is a stated choice, and three private copies of the same translation table is a shape that should be extracted.
+- **Why:** An untranslated screen in a localized app looks like a bug unless it is a stated choice, and a translation table copied into each host is a shape that should be extracted.
 
 - A localized app's localization doc lists what is deliberately English: legal pages, log files, diagnostic exports, content fetched from a remote English source, and developer-only surfaces. On Windows it also notes that WinUI's own built-in control text (for example a text box's Cut, Copy, Paste and Select All menu) follows the Windows display language, not the in-app language choice: the kit does not set `PrimaryLanguageOverride`, because doing so makes "Use system setting" resolve to the last chosen language (winui-app-kit README).
 - The listing's "claims to keep true" repeats any of these a user would notice ([store-listings.md](store-listings.md), LIST-4).
-- Shared UI shipped by a kit is localized in the kit, through the same catalogs mechanism, not re-translated in each host. The promo page is the current case: apps-promo translates its own page text at its newest pin (PROMO-7 in [promo.md](promo.md)), three hosts on older pins still carry an exact-match translation table, and, from apps-promo v2.2.0, the app descriptions are translated in the catalog's own source (D-101, amended 2026-11-18). The host tables are deleted with the pin bump, including any host table that translated descriptions.
+- Shared UI shipped by a kit is localized in the kit, through the same catalogs mechanism, not re-translated in each host. The promo page is the worked example: apps-promo translates its own page text (PROMO-7 in [promo.md](promo.md)), and the app descriptions are translated in the catalog's own source (D-101, amended 2026-11-18), so a host carries no translation table for either.
 
 ### LOC-14: German addresses the user as "du"
 
-- **Status:** Decided (D-124). Converting (2026-11-26: Persistent and ImmichDrive already use "du"; DisplaySwitchr, ChatMixr, Repilot, Tray Control and the kit's German catalog are being converted)
+- **Status:** In force (D-124)
 - **Applies to:** Windows, Web, Android, Kit
 - **Why:** One product family should speak to a German user one way; a mix of "du" and "Sie" across apps, or within one, reads as careless.
 
@@ -211,9 +209,9 @@ German interface text, listing text, hero text and release notes use informal "d
 
 ### LOC-15: Shared terms are the same in every app
 
-- **Status:** Decided (D-129). Converting (2026-12-01: fixes from the AI review pass are being applied app by app)
+- **Status:** In force (D-129)
 - **Applies to:** Windows, Web, Android, Kit
-- **Why:** A user who runs two of the family's apps should not see two words for the same thing. An AI review of every catalog (2026-12-01) found the same English term translated differently between apps, and within an app that had no glossary.
+- **Why:** A user who runs two of the family's apps should not see two words for the same thing. Without a shared list, the same English term ends up translated differently between apps, and within an app that has no glossary.
 
 Each app keeps a glossary (usually `docs/localization.md`) and these family-wide terms win over any per-app choice:
 

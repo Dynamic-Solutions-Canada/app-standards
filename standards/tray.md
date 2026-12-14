@@ -2,7 +2,7 @@
 
 How a resident Windows app lives in the notification area: its icon, clicks, menu, flyout, host window, and how it starts and exits. TRAY-13 covers the menu bar on macOS.
 
-These rules apply to the 5 resident WinUI apps (displayswitchr, tray-control-for-wsl, little-launcher, immich-drive, and persistent's desktop app), and counts are out of those 5 unless a rule says otherwise. repilot is deliberately not resident (its key press is handled by a separate short-lived process), so it has no tray icon and only TRAY-9 applies to it. Android's nearest equivalent, the foreground-service notification, is not covered here.
+These rules apply to resident WinUI apps. repilot is deliberately not resident (its key press is handled by a separate short-lived process), so it has no tray icon and only TRAY-9 applies to it. Android's nearest equivalent, the foreground-service notification, is not covered here.
 
 The mechanics are provided by winui-app-kit and documented in [its README](https://github.com/Dynamic-Solutions-Canada/winui-app-kit) (local copy: `tray-control-for-wsl/external/winui-app-kit/README.md`). This file says what every app must do with them; it does not describe the kit's API. Which apps must be on the kit is KIT-2 in [shared-kits.md](shared-kits.md).
 
@@ -21,16 +21,16 @@ The mechanics are provided by winui-app-kit and documented in [its README](https
 
 ### TRAY-1: Use the kit's tray types
 
-- **Status:** Existing (2 of 5: displayswitchr, tray-control-for-wsl; the other three call `Shell_NotifyIcon` directly)
+- **Status:** In force
 - **Applies to:** Windows
 - **Reference:** `tray-control-for-wsl/WslMonitor/MainWindow.xaml.cs`; displayswitchr commit `af41968` for migrating an existing app
-- **Why:** Three menu implementations and three icon implementations are in use for the same behaviour, and the hand-written ones are the ones missing a GUID, dark-mode menus and light-taskbar support.
+- **Why:** Hand-written menu and icon implementations of the same behaviour drift, and they are the ones that miss a GUID, dark-mode menus and light-taskbar support.
 
-A resident app creates its icon with the kit's `TrayIcon` and its menu with `TrayMenu`. It does not call `Shell_NotifyIcon` itself and does not add a tray library (H.NotifyIcon is being removed). little-launcher is the one exception until the kit supports several icons per host window, because it shows one icon per launcher. An app that needs behaviour the kit lacks adds a general option to the kit (KIT-8).
+A resident app creates its icon with the kit's `TrayIcon` and its menu with `TrayMenu`. It does not call `Shell_NotifyIcon` itself and does not add a tray library. little-launcher is the one exception until the kit supports several icons per host window, because it shows one icon per launcher. An app that needs behaviour the kit lacks adds a general option to the kit (KIT-8).
 
 ### TRAY-2: Icon source and states
 
-- **Status:** Decided (D-071). Existing (3 of 5 draw the icon in code and follow the taskbar's light or dark colour: displayswitchr, tray-control-for-wsl, little-launcher; 2 of 5 load `.ico` variants: immich-drive, persistent)
+- **Status:** In force (D-071)
 - **Applies to:** Windows
 - **Reference:** `tray-control-for-wsl/WslMonitor/Classes/TrayIconRenderer.cs`
 - **Why:** A dark glyph on a dark taskbar, or a 32 px frame scaled down, is the most visible quality difference between the apps.
@@ -40,22 +40,22 @@ Either source is allowed (D-071):
 - **Drawn in code** at the exact tray pixel size for the current scaling (sharpest; the shared rasteriser is a kit candidate, KIT-9), or
 - **`.ico` files** with one variant per state, where brand artwork matters more.
 
-Either way the icon must be legible on both light and dark taskbars and switch when the taskbar colour changes. If the app has a state the user cares about (active or paused, running, offline), the icon shows it with a small, consistent change such as a dot or a muted variant, and the tooltip is the app name followed by the current state (3 of 5; persistent shows the name only). The form is `<App> – <state>` (D-071), with a spaced en dash, as displayswitchr and tray-control-for-wsl write it. Tray artwork comes from the same master as the app icon; see [assets.md](assets.md).
+Either way the icon must be legible on both light and dark taskbars and switch when the taskbar colour changes. If the app has a state the user cares about (active or paused, running, offline), the icon shows it with a small, consistent change such as a dot or a muted variant, and the tooltip is the app name followed by the current state. The form is `<App> – <state>` (D-071), with a spaced en dash, as displayswitchr and tray-control-for-wsl write it. Tray artwork comes from the same master as the app icon; see [assets.md](assets.md).
 
 ### TRAY-3: Stable GUID, and the icon always comes back
 
-- **Status:** Decided (D-071) for the GUID (3 of 5: displayswitchr, tray-control-for-wsl, little-launcher). Existing (5 of 5) for re-adding after Explorer restarts
+- **Status:** In force (D-071)
 - **Applies to:** Windows
 - **Reference:** winui-app-kit `Tray/TrayIcon.cs`
 - **Why:** Windows remembers the user's "show this icon" choice by GUID. Without one, the choice is lost whenever the executable path changes, which for a packaged app is every update.
 
-- Each app has one fixed tray GUID, generated once and never changed. It is a permanent identifier: it survives a move to the kit unchanged (as displayswitchr's did) and is recorded in the identifier registry (BRAND-10 in [branding.md](branding.md)). little-launcher uses one stable GUID per launcher.
+- Each app has one fixed tray GUID, generated once and never changed. It is a permanent identifier: it survives a move to the kit unchanged and is recorded in the identifier registry (BRAND-10 in [branding.md](branding.md)). little-launcher uses one stable GUID per launcher.
 - The icon is re-added when Explorer restarts.
-- If the icon cannot be added, the app logs a warning and opens its main surface, so it is never running with no visible way in (persistent does this today).
+- If the icon cannot be added, the app logs a warning and opens its main surface, so it is never running with no visible way in.
 
 ### TRAY-4: Clicks
 
-- **Status:** Existing (5 of 5) for left click. Decided (D-071) for double click (3 of 5 open the flyout: displayswitchr, tray-control-for-wsl, persistent)
+- **Status:** In force (D-071)
 - **Applies to:** Windows
 - **Reference:** `tray-control-for-wsl/WslMonitor/MainWindow.xaml.cs`
 - **Why:** Users click tray icons without reading; the same gesture must do the same thing in every app.
@@ -68,7 +68,7 @@ Either way the icon must be legible on both light and dark taskbars and switch w
 
 ### TRAY-5: Menu items and order
 
-- **Status:** Decided (D-071). Existing (little-launcher and immich-drive now match the order, rechecked 2026-11-25; recount pending)
+- **Status:** In force (D-071)
 - **Applies to:** Windows
 - **Reference:** `tray-control-for-wsl/WslMonitor/MainWindow.xaml.cs`
 - **Why:** The bottom of the menu is muscle memory. Settings and Exit must be where the user's hand already goes.
@@ -81,11 +81,11 @@ The order, top to bottom:
 4. A separator.
 5. **Exit:** always last. It is the only way to quit the app (TRAY-8).
 
-Menu text is localized with the rest of the app, uses sentence case, and the menu follows dark mode (the kit's `TrayMenu` does; the hand-built menus in 3 of 5 do not).
+Menu text is localized with the rest of the app, uses sentence case, and the menu follows dark mode (the kit's `TrayMenu` does).
 
 ### TRAY-6: Flyout
 
-- **Status:** Existing (2 of 5 use the kit's `FlyoutController`: displayswitchr, tray-control-for-wsl; immich-drive has its own equivalent)
+- **Status:** In force
 - **Applies to:** Windows
 - **Reference:** `displayswitchr/HubDisplaySwitch/Windows/SwitcherWindow.xaml.cs` (builds content only; the kit does the rest)
 - **Why:** The flyout is the surface users see most. Placement, dismissal and how fast it opens should not differ between apps.
@@ -94,7 +94,7 @@ A tray flyout is a window handed to the kit's `FlyoutController`: desktop acryli
 
 ### TRAY-7: Hidden host window and exit
 
-- **Status:** Existing (5 of 5) for the host window. Decided (D-074) for how it is hidden and how the app exits (displayswitchr, tray-control-for-wsl and immich-drive use the decided host; little-launcher does not, rechecked 2026-11-25; recount pending)
+- **Status:** In force (D-074)
 - **Applies to:** Windows
 - **Reference:** `tray-control-for-wsl/WslMonitor/MainWindow.xaml.cs`
 - **Why:** The tray icon needs a window that outlives every visible one, and exit must not leave the icon, a connection or a notification registration behind.
@@ -103,11 +103,11 @@ A tray flyout is a window handed to the kit's `FlyoutController`: desktop acryli
 - **Host and exit (D-074):** the host is winui-app-kit's `HostWindow`, started by `AppBootstrap.Launch`: a 1x1 window moved off-screen and shown without taking the foreground (kit v2.4.0). Teardown (saving settings, closing a connection, unregistering notifications, removing the tray icon) is added as exit steps; `HostWindow.Exit` runs them, then shuts WinUI down in order, with a 5-second backstop. No app skips teardown to exit faster.
 - **Session end:** the host runs the same exit steps when Windows shuts down, restarts, signs out or closes the app for an update (kit v2.4.0). Exit steps must be quick, because they run on the UI thread and Windows waits only a few seconds. An app does not handle `WM_ENDSESSION` itself.
 - **Windows the app keeps open:** every window the app creates itself and keeps for its lifetime without activating it (an on-screen popup, for example) is registered with `HostWindow.CloseOnExit`. WinUI cannot finish shutting down while such a window is open, so an unregistered one makes every exit wait for the backstop. The kit registers its own tray flyout and settings windows.
-- An app with its own hidden host instead of the kit's (little-launcher, persistent) keeps the same behaviour by hand until it migrates (KIT-2): exit steps, closing every hidden window, then `Application.Exit` with a backstop.
+- An app with its own hidden host instead of the kit's keeps the same behaviour by hand (KIT-2 covers moving to the kit): exit steps, closing every hidden window, then `Application.Exit` with a backstop.
 
 ### TRAY-8: Closing a window never exits
 
-- **Status:** Existing (5 of 5)
+- **Status:** In force
 - **Applies to:** Windows
 - **Reference:** any resident app
 - **Why:** A resident app that quits when its settings window closes stops doing its job without telling the user.
@@ -116,7 +116,7 @@ Closing the settings window or the flyout closes only that window; the host keep
 
 ### TRAY-9: One running copy
 
-- **Status:** Existing (6 of 6 WinUI apps use a named mutex, repilot included; 3 of 5 resident apps exit quietly on a silent second launch; 2 of 6 use the kit's `SingleInstance`)
+- **Status:** In force
 - **Applies to:** Windows
 - **Reference:** winui-app-kit `SingleInstance.cs`; `displayswitchr/HubDisplaySwitch/App.xaml.cs` (checks before settings load)
 - **Why:** Two copies means two tray icons and two writers to one settings file.
@@ -127,7 +127,7 @@ Closing the settings window or the flyout closes only that window; the host keep
 
 ### TRAY-10: Start with Windows
 
-- **Status:** Existing (3 of 5 have the full mechanics: displayswitchr, tray-control-for-wsl, little-launcher). Where the state lives is Decided (D-073) (2 of 5 follow it). The label is Decided (D-072)
+- **Status:** In force (D-072, D-073)
 - **Applies to:** Windows
 - **Reference:** winui-app-kit `Startup/StartupRegistration.cs`; `tray-control-for-wsl/WslMonitor/Pages/GeneralPage.xaml.cs`
 - **Why:** Windows, the user (in Task Manager or Settings) and group policy can all change startup behind the app's back. A switch that shows a stored copy can disagree with what will actually happen at sign-in.
@@ -145,7 +145,7 @@ The switch is labelled "Start with Windows" (D-072) and sits on the Settings pag
 
 ### TRAY-11: Global keyboard shortcuts
 
-- **Status:** Decided (D-135). Existing (2 of 6: chatmixr with its own code; displayswitchr through the kit from 1.3.0). ChatMixr moves to the kit's types at its next kit bump
+- **Status:** In force (D-135)
 - **Applies to:** Windows
 - **Reference:** winui-app-kit README "Keyboard shortcuts" (`Shortcuts/GlobalShortcuts.cs`, `Shortcuts/Shortcut.cs`, `Xaml/Settings/ShortcutRecorder.xaml`); `displayswitchr/HubDisplaySwitch/Services/SetupShortcuts.cs`
 - **Why:** A global shortcut takes its keys from every other app while it is registered, so how apps offer them, choose defaults and show them must be the same everywhere, and each app writing its own registration and recorder drifts.
@@ -162,9 +162,9 @@ An app that offers global keyboard shortcuts uses the kit's `GlobalShortcuts`, `
 
 ### TRAY-12: Home Assistant control over the ESPHome API
 
-- **Status:** Decided (D-136). Existing (1 of 6: displayswitchr, with its own copy of the code on port 6053). The shared module is in progress for winui-app-kit 3.2.0; displayswitchr moves to it and to port 6720 in one change, then tray-control-for-wsl and chatmixr adopt it
+- **Status:** In force (D-136)
 - **Applies to:** Windows
-- **Reference:** `displayswitchr/docs/home-assistant.md` for the user's side; `displayswitchr/HubDisplaySwitch/Services/HomeAssistant/HomeAssistantBridge.cs` for an app's entities and policy, until the kit module is released
+- **Reference:** `displayswitchr/docs/home-assistant.md` for the user's side; `displayswitchr/HubDisplaySwitch/Services/HomeAssistant/HomeAssistantBridge.cs` for an app's entities and policy
 - **Why:** Home Assistant's built-in ESPHome integration finds and controls a device with no add-on or broker, but several of our apps can run on one PC, and each must get its own port without colliding with each other or with other tools that copy ESPHome.
 
 An app that lets Home Assistant control it presents the PC as an ESPHome device through the kit's shared module, never its own copy of the protocol, encryption or discovery code. Each app keeps only its own entities and the rules for acting on them.
@@ -187,7 +187,7 @@ The block 6720 to 6729 sits inside 6717 to 6766, which IANA listed as unassigned
 
 ### TRAY-13: The macOS menu bar
 
-- **Status:** Decided (D-142). Existing (1 of 1: persistent)
+- **Status:** In force (D-142)
 - **Applies to:** Apple (macOS menu-bar apps)
 - **Reference:** `persistent/apps/electron-desktop/src/platform/macos.ts`
 - **Why:** The behaviour should match the family's tray apps, but the words and system mechanics must be the Mac's own, or the app feels like a port.
@@ -196,7 +196,7 @@ The block 6720 to 6729 sits inside 6717 to 6766, which IANA listed as unassigned
 | --- | --- |
 | Presence | A menu-bar icon with no Dock icon (`LSUIElement`), even while a window is open |
 | Click | Opens or closes the window under the icon, as TRAY-4 |
-| Right-click or Control-click | Opens the menu, in the order of TRAY-5. The last item is "Quit", not "Exit". persistent's menu lacks "Open logs folder", which is parity work |
+| Right-click or Control-click | Opens the menu, in the order of TRAY-5. The last item is "Quit", not "Exit". |
 | Closing a window | Never quits (TRAY-8). Quit in the menu and Cmd+Q are the two ways out |
 | Standard shortcuts | An application menu exists although it is never shown, because Cmd+C, Cmd+V and Cmd+Q work only through it |
 | Starting at sign-in | The system's own login item. It is off until the user turns it on, as App Review requires. The switch shows the state read from macOS, never a stored copy (the D-073 principle) |

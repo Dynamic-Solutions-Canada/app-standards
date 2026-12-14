@@ -1,12 +1,12 @@
 # Decision register
 
-This register deduplicates every "divergence needing a decision" raised in the audit reports under `audit/` (142 numbered items across ten reports, many of them the same question asked several times) into one list. Where reports conflict, the second-round reports (`dev-ci-testing.md`, `store-locales-assets.md`, `structure-releases.md`, `settings-crosscutting.md`) and the "(refreshed 2026-11-16)" edits win. Concrete defects that need no decision are in `FIXES.md`. Entries D-085 onward were not audit divergences: they are decisions the standards writers found missing while writing `standards/`, collected in `audit/RECONCILE.md`, and each one records the recommendation its rule already states.
+This register deduplicates every "divergence needing a decision" raised in the audit reports under `audit/` (142 numbered items across ten reports, many of them the same question asked several times) into one list. Where reports conflict, the second-round reports (`dev-ci-testing.md`, `store-locales-assets.md`, `structure-releases.md`, `settings-crosscutting.md`) and the "(refreshed 2026-11-16)" edits win. Concrete defects that needed no decision were listed in `FIXES.md`, retired by D-144. Entries D-085 onward were not audit divergences: they are decisions the standards writers found missing while writing `standards/`, collected in `audit/RECONCILE.md`, and each one records the recommendation its rule already states.
 
 Every entry is settled as of 2026-11-16. "Already decided" holds the maintainer's own answers, the last 24 of them given that day (the raw answers are in the private `audit/ANSWERS.md`). "Adopted defaults" holds the entries that were offered as recommended defaults and not vetoed. `audit/` is private working material and is not published with this repo (D-004), so the source codes below point at files outside the public copy.
 
 ## Legend
 
-- **Sections.** "Already decided" records the maintainer's decisions, each with the date, what it changes, and where it differs from what was recommended. "Open decisions" is for decisions that are irreversible, product- or user-facing, legal, cost-bearing, or that set direction for many other rules; it is empty today and lists only the points still open inside answered entries. "Adopted defaults" is everything else, grouped by topic, kept with its question, options and recommendation. IDs are stable and say nothing about position: an entry keeps its ID when the order changes, and entries added later (D-085 onward) sit in the section and topic group they belong to.
+- **Sections.** "Already decided" records the maintainer's decisions, each with the date, what it changes, and where it differs from what was recommended. "Open decisions" is for decisions that are irreversible, product- or user-facing, legal, cost-bearing, or that set direction for many other rules; none is open. "Adopted defaults" is everything else, grouped by topic, kept with its question, options and recommendation. IDs are stable and say nothing about position: an entry keeps its ID when the order changes, and entries added later (D-085 onward) sit in the section and topic group they belong to.
 - **Counts** are "N of M applicable", counted against the 15 in-scope repos in `SCOPE.md` only. M is the number of in-scope repos the question applies to. Out-of-scope repos appear only as reference examples.
 - **Reversibility.** cheap: a rename or config change inside the repo. costly: touches shipped apps, installed users, store listings or many repos at once. permanent: cannot be undone once published (store identities, published package ids, signing keys, public disclosure).
 - **Blocks** lists the entries and fixes that could not be finalised until this one was answered; **Waits on** is the same link seen from the other side. Both survive on the adopted defaults as a record of the dependency; nothing is blocked now.
@@ -215,9 +215,7 @@ Every entry is settled as of 2026-11-16. "Already decided" holds the maintainer'
 - **Why:** the Play-signed APK opened the Play Store when installed from anywhere else (Play's license check), so a GitHub download did not work, and a second channel kept a second build to test.
 - **Reversibility:** moderate (a second channel would bring back a flavour and an APK lane). **Repos:** SB. **Sources:** maintainer instruction, 2026-11-18; the sonarbridge session.
 
-## Open decisions
-
-No entry is open. D-113 to D-116, raised by the containers and reverse-proxy rules (CTR-1 to CTR-13 in `standards/containers.md`), were answered on 2026-11-18:
+D-113 to D-116, raised by the containers and reverse-proxy rules (CTR-1 to CTR-13 in `standards/containers.md`), were answered on 2026-11-18.
 
 ### D-113 Encryption between Cloudflare and the server
 `containers` `security`
@@ -251,7 +249,7 @@ No entry is open. D-113 to D-116, raised by the containers and reverse-proxy rul
 - **Recommend:** (a). Reason: changes become reviewable and recoverable, and CTR-8 and CTR-9 get a reference that is not the live server.
 - **Reversibility:** cheap. **Repos:** new. **Sources:** the 2026-11-18 survey.
 
-D-004 to D-025, D-085 and D-086 were answered on 2026-11-16, and they are recorded under "Already decided". The points left open inside those answers were settled the same day:
+D-004 to D-025, D-085 and D-086 were answered on 2026-11-16 and are recorded above. The points left open inside those answers were settled the same day:
 
 - **D-004:** the standards repo is `Dynamic-Solutions-Canada/app-standards` (https://github.com/Dynamic-Solutions-Canada/app-standards).
 - **D-005:** `web-app-kit` and `windows-build-tools` both live in the Dynamic-Solutions-Canada organisation and are MIT.
@@ -261,7 +259,9 @@ D-004 to D-025, D-085 and D-086 were answered on 2026-11-16, and they are record
 - **D-017:** GIU and SSC use the individual owner's contact and their own privacy page.
 - **D-018:** winui-app-kit's floor is lowered to Windows 10 22H2 so IMD adopts the kit fully.
 
-A new question that only the maintainer can answer is added here with the next free ID.
+## Open decisions
+
+None. A new question that only the maintainer can answer is added here with the next free ID.
 
 ## Adopted defaults
 
@@ -1084,9 +1084,16 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** PROMO-10 is added.
 - **Reversibility:** cheap. **Repos:** persistent; any product with an Apple app and apps on other platforms.
 
+### D-144 The standards define rules; projects enforce them
+`readme` `repo-hygiene`
+- **Decided (2026-12-14):** every rule is in force. A rule's status reads `In force`, with the decisions it rests on, or `Retired`. The rules and stack indexes no longer record which repos follow them or what any repo still lacks (the `Existing (N of M)`, `Proposed` and `Pending` statuses, per-repo counts and "recount pending" notes are removed), and the README no longer calls the repo a draft. Each project reads the rules and checks itself against them, as REL-13 already requires before delivery.
+- **Rejected:** keeping the counts under clearer labels. They were taken on 2026-11-16 and 2026-11-25, went stale within weeks, and made settled rules read as proposals.
+- **Consequence:** the README's status legend, every rule's status line and the stack index column change; counts in rule prose and tables are removed, and PLAT-9's target versions are read from the reference repo's `package.json` instead of a table in `standards/platform.md`. Entries in this register keep their counts as the historical record. The audit's defect list, `FIXES.md`, is retired from this repo: defects still open on 2026-12-14 became issues labelled `app-standards` in their own repos, and a project that finds a new gap files one the same way. `FIX-0xx` IDs in this register refer to that retired list.
+- **Reversibility:** cheap. **Repos:** this repo; the defects still open on 2026-12-14 became `app-standards` issues in LL, PER, IMD, SNB and PS.
+
 ## Source coverage
 
-Every numbered divergence in the audit reports maps to an entry here or to `FIXES.md`.
+Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).
 
 | Report | Items | Mapping |
 | --- | --- | --- |

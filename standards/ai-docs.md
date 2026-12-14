@@ -2,8 +2,6 @@
 
 How a repo instructs coding agents: `AGENTS.md`, guides, skills and hooks. Claude Code is the only agent tool in use (D-108). Files stay in tool-neutral locations, and a `.claude/` path is used only where Claude Code cannot read anything else. Documents written for people are in [docs.md](docs.md).
 
-Counts are out of the 15 in-scope repos unless a rule says otherwise. Ten of them have a root `AGENTS.md` today.
-
 ## Layout
 
 ```
@@ -41,16 +39,16 @@ Checked by test on 2026-11-16 with Claude Code 2.1.322: `AGENTS.md` loaded in `/
 
 ### AI-1: Every repo has a root `AGENTS.md`
 
-- **Status:** Existing (store-sign-controller, phonelock, devkit and apps-promo now have one, rechecked 2026-11-25; printstream-home-assistant is exempt; recount pending). The generated repo's exemption is Decided (D-089)
+- **Status:** In force (D-089)
 - **Applies to:** all
 - **Reference:** `tray-control-for-wsl/AGENTS.md` (small app); `persistent/AGENTS.md` (monorepo); `tray-control-for-wsl/external/winui-app-kit/AGENTS.md` (kit)
 - **Why:** It is the only file both tools load without being told, and kits need one most because their mistakes reach every consumer.
 
-Every repo has an `AGENTS.md` at its root, including kits and tooling. A kit's file can be very short: the rules only an agent would get wrong. printstream-home-assistant is generated from printstream, whose export removes agent files. Under D-089 its instructions are a nested `AGENTS.md` in `printstream/integrations/home-assistant/` (none exists today), and the generated repo is exempt from this rule.
+Every repo has an `AGENTS.md` at its root, including kits and tooling. A kit's file can be very short: the rules only an agent would get wrong. printstream-home-assistant is generated from printstream, whose export removes agent files. Under D-089 its instructions are a nested `AGENTS.md` in `printstream/integrations/home-assistant/`, and the generated repo is exempt from this rule.
 
 ### AI-2: Skeleton, title, and section names
 
-- **Status:** Proposed (most audited repos now use the title form, rechecked 2026-11-25; section names still differ; recount pending)
+- **Status:** In force
 - **Applies to:** all
 - **Reference:** `tray-control-for-wsl/AGENTS.md` for shape; `little-launcher/AGENTS.md` for the guidance map and "Keeping docs current" tables; `persistent/AGENTS.md` for "Shared helpers"
 - **Why:** Fixed headings let an agent, and the maintainer, find the same thing in the same place in every repo.
@@ -110,27 +108,27 @@ Rules that go with it:
 
 ### AI-3: Length and nesting
 
-- **Status:** Decided (D-031). Existing (11 root files are over about 1,500 words on 2026-11-25: displayswitchr 2,151, chatmixr 1,938, tray-control-for-wsl 1,834, phonelock 1,797, immich-drive 1,751, sonarbridge 1,708, little-launcher 1,707, persistent 1,615, repilot 1,604, printstream 1,560, winui-app-kit 1,535)
+- **Status:** In force (D-031)
 - **Applies to:** all
-- **Reference:** `persistent/AGENTS.md` for pushing detail into nested files and one guide (1,313 words on 2026-11-16; 1,615 on 2026-11-25, over the limit again); `printstream/.agents/guides/` for topic guides the root file links to
+- **Reference:** `persistent/AGENTS.md` for pushing detail into nested files and one guide; `printstream/.agents/guides/` for topic guides the root file links to
 - **Why:** The root file is loaded into every session, so every extra word is paid for on every task.
 
 The root `AGENTS.md` stays under about 1,500 words. Anything longer moves to a guide, a reference doc, or a nested `AGENTS.md`. Monorepos keep nested files at workspace level only (`apps/*`, `packages/*`), with finer rules in guides. Nested files are never listed by hand in the root file; they are enumerated with `git ls-files`.
 
 ### AI-4: Link to these standards
 
-- **Status:** Decided (D-002, D-004). Existing (essentially every audited repo links the standards, rechecked 2026-11-25; recount pending)
+- **Status:** In force (D-002, D-004)
 - **Applies to:** all
 - **Reference:** the `## Standards` section of the skeleton in AI-2
 - **Why:** A link works for people, local agents, containers, and cloud sessions; a sibling path works on one machine.
 
-Every `AGENTS.md` has a `## Standards` section, directly after the intro, with the GitHub URL of the standards repo and of the stack index that applies. That section is a pointer, not a summary: it does not restate any rule. The standards repo is public (D-004), so the link resolves for outside readers, CI and cloud sessions as well as for the maintainer; the URL is filled into the skeleton once the repo has been pushed.
+Every `AGENTS.md` has a `## Standards` section, directly after the intro, with the GitHub URL of the standards repo and of the stack index that applies. That section is a pointer, not a summary: it does not restate any rule. The standards repo is public (D-004), so the link resolves for outside readers, CI and cloud sessions as well as for the maintainer.
 
 A repo may also add the standards as a submodule at `external/standards` for offline reading. The link remains the source of truth, and a repo that adds the submodule documents initialising it like its other submodules (LAYOUT-7 in [repo-layout.md](repo-layout.md)) and says in its `AGENTS.md` that `external/standards/` is the same content pinned for offline use. A repo without the submodule does not mention it. The repo never refers to the standards by a host path.
 
 ### AI-5: One tool-neutral instruction file
 
-- **Status:** Decided (D-108). Existing (0 of 15 had a `CLAUDE.md` on 2026-11-16, recount pending); no audited `AGENTS.md` addresses Codex by name, rechecked 2026-11-25
+- **Status:** In force (D-108)
 - **Applies to:** all
 - **Reference:** `tray-control-for-wsl/AGENTS.md`
 - **Why:** Two instruction files drift, and guidance written for one tool reads as optional to the other.
@@ -141,20 +139,20 @@ Titles, headings, and skill descriptions do not name a tool: write "the agent", 
 
 ### AI-6: Guides
 
-- **Status:** Decided (D-026). Existing (most repos with guides use `.agents/guides/`, rechecked 2026-11-25; recount pending)
+- **Status:** In force (D-026)
 - **Applies to:** all
 - **Reference:** `little-launcher/docs/` with its index table in `little-launcher/AGENTS.md`; `printstream/.agents/guides/ui-conventions.md` for depth of content
 - **Why:** A tool-neutral home means both agents find the guide, and one copy per topic means it cannot contradict itself.
 
-A topic people also read lives in `docs/` (see DOCS-5 in [docs.md](docs.md)); material only an agent needs lives in `.agents/guides/<topic>.md`. Nothing lives under `.codex/` (AI-10). A topic is never kept in both places (FIX-040).
+A topic people also read lives in `docs/` (see DOCS-5 in [docs.md](docs.md)); material only an agent needs lives in `.agents/guides/<topic>.md`. Nothing lives under `.codex/` (AI-10). A topic is never kept in both places.
 
 A guide is one topic per file, named in kebab-case, and aims for under about 5 KB. It opens with two lines, "Read when" and "Governs" (path globs), matching the guidance map columns. A guide over about 10 KB starts with a section index. Guides have no frontmatter, since neither tool reads it.
 
-Every app with a UI has `.agents/guides/ui-conventions.md`, the path the user-level agent rules (kept outside this repo) already name (1 of the 11 end-user apps has one today: printstream). It records the app's own conventions and links to [ui.md](ui.md) for the shared ones.
+Every app with a UI has `.agents/guides/ui-conventions.md`, the path the user-level agent rules (kept outside this repo) name. It records the app's own conventions and links to [ui.md](ui.md) for the shared ones.
 
 ### AI-7: Skills
 
-- **Status:** Existing (9 of 15 keep workflows as skills under `.agents/skills/`; all 9 use `name` and `description` frontmatter)
+- **Status:** In force
 - **Applies to:** all
 - **Reference:** `sonarbridge/.agents/skills/` (small, single-purpose, trigger-style descriptions); `persistent/.agents/skills/verify/SKILL.md`
 - **Why:** A skill is found by its description, so a vague one never runs and an overlapping one runs at the wrong time.
@@ -164,16 +162,16 @@ A repeatable workflow is a skill at `.agents/skills/<name>/SKILL.md`.
 - **Name:** kebab-case, verb first, equal to the folder name. The standard names are `commit`, `release`, `deploy`, `verify`, `audit-docs`, and `desktop`; use them when the skill does that job.
 - **Frontmatter:** `name` and `description` only, unquoted unless YAML requires it. The description says what the skill does, then "Use when..." and, where it helps, "Do not use for...".
 - **Body:** a one-line goal, numbered steps, and a final "Report" line saying what evidence to give. A skill links to a guide or doc for detail and does not repeat it.
-- **No tool-specific metadata:** remove `agents/openai.yaml` files; nothing reads them (D-108).
+- **No tool-specific metadata:** no `agents/openai.yaml` files; nothing reads them (D-108).
 
-A skill does not hold configuration, such as a commit author (FIX-005).
+A skill does not hold configuration, such as a commit author.
 
 ### AI-8: Claude Code reaches project skills through a symlink
 
-- **Status:** Decided (D-108, D-028). Existing (essentially every audited repo with skills has the symlink, rechecked 2026-11-25; recount pending); the mechanism was tested on 2026-11-16
+- **Status:** In force (D-028, D-108)
 - **Applies to:** all repos with skills
 - **Reference:** none yet
-- **Why:** Claude Code reads only `.claude/skills/`, so every tracked project skill is invisible to it today; the symlink makes them visible without moving them into a Claude-only folder.
+- **Why:** Claude Code reads only `.claude/skills/`, so a project skill kept anywhere else is invisible to it; the symlink makes them visible without moving them into a Claude-only folder.
 
 Each repo with skills tracks one symlink, `.claude/skills -> ../.agents/skills`, created with `ln -s ../.agents/skills .claude/skills` and committed as a symlink. `.agents/skills/` stays the one real location; never put a skill directly in `.claude/skills/`.
 
@@ -183,7 +181,7 @@ Repos are worked on from WSL and Linux, where git checks symlinks out correctly.
 
 ### AI-9: Shared skills
 
-- **Status:** Decided (D-029). Existing (the generic `commit` skill is installed at user level since 2026-11-18; repo copies are being trimmed to what they add; the `desktop` skill is still copied into 6 repos)
+- **Status:** In force (D-029)
 - **Applies to:** all
 - **Reference:** the maintainer's user-level `commit` skill (`~/.agents/skills/commit/`, linked into `~/.claude/skills/`)
 - **Why:** A copied skill drifts the same way a copied doc does.
@@ -194,20 +192,20 @@ A project skill with the same name as a shared one says in its first line what i
 
 ### AI-10: No `.codex/`; `.claude/` holds only what Claude Code requires
 
-- **Status:** Decided (D-108). Existing (no audited repo tracks `.codex/`, rechecked 2026-11-25; recount pending)
+- **Status:** In force (D-108)
 - **Applies to:** all
 - **Reference:** none yet
-- **Why:** Codex is not used, and files under `.codex/commands/` were never commands in any tool; they duplicate the `desktop` skill beside them.
+- **Why:** Codex is not used, so files under `.codex/` are read by no tool, and copies there duplicate skills kept elsewhere.
 
-`.codex/` is removed from every repo. Its content moves first: workflows become skills (AI-7; immich-drive's five real workflows included), guidance becomes a guide or a doc (AI-6), and Codex hooks that still matter become git hooks or Claude Code hooks (AI-11).
+No repo has a `.codex/` folder. Content that still matters moves out before the folder is removed: workflows become skills (AI-7), guidance becomes a guide or a doc (AI-6), and Codex hooks that still matter become git hooks or Claude Code hooks (AI-11).
 
 `.claude/` holds only `skills` (the AI-8 symlink), `settings.json`, and `agents/` when the repo defines subagents, because Claude Code reads those from nowhere else. Anything that can live elsewhere does: hook scripts in `scripts/hooks/`, guidance in `.agents/guides/` or `docs/`. There is no `.claude/commands/`; commands are skills. `.claude/settings.local.json` is personal and git-ignored.
 
 ### AI-11: Tool hooks
 
-- **Status:** Decided (D-030, D-108). Existing (no audited repo has Codex hooks left, rechecked 2026-11-25; recount pending)
+- **Status:** In force (D-030, D-108)
 - **Applies to:** all
-- **Reference:** none in the repos; persistent's `.codex/hooks.json` and `.codex/README.md`, removed since 2026-11-16, are in its history
+- **Reference:** none
 - **Why:** A guard that runs in no tool in use is not a guard, and a hook nobody can explain gets disabled.
 
 Anything that must never be committed (generated files, secrets) is enforced by a git hook, which applies to every tool and to people; see HYG-10 in [repo-hygiene.md](repo-hygiene.md). Tool hooks are for guidance during a session only: reminders by path, targeted validation, worktree preparation.
@@ -219,7 +217,6 @@ When a repo has Claude Code hooks:
 - `scripts/hooks/README.md` says what each hook blocks or runs and what to do instead.
 - Hook scripts resolve paths from the git root, not from a host path.
 - A hook script used by more than one repo ships from devkit, not as a copy.
-- The Codex hooks in persistent, printstream and game-is-up are ported or dropped when `.codex/` is removed (AI-10).
 
 ### AI-12: `paseo.json`
 
@@ -227,7 +224,7 @@ When a repo has Claude Code hooks:
 
 ### AI-13: No host paths, sibling links, or personal details
 
-- **Status:** Proposed (on 2026-11-16 violations were in winui-app-kit, printstream, displayswitchr, game-is-up, and sonarbridge: FIX-005, FIX-035, FIX-038, FIX-041; all five are clean on 2026-11-25, and FIX-035, FIX-038 and FIX-041 are resolved)
+- **Status:** In force
 - **Applies to:** all
 - **Reference:** `immich-drive/AGENTS.md` (refers to a sibling only "if available and permitted by the current environment")
 - **Why:** Tracked instructions are read in containers, CI, cloud sessions, and public repos, where a path on the maintainer's machine is wrong and a personal detail is a leak.
@@ -240,20 +237,20 @@ Tracked files name roles, not people: a skill or guide says "the maintainer" (or
 
 ### AI-14: No restated global rules; one commit and push rule
 
-- **Status:** Decided (D-013) for commit, push, release and deploy authority. Proposed for restatement (FIX-043)
+- **Status:** In force (D-013)
 - **Applies to:** all
 - **Reference:** none yet
 - **Why:** A copied rule goes stale when the original changes, and five wordings of the push rule mean an agent picks whichever it read last.
 
-Project files do not restate the user-level agent rules, these standards, or what a kit's README documents. A project file may apply a user-level rule to a named thing in the project ("use `AppDialog` for every dialog"), which is a project rule, not a restatement. Generic lines such as "avoid god files", "comments explain why", the ban on attribution trailers, and "leave changes uncommitted" are removed.
+Project files do not restate the user-level agent rules, these standards, or what a kit's README documents. A project file may apply a user-level rule to a named thing in the project ("use `AppDialog` for every dialog"), which is a project rule, not a restatement. Generic lines such as "avoid god files", "comments explain why", the ban on attribution trailers, and "leave changes uncommitted" are not kept.
 
 One rule, stated once in the shared `commit` skill and not per repo (D-013): an agent commits only when asked and pushes only when explicitly requested. Invoking a `release` or `deploy` skill is that request for the skill's own work: it authorises the commit, the tag and the push the procedure makes, end to end, without a second confirmation. It authorises nothing else, so changes that are not part of the release or deploy are not committed along with it. Whether the stops a release procedure defines for itself (approval of the notes, a dirty tree) still apply under that grant is open; see REL-8 in [releases.md](releases.md).
 
 ### AI-15: Agent files stay true
 
-- **Status:** Existing in most repos; writing-rule violations are tracked as FIX-044 and FIX-045; the stale references in FIX-034, FIX-036, and FIX-039 are resolved
+- **Status:** In force
 - **Applies to:** all
-- **Reference:** `little-launcher/AGENTS.md` "Keeping docs current" table; the `audit-docs` skill in persistent, printstream, game-is-up, and little-launcher
+- **Reference:** `little-launcher/AGENTS.md` "Keeping docs current" table; the `audit-docs` skill in little-launcher
 - **Why:** An agent follows a stale instruction exactly, so a deleted file named in a skill becomes a recreated file.
 
 A change that renames or removes a file, command, or setting updates every `AGENTS.md`, guide, and skill that names it, in the same commit. The "Keeping docs current" table in `AGENTS.md` is the checklist, and skills are part of it. Repos with more than a handful of guides keep an `audit-docs` skill that checks paths and commands named in agent files against the tree.

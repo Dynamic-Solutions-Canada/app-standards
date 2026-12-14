@@ -2,7 +2,7 @@
 
 How a web product's production containers are defined, built, run and updated, and how the shared nginx reverse proxy in front of them is laid out. It also covers TLS, deploys, backups and health. Development containers belong to devkit (see `devkit/README.md`). The single-image shape is DIST-12 in [distribution.md](distribution.md), compose file names are CONF-11 in [settings-config.md](settings-config.md), secrets and non-root users are SEC-5 and SEC-7 in [security.md](security.md), log caps are LOG-4 in [logging.md](logging.md), and the deploy script's refusals are SCRIPT-10 in [dev-scripts.md](dev-scripts.md). This file links to those rules rather than restating them.
 
-Counts are against the four web monorepos (persistent, printstream, game-is-up, store-sign-controller) plus phonelock's hub, the server component of an Android product, unless a rule says otherwise. PrintStream is reviewed last; where it diverges, its rule is noted as deferred.
+The rules also apply to the server component of a product on another stack, such as phonelock's hub for an Android product.
 
 ## Overview
 
@@ -18,7 +18,7 @@ Counts are against the four web monorepos (persistent, printstream, game-is-up, 
 
 ### CTR-1: The production image
 
-- **Status:** Decided (2026-11-18). Existing in part (exact Node tag in 5 of 5; `npm ci` in 4 of 5 builds; runtime copies only built output in 1 of 5: store-sign-controller; `exec` to node in 3 of 5)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** `store-sign-controller/Dockerfile` (explicit copies, `npm prune --omit=dev`, `exec`); `printstream/Dockerfile` (an entrypoint script that migrates, then `exec`s node)
 - **Why:** An image that carries sources and dev dependencies is larger and has more to patch; a start command that is not `exec` leaves node unable to see SIGTERM, so every stop waits for the kill timeout.
@@ -33,7 +33,7 @@ Counts are against the four web monorepos (persistent, printstream, game-is-up, 
 
 ### CTR-2: The build context
 
-- **Status:** Decided (2026-11-18). Existing (the full secret list in 1 of 4: persistent)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** `persistent/.dockerignore`
 - **Why:** Anything in the context can reach an image layer, and stale build output in the context makes a build depend on the machine it ran on.
@@ -42,7 +42,7 @@ The root `.dockerignore` carries SEC-7's secret patterns at every depth, and als
 
 ### CTR-3: Third-party images are pinned and watched
 
-- **Status:** Decided (2026-11-18). Existing (exact tags for first-party bases in 5 of 5; third-party images on the server mostly float)
+- **Status:** In force
 - **Applies to:** Web, and every container on the shared server
 - **Reference:** `devkit/infra/` (pins with a comment where a floating tag is deliberate)
 - **Why:** A floating tag (`latest`, a bare major) changes what runs without any commit, and an image whose tag moved can no longer be rebuilt or compared.
@@ -51,7 +51,7 @@ Every image in a tracked compose file, and every container on the server, names 
 
 ### CTR-4: Project and service names
 
-- **Status:** Decided (2026-11-18). Existing (an explicit project `name:` in 1 of 5: store-sign-controller)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** `store-sign-controller/compose.server.yml` (`name: store-sign`)
 - **Why:** Without a fixed project name the folder name decides network, volume and container names, and the proxy's upstream names drift with it.
@@ -62,7 +62,7 @@ Every image in a tracked compose file, and every container on the server, names 
 
 ### CTR-5: The service baseline
 
-- **Status:** Decided (2026-11-18). Existing in part (restart policy, health checks on the database and `depends_on: service_healthy` in 5 of 5; `start_period` in 2 of 5; `init` in 1 of 5)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** `persistent/compose.server.yml`
 - **Why:** A service that restarts, reports health and starts in dependency order needs no hand-holding after a reboot or a deploy.
@@ -79,7 +79,7 @@ Every long-running service sets:
 
 ### CTR-6: Networks and ports
 
-- **Status:** Decided (2026-11-18). Existing (the external `nginx_default` network and no published ports in 3 of 3 tracked production files: persistent, store-sign-controller, phonelock)
+- **Status:** In force
 - **Applies to:** Web, and every container on the shared server
 - **Reference:** `persistent/compose.server.yml`
 - **Why:** A published port bypasses the proxy, its TLS and its access log, and a database on the proxy's network is reachable from every other product on the server.
@@ -90,7 +90,7 @@ Every long-running service sets:
 
 ### CTR-7: Resource limits and hardening
 
-- **Status:** Decided (2026-11-18). Existing (limits on 1 of 5 hub or API services: phonelock's hub; the full hardening set only in printstream's slicer example)
+- **Status:** In force
 - **Applies to:** Web, and every container on the shared server
 - **Reference:** `phonelock/server/compose.server.yml` (limits overridable from the env file); `printstream/compose.server.example.yml` slicer service (the hardened worker)
 - **Why:** One runaway container should not take the server's memory, and a service that parses files from the internet should not be able to do anything else.
@@ -100,9 +100,9 @@ Every long-running service sets:
 
 ### CTR-8: The shared reverse proxy
 
-- **Status:** Decided (2026-11-18). Existing (one nginx container owning ports 80 and 443 on `nginx_default`, a per-site file per product, per-site access logs with host log rotation, and a catch-all site)
+- **Status:** In force
 - **Applies to:** Web (the shared server)
-- **Reference:** the server's proxy configuration, which is not yet tracked in any repo (D-116)
+- **Reference:** the server's proxy configuration (D-116)
 - **Why:** One proxy keeps TLS, logging and routing in one place, and a predictable layout lets any product add or change its site without touching the others.
 
 - One nginx container owns ports 80 and 443 and the `nginx_default` network. Its image is pinned (CTR-3) and its log is capped (LOG-4).
@@ -113,7 +113,7 @@ Every long-running service sets:
 
 ### CTR-9: The per-site configuration
 
-- **Status:** Decided (2026-11-18). Existing in part (variable upstream with Docker's resolver in every site; real client address from Cloudflare in 1 site: phonelock)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** `phonelock/server/nginx.conf` with its included `nginx.proxy` snippet
 - **Why:** Behind Cloudflare every request arrives from Cloudflare's addresses, so without these settings an app logs and rate-limits the wrong client, and believes every request is plain HTTP.
@@ -127,7 +127,7 @@ Every long-running service sets:
 
 ### CTR-10: TLS and certificates
 
-- **Status:** Decided (2026-11-18). Existing (one origin certificate, renewed by a scheduled script; every other site relies on Cloudflare's edge certificate)
+- **Status:** In force
 - **Applies to:** Web (the shared server)
 - **Reference:** `store-sign-controller/scripts/deploy/renew-certificate.sh`
 - **Why:** An expired certificate takes a site down with no warning, and the leg between Cloudflare and the server is only as private as its own encryption.
@@ -137,16 +137,16 @@ Every long-running service sets:
 
 ### CTR-11: Deploys
 
-- **Status:** Decided (2026-11-18). Existing in part (a scripted deploy in 4 of 5; a database backup before migrations in 1 of 5)
+- **Status:** In force
 - **Applies to:** Web
-- **Reference:** printstream's deploy script (backup before migrate, image pinning, prune; deferred while printstream is last); `phonelock/tools/deploy-hub.sh` (refusals, proxy install with rollback, health probe)
+- **Reference:** printstream's deploy script (backup before migrate, image pinning, prune); `phonelock/tools/deploy-hub.sh` (refusals, proxy install with rollback, health probe)
 - **Why:** A deploy that migrates without a backup cannot be undone, and one that does not wait for health reports success for a broken release.
 
 The deploy script (SCRIPT-10) runs these steps in order: refuse unless the tree is clean and on the release branch; dump the database to the product's backup folder and verify the dump; update the server checkout (or pull the release image, per D-115); `docker compose up -d`; wait for every service to report healthy, and stop with the logs if one does not; install the site file per CTR-8 if it changed; then prune dangling images. The server keeps no untracked compose file other than `compose.override.yml` for values specific to that host, and no `*.bak` copies in the deploy folder.
 
 ### CTR-12: Backups and restores
 
-- **Status:** Decided (2026-11-18). Existing (the server is backed up whole at the hypervisor level; a pre-deploy dump in 1 of 5)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** SEC-13 in [security.md](security.md) owns what each product promises its users
 - **Why:** A whole-machine backup restores everything at once; restoring one product's data needs that product's own dump and a procedure someone has tried.
@@ -155,7 +155,7 @@ The server is backed up whole by its hypervisor, which covers every product's vo
 
 ### CTR-13: Health reporting
 
-- **Status:** Decided (2026-11-18). Existing (health checks on most services; nothing reports an unhealthy container or a failed renewal)
+- **Status:** In force
 - **Applies to:** Web (the shared server)
 - **Reference:** none yet (D-114)
 - **Why:** A health check that nobody sees only helps the restart policy; a failing certificate renewal or a container stuck unhealthy should reach the maintainer.

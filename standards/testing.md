@@ -2,8 +2,6 @@
 
 Which test frameworks each stack uses, where tests live, the minimum each stack must have, and where each kind of test runs. What CI runs, and when, is in [ci.md](ci.md); script names are defined in [dev-scripts.md](dev-scripts.md).
 
-Counts are out of the 15 in-scope repos unless a rule says otherwise. The audit recorded tests as "present and wired" or "present and unwired"; nothing was run, so no count here means "passing".
-
 ## Overview
 
 | Stack | Framework | Where tests live | Local entry point |
@@ -18,16 +16,16 @@ Counts are out of the 15 in-scope repos unless a rule says otherwise. The audit 
 
 ### TEST-1: JavaScript and TypeScript tests use `node --test`
 
-- **Status:** Existing (8 of 8 repos with JavaScript or TypeScript tests)
+- **Status:** In force
 - **Applies to:** Web, Kit, and repo scripts in any stack
 - **Reference:** devkit's `devkit-test` (discovery, persistent's `test` script) and any `*.test.ts` beside its source in `persistent/apps/api/`
-- **Why:** It is already universal, needs no dependency beyond `tsx`, and runs the same on the host, in the devkit container and in CI.
+- **Why:** It needs no dependency beyond `tsx`, and runs the same on the host, in the devkit container and in CI.
 
 Tests use Node's built-in runner, with `tsx` for TypeScript, and Testing Library with jsdom for React components. Test files are named `*.test.ts`, `*.test.tsx` or `*.test.mjs` and sit beside the code they test. No repo adds vitest, jest or Playwright without a recorded reason.
 
 ### TEST-2: .NET tests are portable console harnesses
 
-- **Status:** Decided (D-051). Existing (5 of 5 repos with .NET tests: little-launcher, repilot, immich-drive, persistent, store-sign-controller; a README per harness in 2 of 5)
+- **Status:** In force (D-051)
 - **Applies to:** Windows, and Windows hosts inside Web monorepos
 - **Reference:** `little-launcher/tests/AGENTS.md`; `little-launcher/tests/LauncherItemReorder.Tests/README.md`
 - **Why:** A harness with no framework and no Windows-only target runs from WSL and on a Linux runner, so policy code is tested without a Windows machine.
@@ -36,7 +34,7 @@ Each harness is an `OutputType=Exe` project under `tests/<App>.<Area>.Tests/`, r
 
 ### TEST-3: Android tests are JVM unit tests; the emulator is optional
 
-- **Status:** Decided (D-052). Existing (JVM unit tests in 4 of 4 Android-building repos: phonelock, sonarbridge, printstream, persistent; emulator instrumentation in CI in 1 of 4: printstream)
+- **Status:** In force (D-052)
 - **Applies to:** Android, and Capacitor apps inside Web monorepos
 - **Reference:** `sonarbridge/android/app/src/test/` (JUnit with Robolectric); `printstream/scripts/ci/run-android-instrumentation.sh` for the optional emulator job
 - **Why:** JVM tests are fast and stable enough to gate every push; emulator jobs are slow to run and costly to keep green, so they are worth it only where the app has native behaviour to protect.
@@ -45,7 +43,7 @@ The required minimum is JUnit tests under the module's `src/test`, with Robolect
 
 ### TEST-4: The Home Assistant integration is tested in the parent repo
 
-- **Status:** Decided (D-084). Proposed (the two Python tests in printstream are run by no script or workflow). Counts are from 2026-11-16; its references have changed since (recount pending)
+- **Status:** In force (D-084)
 - **Applies to:** HA
 - **Reference:** `printstream/integrations/home-assistant/tests/` (contract fixtures generated from the product and checked against their producer)
 - **Why:** The public repo is a generated snapshot, so the only place a failing test can stop a bad release is before the export.
@@ -54,7 +52,7 @@ The integration's Python tests (`unittest`) and ruff run in printstream's gate a
 
 ### TEST-5: A root `test` script that discovers tests
 
-- **Status:** Decided (D-050). Existing (2 of 4 Web monorepos use a discovery script: persistent, printstream). FIX-054 and FIX-055, the two repos with hand-written globs, are resolved (recount pending)
+- **Status:** In force (D-050)
 - **Applies to:** all stacks with tests
 - **Reference:** devkit's `devkit-test`; `printstream/scripts/dev/run-tests.mjs` as the scale exception
 - **Why:** An unquoted `**` glob matches one directory level, so a test added one folder deeper is skipped without any error.
@@ -67,7 +65,7 @@ Every repo with tests has a root `test` script that finds them by walking the tr
 
 ### TEST-7: Database-backed tests never skip silently
 
-- **Status:** Decided (D-049). Existing (1 of 4 Web monorepos splits them into `test:integration`: store-sign-controller; printstream makes the database mandatory in `validate`; persistent skips them when an environment variable is absent; game-is-up has none wired). Counts are from 2026-11-16; its references have changed since (recount pending)
+- **Status:** In force (D-049)
 - **Applies to:** Web
 - **Reference:** `game-is-up` (`*.integration.test.ts` beside the code, `test:integration` with a `_test` database guard) and devkit's `devkit-test --integration`; `printstream/.github/workflows/ci.yml` (Postgres service)
 - **Why:** A test that skips when its database is missing reports success for work that was never checked.
@@ -76,10 +74,10 @@ Tests that need a database live behind `test:integration`, so the local `validat
 
 ### TEST-8: Minimum testing per stack
 
-- **Status:** Proposed (no stack has every repo at the minimum)
+- **Status:** In force
 - **Applies to:** all
 - **Reference:** `immich-drive/tests/CloudFilterLayout` (Windows), `persistent/` (Web), `sonarbridge/android/` (Android), `devkit/test/` (Kit)
-- **Why:** A stated floor turns "has some tests" into something a parity check can answer yes or no.
+- **Why:** A stated floor turns "has some tests" into something a repo's own check can answer yes or no.
 
 | Stack | Minimum | Runs in CI |
 | --- | --- | --- |
@@ -92,7 +90,7 @@ Tests that need a database live behind `test:integration`, so the local `validat
 
 ### TEST-9: Where each kind of test runs
 
-- **Status:** Proposed (the ladder is practised but no in-scope repo describes all of it)
+- **Status:** In force
 - **Applies to:** all
 - **Reference:** `windows-build-tools/README.md` and `android-vm/README.md` (both out of scope) for the two virtual machines; `devkit/README.md` for the container
 - **Why:** Running a check one rung too high wastes a Windows or Android machine; running it one rung too low proves nothing.
@@ -110,13 +108,13 @@ Use the lowest rung that can prove the thing:
 | TestFlight | The uploaded build itself, with its real sandbox and signature: required before every Apple submission |
 | Physical device | Hardware paths, pairing, lock and power behaviour, and the final check before a store release |
 
-immich-drive supports Windows 10 22H2, and displayswitchr and chatmixr do from their next releases (D-018, PLAT-6 in [platform.md](platform.md)), so their Windows rung includes a Windows 10 22H2 machine: every release of those apps is installed and exercised there before it ships. When no Windows 10 machine or VM run is available, the maintainer may accept other evidence for a release (for example a user report on the published version); the decision and exactly what it covers are recorded in the repo's `docs/development.md` "Compatibility verification" section, and the release skill cites that record instead of skipping the step.
+An app that supports Windows 10 22H2 (D-018, PLAT-6 in [platform.md](platform.md)) has a Windows 10 22H2 machine in its Windows rung: every release of that app is installed and exercised there before it ships. When no Windows 10 machine or VM run is available, the maintainer may accept other evidence for a release (for example a user report on the published version); the decision and exactly what it covers are recorded in the repo's `docs/development.md` "Compatibility verification" section, and the release skill cites that record instead of skipping the step.
 
 The Windows build VM and the Android VM are never run at the same time; both READMEs say so. Memory caps for builds, emulators and test runs follow the user-level agent rules (kept outside this repo) and are not restated here. Each repo's development doc names which rungs it uses (see [docs.md](docs.md)); it links the tool READMEs instead of copying their setup steps.
 
 ### TEST-10: Native UI tests are guarded and never run by default
 
-- **Status:** Existing (little-launcher and repilot, whose suites moved to `tests-native/`; recount pending)
+- **Status:** In force
 - **Applies to:** Windows; any stack with tests that drive a real desktop or device
 - **Reference:** `little-launcher/tests-native/LittleLauncher.NativeDrag/README.md`; `repilot/tests-native/Repilot.InputTests/README.md`
 - **Why:** A test that moves the pointer, injects keys or replaces settings can damage the session of whoever is using the machine.
@@ -125,7 +123,7 @@ A suite that moves the pointer, sends input, or replaces user settings refuses t
 
 ### TEST-11: Shared kits are tested in their own repo
 
-- **Status:** Existing (1 of 3: devkit; winui-app-kit has no tests or CI, and apps-promo's one test runs only through a consumer's discovery)
+- **Status:** In force
 - **Applies to:** Kit
 - **Reference:** `devkit/test/` with `devkit/.github/workflows/ci.yml`
 - **Why:** Several apps depend on each kit, and a kit with no check of its own breaks in whichever app updates its pin first.

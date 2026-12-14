@@ -2,8 +2,6 @@
 
 Where each app writes its logs, what goes in them, how a user gets them to the maintainer, what happens when an app crashes, and the no-telemetry rule. The privacy policy itself is DOCS-8 in [docs.md](docs.md). Notifications are covered at the end because no other topic owns them; in-app status surfaces such as `InfoBar` and dialogs belong to [ui.md](ui.md).
 
-Counts are against the in-scope repos in [SCOPE.md](../SCOPE.md). "WinUI apps" means the six that share the family shape (displayswitchr, tray-control-for-wsl, little-launcher, repilot, immich-drive, and persistent's desktop app). "Web APIs" means the four monorepo APIs (persistent, printstream, game-is-up, store-sign-controller). "End-user apps" means the 11 products listed in [readme.md](readme.md).
-
 ## Overview
 
 | Stack | Where logs go | Reference |
@@ -18,7 +16,7 @@ Counts are against the in-scope repos in [SCOPE.md](../SCOPE.md). "WinUI apps" m
 
 ### LOG-1: Windows log location and file name
 
-- **Status:** Decided (D-080, D-076). Existing (6 of 6 Windows hosts; store-sign-controller dropped its desktop host when it became web only)
+- **Status:** In force (D-076, D-080)
 - **Applies to:** Windows
 - **Reference:** `winui-app-kit/build/NLog.config`
 - **Why:** A user asked for "the log from when it broke" can find one file per launch by its timestamp, in the same place in every app.
@@ -27,10 +25,10 @@ Logs are written to `%AppData%\<DataFolderName>\logs.<start time>.txt`, one file
 
 ### LOG-2: One shared NLog config, with levels and retention
 
-- **Status:** Decided (D-080). Existing (6 of 6 WinUI apps share the shape, in two variants: displayswitchr and tray-control-for-wsl set an explicit layout line, the other four do not)
+- **Status:** In force (D-080)
 - **Applies to:** Windows, Kit
 - **Reference:** `winui-app-kit/build/NLog.config` (the shared config every WinUI app links, with the explicit layout line)
-- **Why:** Six copies of one file have already drifted, and nobody has confirmed that old log files are ever removed.
+- **Why:** Per-app copies of one file drift, and retention set in one place can be confirmed once for every app.
 
 The config comes from winui-app-kit (see [shared-kits.md](shared-kits.md)), not from a per-app copy. It sets:
 
@@ -41,7 +39,7 @@ The config comes from winui-app-kit (see [shared-kits.md](shared-kits.md)), not 
 | Layout | Explicit: timestamp, upper-case level, short logger name, message with exception |
 | Retention | The current file plus three older ones |
 
-Retention is verified for NLog 6.2.2 (2026-11-16, in winui-app-kit): with the per-launch file name and `maxArchiveFiles="3"`, NLog deletes older per-launch files when a new one is created, keeping the current file plus three, and only inside that app's folder. No pruning code is needed. The test ran in a Linux container on the same NLog code path that Windows uses; a long-lived Windows install has not been watched yet.
+Retention is verified for NLog 6.2.2 (2026-11-16, in winui-app-kit): with the per-launch file name and `maxArchiveFiles="3"`, NLog deletes older per-launch files when a new one is created, keeping the current file plus three, and only inside that app's folder. No pruning code is needed. The test ran in a Linux container on the same NLog code path that Windows uses.
 
 Use levels the same way in every stack:
 
@@ -54,7 +52,7 @@ Use levels the same way in every stack:
 
 ### LOG-3: Web APIs log through one logger module
 
-- **Status:** Decided (D-082). Existing (1 of 4 web APIs meets the target: printstream; persistent meets the minimum; game-is-up and store-sign-controller call `console.*` directly)
+- **Status:** In force (D-082)
 - **Applies to:** Web
 - **Reference:** `printstream/apps/api/src/lib/logs.ts` (target); `persistent/apps/api/src/lib/logger.ts` (minimum)
 - **Why:** Reading logs and tracing one request should work the same way on every product the maintainer operates.
@@ -63,7 +61,7 @@ Route and service code never calls `console.*`. It calls a `logger` module in `a
 
 ### LOG-4: Container logs are capped
 
-- **Status:** Existing (1 of 4 web products: printstream)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** `printstream/compose.server.example.yml` (the shared logging anchor)
 - **Why:** An uncapped container log fills the server's disk, and the failure shows up as an unrelated outage.
@@ -72,10 +70,10 @@ Every service in a production compose file sets Docker log options with a maximu
 
 ### LOG-5: Logs on other hosts
 
-- **Status:** Proposed (the pieces exist in one repo each)
+- **Status:** In force
 - **Applies to:** Web (Electron and Linux hosts), Android, HA
 - **Reference:** `persistent/apps/electron-desktop` (`host.log`); `printstream/integrations/home-assistant/custom_components/printstream/`
-- **Why:** These hosts are few, so each has invented its own answer; writing the answer down stops a fourth variant.
+- **Why:** These hosts are few, so without a written answer each one invents its own.
 
 - **Electron and Linux hosts:** one `host.log` under the host's user-data folder, readable only by the user, rolled to a single previous file when it passes a size cap.
 - **Android:** the platform log, with a tag per class. No log file is written and nothing is uploaded. Verbose and debug calls must not carry user content, because other tools on a device can read the platform log.
@@ -84,7 +82,7 @@ Every service in a production compose file sets Docker log options with a maximu
 
 ### LOG-6: What must not be logged
 
-- **Status:** Proposed
+- **Status:** In force
 - **Applies to:** all
 - **Why:** Logs are the one piece of app data users are asked to send to someone else, so anything in them should be safe to attach to a support request.
 
@@ -101,21 +99,21 @@ References: `persistent/apps/api/src/lib/prisma-client.ts` (event sink), `store-
 
 ### LOG-7: Unhandled errors are always logged
 
-- **Status:** Existing (6 of 6 WinUI apps; 1 of 4 web APIs: printstream; 2 of 4 web clients: persistent, printstream)
+- **Status:** In force
 - **Applies to:** Windows, Web
 - **Reference:** `tray-control-for-wsl/WslMonitor/App.xaml.cs` (Windows); `printstream/apps/api/src/lib/process-crash-handlers.ts` (API); `persistent/apps/web/src/components/ErrorBoundary.tsx` (web)
 - **Why:** A crash that leaves no trace cannot be diagnosed, and with no crash reporting service (LOG-9) the log is the only record.
 
 | Stack | Required |
 | --- | --- |
-| Windows | Handlers for both the app-domain and the WinUI unhandled-exception events that log the exception and flush the logger. The pair is identical in all six apps and belongs in winui-app-kit. |
+| Windows | Handlers for both the app-domain and the WinUI unhandled-exception events that log the exception and flush the logger. The pair comes from winui-app-kit. |
 | Web API | Process-level handlers for uncaught exceptions and unhandled rejections that log and then exit with a non-zero code, so the container restarts cleanly. |
 | Web client | A top-level error boundary that shows a recoverable error screen instead of a blank page. |
 | Android | No requirement; the platform records the crash. |
 
 ### LOG-8: How a user exports diagnostics
 
-- **Status:** Decided (D-023, D-086). Existing (every WinUI app has "Open logs folder", rechecked 2026-11-25; recount pending for the support link)
+- **Status:** In force (D-023, D-086)
 - **Applies to:** Windows, Web, Android
 - **Reference:** `persistent/apps/desktop/Persistent.Desktop/Pages/AboutPage.xaml` (About page content); tray-control-for-wsl (the one-line kit call); printstream's Logs tab and help and feedback dialog (web)
 - **Why:** With no telemetry, the only way the maintainer sees a problem is when the user can find the log and knows where to send it.
@@ -128,12 +126,12 @@ Where the support link goes is decided once, in BRAND-8 (D-086), and is the same
 
 ### LOG-9: No telemetry and no hosted crash reporting
 
-- **Status:** Decided (D-023, D-117, D-119). Existing (15 of 15 repos contain no crash reporting or product telemetry; 1 of 11 end-user apps states it: phonelock)
+- **Status:** In force (D-023, D-117, D-119)
 - **Applies to:** all
 - **Reference:** `phonelock/PRIVACY.md` ("The short version")
-- **Why:** Every existing privacy statement already promises this, and trust lost by adding tracking later is expensive to win back.
+- **Why:** Every privacy statement promises this, and trust lost by adding tracking later is expensive to win back.
 
-Apps do not include analytics, tracking, or crash-reporting SDKs, and do not send usage data anywhere. Every README and privacy policy says so in one line; where that line is written is DOCS-9 in [docs.md](docs.md). Two narrow exceptions exist today and stay allowed if they are disclosed:
+Apps do not include analytics, tracking, or crash-reporting SDKs, and do not send usage data anywhere. Every README and privacy policy says so in one line; where that line is written is DOCS-9 in [docs.md](docs.md). These narrow exceptions are allowed if they are disclosed:
 
 - Page analytics on a product's public marketing site, never inside the app.
 - Operational metrics on a self-hosted server that are off by default and enabled by the operator.
@@ -148,10 +146,10 @@ Adding any reporting that leaves the user's device or server is a new decision f
 
 ### LOG-11: Notifications
 
-- **Status:** Existing (2 of 2 Android apps follow the channel naming); Windows part Proposed
+- **Status:** In force
 - **Applies to:** Android, Apple, Windows
 - **Reference:** `phonelock` and `sonarbridge` (channels); `persistent/apps/desktop/Persistent.Desktop/Notifications/ToastNotifier.cs` (Windows toasts)
-- **Why:** Channel ids are permanent once users have set preferences on them, and toast code is the next thing likely to be copied between Windows apps.
+- **Why:** Channel ids are permanent once users have set preferences on them, and toast code is likely to be copied between Windows apps.
 
 - **Android:** a channel id is one short lower-case word; the channel name is a localized string that is refreshed when the language changes; there is one channel per category a user would want to mute separately. A published channel id is never renamed.
 - **Windows:** an app that needs operating-system notifications starts from persistent's `ToastNotifier`; when a second app needs it, it moves into winui-app-kit rather than being copied.

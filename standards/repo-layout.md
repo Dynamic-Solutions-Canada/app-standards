@@ -1,8 +1,6 @@
 # Repo layout
 
-Where things live at the top of each repo, where build output goes, and what a deliverable file is called. What git ignores is HYG-6 in [repo-hygiene.md](repo-hygiene.md). Each stack is already close to one shape internally; these rules name that shape so a new repo starts from it and an old one knows what is out of place.
-
-Counts are against the in-scope repos a rule applies to: the 5 standalone WinUI apps (displayswitchr, tray-control-for-wsl, little-launcher, repilot, immich-drive), the 6 Windows-building repos (those five plus persistent), the 4 web monorepos (persistent, printstream, game-is-up, store-sign-controller), the 2 Android repos (phonelock, sonarbridge), and the 3 kits (devkit, winui-app-kit, apps-promo).
+Where things live at the top of each repo, where build output goes, and what a deliverable file is called. What git ignores is HYG-6 in [repo-hygiene.md](repo-hygiene.md). These rules name one shape per stack, so a new repo starts from it and an existing one knows what is out of place.
 
 The trees show the canonical set. An entry marked "if any" is omitted when the repo has nothing to put there. Several entries rest on a decision owned by another topic; those are noted beside the entry.
 
@@ -10,7 +8,7 @@ The trees show the canonical set. An entry marked "if any" is omitted when the r
 
 ### LAYOUT-1: WinUI app layout
 
-- **Status:** Existing (the Windows apps match the folder set; the build wrapper now lives in the kit, see SCRIPT-6; recount pending)
+- **Status:** In force
 - **Applies to:** Windows
 - **Reference:** `immich-drive/` for the file set; `displayswitchr/store-assets/` for listings
 - **Why:** The shared build tooling, the kit and every agent guide assume these paths. A repo that matches needs no per-repo explanation.
@@ -60,7 +58,7 @@ A WinUI app inside a web monorepo (persistent) keeps this same set under `apps/d
 
 ### LAYOUT-2: Folders inside the WinUI app project
 
-- **Status:** Existing (5 of 5 have `Classes`, `Models`, `Pages`, `Services`, `Resources`; 4 of 5 have `ViewModels` and `Windows`)
+- **Status:** In force
 - **Applies to:** Windows
 - **Reference:** `little-launcher/LittleLauncher/`
 - **Why:** The same class is in the same folder in every app, so a fix found in one app can be found in the next.
@@ -77,14 +75,14 @@ A WinUI app inside a web monorepo (persistent) keeps this same set under `apps/d
 | `Resources/` | Styles, icons and other embedded resources |
 | `Localization/` | String catalogs; the folder and file form are set by D-067 (see [locales.md](locales.md)) |
 
-`NLog.config` and `app.manifest` sit at the project root (5 of 5). Do not add a `Helpers/` folder; that code belongs in `Classes/`. Code that winui-app-kit already provides is not copied into these folders (see [shared-kits.md](shared-kits.md)).
+`NLog.config` and `app.manifest` sit at the project root. Do not add a `Helpers/` folder; that code belongs in `Classes/`. Code that winui-app-kit already provides is not copied into these folders (see [shared-kits.md](shared-kits.md)).
 
 ### LAYOUT-3: Node monorepo layout
 
-- **Status:** Existing (4 of 4 for `apps/api`, `apps/web`, `packages/shared`; 3 of 4 for `scripts/dev/` and `scripts/deploy/`; store-sign-controller has no `scripts/dev/`)
+- **Status:** In force
 - **Applies to:** Web
 - **Reference:** `persistent/` for the layout; `printstream/scripts/ci/` for CI helpers
-- **Why:** Four products share one skeleton. Keeping it identical is what makes devkit, the compose files and any future shared web package fit all of them.
+- **Why:** The web products share one skeleton. Keeping it identical is what makes devkit, the compose files and any future shared web package fit all of them.
 
 ```text
 <repo>/
@@ -132,11 +130,11 @@ Local only, never tracked: `node_modules/`, `dist/`, `.artifacts/`, `.secrets/`,
 
 A product that ships demo content its app serves (printstream's `data/demo-library/`) may keep it tracked under `data/`; a demo file over the 5 MB pre-commit limit is listed with `--allow-large` in the hook, with a comment saying why it is tracked.
 
-Tests sit beside the code they test as `*.test.ts` (4 of 4). The npm workspace list names `apps/api`, `apps/web` and `packages/*` explicitly, so native shells are not installed as workspaces by accident (persistent and store-sign-controller do this; the other two use the `apps/*` glob). Compose and env file names are in [settings-config.md](settings-config.md).
+Tests sit beside the code they test as `*.test.ts`. The npm workspace list names `apps/api`, `apps/web` and `packages/*` explicitly, so native shells are not installed as workspaces by accident. Compose and env file names are in [settings-config.md](settings-config.md).
 
 ### LAYOUT-4: Android repo layout
 
-- **Status:** Existing (1 of 2: sonarbridge; phonelock keeps Gradle at the repo root and calls its scripts folder `tools/`). phonelock's move is Decided (D-094)
+- **Status:** In force (D-094)
 - **Applies to:** Android (native apps; Capacitor shells follow LAYOUT-3)
 - **Reference:** `sonarbridge/`
 - **Why:** Nesting the Gradle project leaves the repo root for the things every repo has (docs, scripts, listings), and keeps room for a companion such as firmware or a server.
@@ -168,11 +166,9 @@ Tests sit beside the code they test as `*.test.ts` (4 of 4). The npm workspace l
 
 Local only, never tracked: Gradle `build/` and `.gradle/` folders, `.kotlin/`, `local.properties`, `.artifacts/`, `.secrets/`, release keystores.
 
-The rule applies to new Android repos now. Under D-094, phonelock moves its Gradle root under `android/` and renames `tools/` to `scripts/`, in the same change as its Gradle work under D-055.
-
 ### LAYOUT-5: Home Assistant integration layout
 
-- **Status:** Existing (1 of 1). What the public repo contains: Decided (D-015)
+- **Status:** In force (D-015)
 - **Applies to:** HA
 - **Reference:** `printstream-home-assistant/`; source at `printstream/integrations/home-assistant/`
 - **Why:** HACS and hassfest require this shape, and the public repo is generated, so the layout is fixed in the source folder.
@@ -188,11 +184,11 @@ The rule applies to new Android repos now. Under D-094, phonelock moves its Grad
 └── NOTICE
 ```
 
-The source of truth is a folder in the parent product (`integrations/home-assistant/` in printstream), which also holds what is not exported today: `card-source/` and `tests/`. Changes are made there and reach the public repo through the export script.
+The source of truth is a folder in the parent product (`integrations/home-assistant/` in printstream), which also holds what is not exported: `card-source/` and `tests/`. Changes are made there and reach the public repo through the export script.
 
 ### LAYOUT-6: Shared kit layout
 
-- **Status:** Existing (1 of 3: winui-app-kit; devkit is close; apps-promo keeps source, script and test at the root)
+- **Status:** In force
 - **Applies to:** Kit
 - **Reference:** `tray-control-for-wsl/external/winui-app-kit/`
 - **Why:** A kit is read from inside other repos as a submodule or package, so it must be small, flat and free of anything a consumer has to skip over.
@@ -217,25 +213,25 @@ A kit has no committed build output (LAYOUT-13) and no consumer-specific paths. 
 
 ### LAYOUT-7: Submodules live under `external/`
 
-- **Status:** Existing (6 of 6 consumers; persistent nests it at `apps/desktop/external/`)
+- **Status:** In force
 - **Applies to:** Windows, Web
 - **Reference:** `tray-control-for-wsl/.gitmodules`
 - **Why:** One folder name tells people and tools which code is not owned by this repo.
 
-Submodules are checked out at `external/<name>` beside the project that uses them: `external/promo`, `external/winui-app-kit`, and optionally `external/standards`. The folder name is the short name, not the repo name. `.gitmodules` uses the current organisation URL; the three stale ones are FIX-046. How kits are versioned and pinned is in [shared-kits.md](shared-kits.md).
+Submodules are checked out at `external/<name>` beside the project that uses them: `external/promo`, `external/winui-app-kit`, and optionally `external/standards`. The folder name is the short name, not the repo name. `.gitmodules` uses the current organisation URL. How kits are versioned and pinned is in [shared-kits.md](shared-kits.md).
 
 Nothing initialises submodules in a new clone or worktree automatically (devkit's deploy does it on the server only). A repo with submodules says in its developer guide to clone with `--recurse-submodules` or run `git submodule update --init` afterwards, and that a new worktree needs the same before a build (reference: `immich-drive/docs/development.md`). Before removing such a worktree, run `git submodule deinit --all --force` in it; `git worktree remove` refuses a worktree that still has initialised submodules.
 
 ### LAYOUT-8: `scripts/` holds the repo's scripts, and only that
 
-- **Status:** Existing (11 of 15 have `scripts/`; 3 of 4 monorepos split it into `dev/` and `deploy/`; phonelock uses `tools/` and a root `build.sh`)
+- **Status:** In force
 - **Applies to:** all
 - **Reference:** `printstream/scripts/` (split by purpose); `winui-app-kit/scripts/` (small repo)
-- **Why:** The same word means one wrapper in the Windows apps, a tree in the monorepos and release helpers on Android; a fixed meaning tells an agent where to look and where to add.
+- **Why:** Without a fixed meaning, the same word can mean one wrapper, a tree of scripts or a set of release helpers; a fixed meaning tells an agent where to look and where to add.
 
 - Scripts that people or `package.json` run live under `scripts/`. A repo with more than a handful splits them into `scripts/dev/`, `scripts/deploy/` and `scripts/ci/`.
 - Helpers called only by a workflow live in `.github/scripts/`.
-- The MSIX packaging script and image generator stay in `<App>MSIX/` until they move to winui-app-kit under D-005.
+- The MSIX packaging script comes from winui-app-kit and the image generator from devkit (D-005, D-069); `<App>MSIX/` keeps no copy of either.
 - No script sits at the repo root, and the folder is not called `tools/`.
 - A script's tests sit beside it (`x.test.mjs`).
 
@@ -243,19 +239,19 @@ Script names and what each must do are in [dev-scripts.md](dev-scripts.md).
 
 ### LAYOUT-9: The repo root is a closed set
 
-- **Status:** Proposed (displayswitchr's `legacy/` is gone, rechecked 2026-11-25; recount pending for untracked strays)
+- **Status:** In force
 - **Applies to:** all
-- **Reference:** `tray-control-for-wsl/` (the smallest root of the Windows apps)
+- **Reference:** `tray-control-for-wsl/` (a minimal Windows app root)
 - **Why:** The root is the first thing read. Leftovers there are copied into the next repo.
 
 The root holds only what its stack's tree lists. Retired code is deleted, not kept in a `legacy/` folder; git history keeps it. Scratch output, logs and one-off captures go under `.artifacts/` or `tmp/`, never in a named root file. Documents other than `README.md`, `AGENTS.md`, the licence and the files D-035 allows live under `docs/` (see [docs.md](docs.md)).
 
 ### LAYOUT-10: Build output goes under a git-ignored root `.artifacts/`
 
-- **Status:** Decided (D-040). Existing (every Windows-building repo; printstream writes to `.artifacts/` too, rechecked 2026-11-25; recount pending)
+- **Status:** In force (D-040)
 - **Applies to:** all repos that build something a person picks up
 - **Reference:** `displayswitchr/.gitignore` and its `.artifacts/windows-build/`; `little-launcher/linux/packaging/build.py` (Linux output under `.artifacts/`)
-- **Why:** One folder means one ignore rule, one place to look for the last build, and one place to clean. The same idea has three names today (`.artifacts/`, `artifacts/`, `release/`).
+- **Why:** One folder means one ignore rule, one place to look for the last build, and one place to clean.
 
 Build output goes to `.artifacts/` at the repo root everywhere, including monorepos, with fixed subfolders:
 
@@ -271,7 +267,7 @@ Intermediate output stays where the tool puts it and stays ignored: `bin/` and `
 
 ### LAYOUT-11: Old build output is pruned automatically
 
-- **Status:** Decided (D-040). Proposed (nothing prunes today; about 25 GB is retained across the six repos)
+- **Status:** In force (D-040)
 - **Applies to:** Windows; any other repo that writes per-run folders
 - **Reference:** none
 - **Why:** Runs are kept on purpose for review and reinstalling, but without a limit the folder only grows.
@@ -280,10 +276,10 @@ The build tooling keeps the last N runs per repo (10 is suggested) plus any run 
 
 ### LAYOUT-12: Deliverable file names and formats
 
-- **Status:** Decided (D-041). Proposed (closest today: `LittleLauncher-<version>-linux-x64.AppImage`)
+- **Status:** In force (D-041)
 - **Applies to:** all repos that publish a file
 - **Reference:** `little-launcher/linux/packaging/build.py`
-- **Why:** No two families name files the same way today, and three leave the version out, so a downloaded file cannot be identified.
+- **Why:** A file named without a fixed pattern, or without its version, cannot be identified once downloaded.
 
 The pattern is `<Product>-<version>-<platform>-<arch>[-<channel>].<ext>`:
 
@@ -304,18 +300,18 @@ Examples: `LittleLauncher-1.43.0-windows-x64-portable.zip`, `Persistent-0.30.1-a
 | Android | `.aab` to Play; `.apk` for direct download |
 | Any release with downloadable files | One `SHA256SUMS` file |
 
-The pattern applies to new products now, and to an existing asset only where no installed updater fetches it by name. phonelock's updater does, and the little-launcher and persistent Linux updaters have not been checked, so those names stay until each is checked; a rename attaches both names for one release. Which files a release attaches is in [releases.md](releases.md) and [distribution.md](distribution.md).
+An existing asset that an installed updater fetches by name keeps that name; a rename attaches both names for one release. Which files a release attaches is in [releases.md](releases.md) and [distribution.md](distribution.md).
 
 A package that is only uploaded to a store and never offered for download, such as the Mac App Store `.pkg`, is outside this pattern.
 
 ### LAYOUT-13: No build output is committed
 
-- **Status:** Decided (D-042). Existing (13 of 15; the exceptions are a `.vsix` in devkit and a firmware image in sonarbridge)
+- **Status:** In force (D-042)
 - **Applies to:** all
 - **Reference:** `winui-app-kit` (none tracked)
 - **Why:** A committed binary goes stale silently and cannot be matched to the source that built it.
 
-The firmware image moves to GitHub Release assets, which gives it a versioned release path. devkit's `.vsix` is the one exception (D-042, amended 2026-11-18): consumers install devkit from a git tag with no build step and load the file from the installed package, so it stays tracked, and CI fails when a rebuild from source differs from it. Generated files that a platform needs in the tree (MSIX image sets, the HA card bundle) are a separate case covered by ASSET-4 in [assets.md](assets.md) (D-069). This rule owns the no-committed-output point; HYG-12 in [repo-hygiene.md](repo-hygiene.md) and DIST-5 in [distribution.md](distribution.md) link here.
+A firmware image (sonarbridge's) is published as a GitHub Release asset, not committed, which gives it a versioned release path. devkit's `.vsix` is the one exception (D-042, amended 2026-11-18): consumers install devkit from a git tag with no build step and load the file from the installed package, so it stays tracked, and CI fails when a rebuild from source differs from it. Generated files that a platform needs in the tree (MSIX image sets, the HA card bundle) are a separate case covered by ASSET-4 in [assets.md](assets.md) (D-069). This rule owns the no-committed-output point; HYG-12 in [repo-hygiene.md](repo-hygiene.md) and DIST-5 in [distribution.md](distribution.md) link here.
 
 ### LAYOUT-14: What every repo git-ignores
 

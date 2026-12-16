@@ -138,12 +138,14 @@ This rule owns encoding and line endings; STYLE-10 in [code-style.md](code-style
 
 ### HYG-8: Dependabot
 
-- **Status:** In force (D-037, D-046)
+- **Status:** In force (D-037, D-046, D-145)
 - **Applies to:** all repos with dependencies or workflows
 - **Reference:** `printstream/.github/dependabot.yml`
 - **Why:** Pinned versions only stay safe if something proposes the updates, and grouping keeps that to one pull request a week.
 
 `.github/dependabot.yml` has one entry per ecosystem in the repo (npm, NuGet, Gradle, pip, and `github-actions`), each on a weekly schedule with updates grouped. Every directory that holds a manifest or workflow source is listed, not only the root. Dependabot branches are merged or closed within the week; they are not left open. Every npm entry that installs devkit or web-app-kit ignores `@dynamic-solutions-canada/devkit` and `@dynamic-solutions-canada/web-app-kit`, with a comment: both are pinned to a release tag and bumped by hand following their release notes, and Dependabot misreads their git tags and proposes downgrades (devkit v0.20.3 to v0.17.1). Reference: `game-is-up/.github/dependabot.yml`. Not yet proven: whether Dependabot's NuGet updater follows the import from `Directory.Packages.props` into the kit's `build/WinUIAppKit.Packages.props`, or only updates versions written directly in the app's file. Until a Dependabot run shows it, the kit's own Dependabot updates the shared versions and apps take them by bumping the kit tag. Where the versions live in a folder with no project files (the kit's `build/`), Dependabot's re-create job for an open pull request runs only in that folder, finds no project, and closes the pull request as "no longer possible". Such an entry sets `rebase-strategy: disabled` with a comment saying why. Reference: `winui-app-kit/.github/dependabot.yml`.
+
+The repo's **Dependabot alerts** and **Dependabot security updates** settings are both on, in private repos too. Weekly version updates do not replace them: they follow the manifests, so a fix in a package that only the lockfile names can be missed, and they say nothing about urgency. An alert starts SEC-12's one-week clock, and it is closed only by the fix or by dismissing it with the reason it does not apply. A repo that only holds a generated copy of another (a public snapshot, for example) keeps alerts on and security updates off, because its fixes land in the source repo. Check with `gh api repos/<owner>/<repo>/vulnerability-alerts` (no error means on) and `gh api repos/<owner>/<repo>/automated-security-fixes`. Alerts read GitHub's reviewed advisory list, which can trail a library's own announcement by days, so a widely reported flaw is acted on without waiting for one.
 
 This rule owns the Dependabot setup. Version pinning policy is PLAT-10 in [platform.md](platform.md), action pinning is CI-7 in [ci.md](ci.md), and how fast a security update must land is SEC-12 in [security.md](security.md). Choosing versions for new dependencies is covered by the user-level agent rules.
 

@@ -1091,6 +1091,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** the README's status legend, every rule's status line and the stack index column change; counts in rule prose and tables are removed, and PLAT-9's target versions are read from the reference repo's `package.json` instead of a table in `standards/platform.md`. Entries in this register keep their counts as the historical record. The audit's defect list, `FIXES.md`, is retired from this repo: defects still open on 2026-12-14 became issues labelled `app-standards` in their own repos, and a project that finds a new gap files one the same way. `FIX-0xx` IDs in this register refer to that retired list.
 - **Reversibility:** cheap. **Repos:** this repo; the defects still open on 2026-12-14 became `app-standards` issues in LL, PER, IMD, SNB and PS.
 
+### D-145 Security alerts are on in every repo
+`repo-hygiene` `security`
+- **Decided (2026-12-15):** Dependabot alerts and Dependabot security updates are turned on in every repo with dependencies, private ones included. SEC-12 asks for a security fix within a week of its advisory, and without alerts nothing announces that the week has started.
+- **Rejected:** alerts alone, which leaves each fix to be prepared by hand; and relying on the weekly grouped updates, which can pass over packages that only the lockfile names.
+- **Consequence:** HYG-8 requires both settings, and alerts only for a repo that holds a generated copy of another.
+- **Reversibility:** cheap. **Repos:** all with dependencies.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

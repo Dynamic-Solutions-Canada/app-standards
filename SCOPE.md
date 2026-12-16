@@ -31,6 +31,7 @@ Shared projects are both a source of conventions and held to them (READMEs, docs
 - shopify-form-filler, shopify-raw-material-tracker
 - android-vm; paseo-shared-browser (retired with Paseo, D-127)
 - windows-build-tools, dynamic-solutions-website (used as references, not held to the standards)
+- shopwholesale (a small PHP site, private repo; follows the standards where they fit, mainly containers, visitor counting and credential expiry, but is not held to them)
 - paseo-branch-tracker (retired with Paseo, D-127), esphome-lvgl, kotn_helper
 - printstream-import-extension (possibly dead)
 - Repos in other GitHub organisations and personal forks

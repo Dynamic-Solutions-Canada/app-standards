@@ -196,7 +196,7 @@ Native Android apps and Android shells of web products. Every rule below is in f
 | HYG-5: Commit subjects | D-097 |
 | HYG-6: `.gitignore` | D-038 |
 | HYG-7: `.gitattributes` | - |
-| HYG-8: Dependabot | D-037, D-046, D-145 |
+| HYG-8: Dependabot | D-037, D-046, D-145, D-147 |
 | HYG-9: Security policy and issue template in public repos | D-004, D-106 |
 | HYG-10: Git hooks | D-030 |
 | HYG-11: Remotes and submodule URLs are current | - |

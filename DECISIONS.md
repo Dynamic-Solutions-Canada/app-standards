@@ -1105,6 +1105,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** REL-7 requires it; winui-app-kit sets the mode on every draft, checks it before committing, and drops the `hold_publication` input, as does each caller; an app with its own Microsoft Store publishing script does the same. Google Play and Apple keep the setting in their consoles, so it is checked there.
 - **Reversibility:** cheap. **Repos:** every app with a store listing, and winui-app-kit.
 
+### D-147 Security updates are grouped too
+`repo-hygiene` `security`
+- **Decided (2026-12-17):** minor and patch security updates arrive as one pull request per ecosystem, like the weekly ones. D-145 turned security updates on without this, and the next day they opened about 50 pull requests, one per package.
+- **Rejected:** turning security updates off again, which leaves each fix to be prepared by hand; and the repository's own grouped security updates setting, which lives outside the repo and cannot keep majors or held upgrades apart.
+- **Consequence:** HYG-8 requires a security group in every entry whose ecosystem gets security updates.
+- **Reversibility:** cheap. **Repos:** all with a Dependabot file.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

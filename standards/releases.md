@@ -101,7 +101,7 @@ There is no separate `CHANGELOG.md`; the per-version files are the changelog, an
 
 ### REL-7: A tag creates a store draft; publishing is a second step
 
-- **Status:** In force (D-062)
+- **Status:** In force (D-062, D-146)
 - **Applies to:** Windows, Android, Apple, and store lanes of Web products
 - **Reference:** `persistent/.github/workflows/store-publish.yml` (manual dispatch with a draft or publish choice)
 - **Why:** When the tag publishes, skipping a store needs a hard-coded tag exclusion and a failed submission needs a repair workflow.
@@ -109,6 +109,8 @@ There is no separate `CHANGELOG.md`; the per-version files are the changelog, an
 The tag workflow builds, runs the gate, and creates the store submission as a draft with the notes attached. Committing the draft for review is a separate, deliberate step: a manual workflow dispatch that checks the draft against the tag. A release that should skip a store is expressed by not running the second step, never by excluding a tag in a trigger.
 
 An app's first Microsoft Store submission is the exception: Microsoft's submission API cannot create or edit it, so it is completed in Partner Center by hand (package upload, listings, age rating, then Submit), with the package built from the tag by the same scripts CI uses. The tag's store job stops at its pending-submission guard while that draft is open, which is expected. Every later release follows the flow above.
+
+Submitting is the last manual step. An approved release goes live by itself, in every app and every store, and no workflow offers a way to hold one. For Microsoft, the workflow sets the publishing mode to `Immediate` on each submission and checks it before committing: Partner Center copies the mode from the previous submission, so keeping the draft's own would let a single release held by hand hold every later one. For Google Play, managed publishing stays off in Play Console, where it is a setting of the app. For Apple, each version is set to release automatically after approval when it is submitted in App Store Connect. To delay a release, leave its draft unsubmitted.
 
 Apple's flow already has the two steps. The store workflow uploads a build, which reaches TestFlight and nobody else; attaching it to a version and submitting it for review is the second, deliberate step. The workflow is dispatched by hand, with a build-only mode as the default. The lane tag (REL-3) goes on the commit whose build was submitted.
 

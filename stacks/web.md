@@ -205,7 +205,7 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 | REL-4: Deployed web products are tagged | D-061 |
 | REL-5: CI creates the GitHub Release | D-097 |
 | REL-6: Release notes are a committed file, written for users | D-058 |
-| REL-7: A tag creates a store draft; publishing is a second step | D-062 |
+| REL-7: A tag creates a store draft; publishing is a second step | D-062, D-146 |
 | REL-8: The release procedure lives in a `release` skill | - |
 | REL-9: Post-release steps are part of the release | D-063, D-133 |
 | REL-12: Release checklist per stack | - |

@@ -1098,6 +1098,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** HYG-8 requires both settings, and alerts only for a repo that holds a generated copy of another.
 - **Reversibility:** cheap. **Repos:** all with dependencies.
 
+### D-146 An approved release publishes itself
+`releases` `ci`
+- **Decided (2026-12-17):** no app uses manual publishing. A submission goes live as soon as the store approves it, on every store. Submitting the draft (D-062) is the one deliberate step.
+- **Rejected:** keeping an off-by-default option to hold a release. Partner Center copies the publishing mode from the previous submission, so one held release left every later one held, although the option was off.
+- **Consequence:** REL-7 requires it; winui-app-kit sets the mode on every draft, checks it before committing, and drops the `hold_publication` input, as does each caller; an app with its own Microsoft Store publishing script does the same. Google Play and Apple keep the setting in their consoles, so it is checked there.
+- **Reversibility:** cheap. **Repos:** every app with a store listing, and winui-app-kit.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

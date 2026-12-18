@@ -129,3 +129,17 @@ A suite that moves the pointer, sends input, or replaces user settings refuses t
 - **Why:** Several apps depend on each kit, and a kit with no check of its own breaks in whichever app updates its pin first.
 
 Each kit has its own `test` entry point and its own `ci.yml`. winui-app-kit's minimum is a Windows compile of the library (see [ci.md](ci.md) CI-3); apps-promo runs its catalog test itself and checks the catalog data when it changes. Consumers do not rely on walking into `external/` to run a kit's tests (TEST-5).
+
+### TEST-12: A test build leaves the device when its test ends
+
+- **Status:** In force (D-149)
+- **Applies to:** Windows, Android, Apple, and Capacitor apps inside Web monorepos
+- **Reference:** DIST-3 in [distribution.md](distribution.md) for a Windows dev copy
+- **Why:** A forgotten test build can pass for a real release, may never update to one, and leaves the next tester unsure what is installed.
+
+Whoever installs a build on a phone, tablet or computer to test it uninstalls it as soon as the test ends, without being asked, then confirms it is gone and puts back any device setting the test changed. If the test spans several sittings, the build stays until it ends, and every report until then says it is still installed.
+
+- **Remove only what the test installed.** Test builds that belong to other work stay.
+- **Ask first when the app was already there.** If the test build updated an installed copy, uninstalling deletes that copy's data, so the maintainer decides how the device goes back to the published build.
+
+A Windows dev copy also follows DIST-3, which covers stopping and restarting the Store copy.

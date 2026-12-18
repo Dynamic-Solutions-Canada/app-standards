@@ -313,6 +313,7 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 | TEST-7: Database-backed tests never skip silently | D-049 |
 | TEST-8: Minimum testing per stack | - |
 | TEST-9: Where each kind of test runs | D-148 |
+| TEST-12: A test build leaves the device when its test ends | D-149 |
 
 ## [UI](../standards/ui.md)
 

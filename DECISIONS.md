@@ -1119,6 +1119,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** TEST-9 drops the sentence and points to the maintainer's device guide for which Android target to use; the android-vm, windows-build-tools, Persistent and SonarBridge docs no longer repeat the old rule.
 - **Reversibility:** cheap. **Repos:** none; tooling and docs only.
 
+### D-149 Test builds are removed from devices when the test ends
+`testing` `distribution`
+- **Decided (2026-12-18):** a build installed on any device for a test is uninstalled as soon as the test ends, without asking. D-137 already said this for Windows dev copies; phones had no such rule, and a release-signed PhoneLock test build was left on the test phone awaiting an answer.
+- **Rejected:** asking each time, which leaves the build behind until someone answers; and uninstalling without exception, because removing a test build that updated an app already in use deletes that app's data.
+- **Consequence:** TEST-12 is new. DIST-3 keeps the Windows details.
+- **Reversibility:** cheap. **Repos:** all with an installable app.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

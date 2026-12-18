@@ -296,6 +296,7 @@ WinUI tray and desktop apps, including Windows desktop hosts inside web monorepo
 | TEST-8: Minimum testing per stack | - |
 | TEST-9: Where each kind of test runs | D-148 |
 | TEST-10: Native UI tests are guarded and never run by default | - |
+| TEST-12: A test build leaves the device when its test ends | D-149 |
 
 ## [Tray](../standards/tray.md)
 

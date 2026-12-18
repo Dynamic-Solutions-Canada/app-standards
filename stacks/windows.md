@@ -294,7 +294,7 @@ WinUI tray and desktop apps, including Windows desktop hosts inside web monorepo
 | TEST-2: .NET tests are portable console harnesses | D-051 |
 | TEST-5: A root `test` script that discovers tests | D-050 |
 | TEST-8: Minimum testing per stack | - |
-| TEST-9: Where each kind of test runs | - |
+| TEST-9: Where each kind of test runs | D-148 |
 | TEST-10: Native UI tests are guarded and never run by default | - |
 
 ## [Tray](../standards/tray.md)

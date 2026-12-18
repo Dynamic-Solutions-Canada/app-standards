@@ -229,7 +229,7 @@ Mac App Store and iOS App Store apps, including the Electron and Capacitor shell
 | --- | --- |
 | TEST-5: A root `test` script that discovers tests | D-050 |
 | TEST-8: Minimum testing per stack | - |
-| TEST-9: Where each kind of test runs | - |
+| TEST-9: Where each kind of test runs | D-148 |
 
 ## [Tray](../standards/tray.md)
 

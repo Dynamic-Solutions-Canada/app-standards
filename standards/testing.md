@@ -90,7 +90,7 @@ Tests that need a database live behind `test:integration`, so the local `validat
 
 ### TEST-9: Where each kind of test runs
 
-- **Status:** In force
+- **Status:** In force (D-148)
 - **Applies to:** all
 - **Reference:** `windows-build-tools/README.md` and `android-vm/README.md` (both out of scope) for the two virtual machines; `devkit/README.md` for the container
 - **Why:** Running a check one rung too high wastes a Windows or Android machine; running it one rung too low proves nothing.
@@ -110,7 +110,7 @@ Use the lowest rung that can prove the thing:
 
 An app that supports Windows 10 22H2 (D-018, PLAT-6 in [platform.md](platform.md)) has a Windows 10 22H2 machine in its Windows rung: every release of that app is installed and exercised there before it ships. When no Windows 10 machine or VM run is available, the maintainer may accept other evidence for a release (for example a user report on the published version); the decision and exactly what it covers are recorded in the repo's `docs/development.md` "Compatibility verification" section, and the release skill cites that record instead of skipping the step.
 
-The Windows build VM and the Android VM are never run at the same time; both READMEs say so. Memory caps for builds, emulators and test runs follow the user-level agent rules (kept outside this repo) and are not restated here. Each repo's development doc names which rungs it uses (see [docs.md](docs.md)); it links the tool READMEs instead of copying their setup steps.
+The Windows and Android test VMs run on the Proxmox server, not the workstation, so they can run at the same time (D-148); each is started on demand and stopped after use, and the start script refuses when the server is short of memory or disk. Which Android target suits a check is in the maintainer's device guide (user-level, kept outside this repo). Memory caps for builds, emulators and test runs follow the user-level agent rules (kept outside this repo) and are not restated here. Each repo's development doc names which rungs it uses (see [docs.md](docs.md)); it links the tool READMEs instead of copying their setup steps.
 
 ### TEST-10: Native UI tests are guarded and never run by default
 

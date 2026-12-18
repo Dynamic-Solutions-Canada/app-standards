@@ -210,4 +210,4 @@ Home Assistant integrations, including ones generated from a parent repo. Every 
 | TEST-4: The Home Assistant integration is tested in the parent repo | D-084 |
 | TEST-5: A root `test` script that discovers tests | D-050 |
 | TEST-8: Minimum testing per stack | - |
-| TEST-9: Where each kind of test runs | - |
+| TEST-9: Where each kind of test runs | D-148 |

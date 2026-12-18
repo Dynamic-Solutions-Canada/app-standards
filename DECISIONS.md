@@ -1112,6 +1112,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** HYG-8 requires a security group in every entry whose ecosystem gets security updates.
 - **Reversibility:** cheap. **Repos:** all with a Dependabot file.
 
+### D-148 The test VMs can run at the same time
+`testing`
+- **Decided (2026-12-17):** the shared Android test VM moved from WSL to the Proxmox server, beside the Windows test VMs (moved December 11), so TEST-9 no longer forbids running a Windows VM and the Android VM together. That rule existed only because both took WSL's memory; the server had about 50 GB available against about 24 GB for all three VMs.
+- **Rejected:** keeping the rule for CPU's sake. The Android VM runs at a low CPU weight, so the server's other guests stay ahead of it.
+- **Consequence:** TEST-9 drops the sentence and points to the maintainer's device guide for which Android target to use; the android-vm, windows-build-tools, Persistent and SonarBridge docs no longer repeat the old rule.
+- **Reversibility:** cheap. **Repos:** none; tooling and docs only.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

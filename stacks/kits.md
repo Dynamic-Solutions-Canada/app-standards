@@ -233,5 +233,5 @@ Shared projects consumed by apps: winui-app-kit, apps-promo, devkit. Every rule 
 | TEST-1: JavaScript and TypeScript tests use `node --test` | - |
 | TEST-5: A root `test` script that discovers tests | D-050 |
 | TEST-8: Minimum testing per stack | - |
-| TEST-9: Where each kind of test runs | - |
+| TEST-9: Where each kind of test runs | D-148 |
 | TEST-11: Shared kits are tested in their own repo | - |

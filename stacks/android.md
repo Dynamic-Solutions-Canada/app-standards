@@ -266,7 +266,7 @@ Native Android apps and Android shells of web products. Every rule below is in f
 | TEST-3: Android tests are JVM unit tests; the emulator is optional | D-052 |
 | TEST-5: A root `test` script that discovers tests | D-050 |
 | TEST-8: Minimum testing per stack | - |
-| TEST-9: Where each kind of test runs | - |
+| TEST-9: Where each kind of test runs | D-148 |
 
 ## [UI](../standards/ui.md)
 

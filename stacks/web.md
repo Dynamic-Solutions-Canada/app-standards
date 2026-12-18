@@ -312,7 +312,7 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 | TEST-5: A root `test` script that discovers tests | D-050 |
 | TEST-7: Database-backed tests never skip silently | D-049 |
 | TEST-8: Minimum testing per stack | - |
-| TEST-9: Where each kind of test runs | - |
+| TEST-9: Where each kind of test runs | D-148 |
 
 ## [UI](../standards/ui.md)
 

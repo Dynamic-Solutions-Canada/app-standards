@@ -133,6 +133,7 @@ Every long-running service sets:
 - **Why:** An expired certificate takes a site down with no warning, and the leg between Cloudflare and the server is only as private as its own encryption.
 
 - How the Cloudflare-to-server leg is encrypted is decided in D-113.
+- Every site behind Cloudflare accepts HTTPS from Cloudflare with its domain's Cloudflare origin certificate, and its domain runs in Full (strict) (D-113). On the shared proxy a site's server block includes its domain's `origin-tls-<domain>.inc` next to `listen 80;`, or `origin-tls-by-name.inc` when its names span domains; the certificates stay on the server. A new site in such a domain without the include lands on the catch-all and redirects away.
 - A site whose certificate the server holds renews it with a pinned `certbot` container using the webroot method, an ACME location in its site file (`location ^~ /.well-known/acme-challenge/`), a lock so runs never overlap, and a deploy hook that runs `nginx -t` and reloads. The script fails, and alerts (CTR-13), when fewer than 21 days remain.
 
 ### CTR-11: Deploys

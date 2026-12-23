@@ -115,7 +115,7 @@ Every locale record carries every required field, and the validator rejects over
 | Microsoft Store | `shortDescription` | 270 characters |
 | Microsoft Store | `fullDescription` | 4,000 characters |
 | Microsoft Store | `features` | up to 20, each up to 200 characters |
-| Microsoft Store | `keywords` | up to 7, each up to 40 characters, 21 words combined |
+| Microsoft Store | `keywords` | up to 7, each up to 30 characters, 21 words combined |
 | Microsoft Store | `screenshotCaptions` | one per screenshot, up to 200 characters |
 | Microsoft Store | release notes | 1,500 characters |
 | Google Play | `title` | 30 characters |

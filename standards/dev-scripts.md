@@ -30,6 +30,7 @@ A repo defines only the rows it has a use for. It never uses one of these names 
 | Production start | `start:prod` | Start the built app as production does | Web |
 | Deploy | `deploy:prod`, `deploy:staging` | Deploy the current commit to that environment | Web |
 | Device helpers | `android:connect`, `android:discover`, `android:pair`, `android:launch`, `android:logs`, `android:emulator` | Tool-style helpers for a phone or emulator | Android, Capacitor shells |
+| Interface preview | `preview:<target>` | Draw the app's windows with pretend data, without a desktop | Linux |
 | Store screenshots | `shots`, `shots:<step>` | Produce store screenshots (see [store-listings.md](store-listings.md)) | optional |
 
 Releasing is a guided procedure, not a script name; see [releases.md](releases.md).

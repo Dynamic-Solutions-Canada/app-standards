@@ -219,6 +219,7 @@ Shared projects consumed by apps: winui-app-kit, apps-promo, devkit. Every rule 
 | KIT-8: Kits stay domain-neutral, and fixes land in the kit | - |
 | KIT-9: Windows code due to move into a kit | D-005 |
 | KIT-10: Web code due to move into a kit | D-005, D-045, D-050 |
+| KIT-12: Shared code for native Linux versions | D-150 |
 
 ## [Store listings](../standards/store-listings.md)
 

@@ -9,6 +9,7 @@ The page and its catalog live in the apps-promo repo, which owns its own usage d
 | Stack | Shows sibling apps | How |
 | --- | --- | --- |
 | Windows | Yes, every WinUI app (PROMO-1) | Submodule plus shared-items import; footer navigation item |
+| Linux | Yes, every Linux version (PROMO-11) | Its own Qt page, fed by the catalog from the same submodule |
 | Web | Optional (PROMO-8, D-075) | `catalog.ts` and the bundled manifest from the same submodule |
 | Android | No (PROMO-9, D-075) | Apps are listed in the catalog only |
 
@@ -42,7 +43,7 @@ The pre-rename URL (`technicallyreal-promo` under the personal account) is not u
 ### PROMO-3: Pin policy
 
 - **Status:** In force (D-005, D-130)
-- **Applies to:** Windows, Kit
+- **Applies to:** Windows, Linux, Kit
 - **Reference:** devkit's tag pins are the model (see KIT-6)
 - **Why:** Installed apps fetch the live catalog when the page opens, but the catalog bundled with the app is what a first visit shows offline, or while GitHub is unreachable, so it should list every app that existed when the app shipped. Left alone, pins scatter, and a fix then exists in one app and is re-implemented in the others.
 
@@ -63,7 +64,7 @@ The page is a footer item of the settings window's `NavigationView`, directly ab
 ### PROMO-5: Every shipped app has a catalog entry
 
 - **Status:** In force (D-014, D-075)
-- **Applies to:** Windows, Web, Android (as catalog entries), Kit
+- **Applies to:** Windows, Linux, Web, Android (as catalog entries), Kit
 - **Reference:** `ids.json` and `Assets/PromotedApps/apps.json` in apps-promo
 - **Why:** An app missing from the catalog is not promoted by any of its siblings, and nobody notices because the page still looks full.
 
@@ -76,7 +77,7 @@ The page is a footer item of the settings window's `NavigationView`, directly ab
 ### PROMO-6: The manifest URL is a permanent identifier
 
 - **Status:** In force
-- **Applies to:** Kit, Windows
+- **Applies to:** Kit, Windows, Linux
 - **Reference:** `Views/PromotedAppsPage.xaml.cs` in apps-promo
 - **Why:** Installed copies fetch the catalog from a fixed public URL. If that URL stops resolving, every shipped app's page silently freezes at its last cached catalog.
 
@@ -96,7 +97,7 @@ A localized app sets the promo page's `LocaleProvider` once at startup, to the s
 ### PROMO-8: The page matches its host
 
 - **Status:** In force (D-019, D-075)
-- **Applies to:** Kit, Windows, Web
+- **Applies to:** Kit, Windows, Linux, Web
 - **Reference:** UI-3 in [ui.md](ui.md)
 - **Why:** A shared page that looks different from the pages around it reads as an advert pasted into the app.
 
@@ -123,3 +124,16 @@ The native Android apps do not show sibling apps. They still appear in the catal
 - The family's other apps may be listed there too, under the same condition. An Apple app does not need the promo page (PROMO-1 is for Windows).
 - The App Store listing, its keywords and its screenshots name no other platform.
 - A privacy policy or terms page that describes the whole service may name every app.
+
+### PROMO-11: Every Linux version has the page
+
+- **Status:** In force (D-151)
+- **Applies to:** Linux, Web (its Linux host)
+- **Reference:** `tray-control-for-servers/linux/tray_control/pages/apps.py` and `linux/kit/linux_app_kit/promo.py`
+- **Why:** The Linux versions belong to the same family, and a page that only Windows has is one more difference to explain (UI-16).
+
+- A native Linux version shows "Our other apps" where Windows has it, directly above About (PROMO-4), with the same apps in the same order.
+- The catalog comes from the one submodule already in the repo and is packaged with the app. The page fetches the public manifest when it opens, not before (PROMO-6), and shows the last copy when that fails.
+- A button opens what is useful on Linux: the app's Linux link where the catalog has one, then its website, then its Microsoft Store page.
+- **`links` never gets a "Linux" platform.** Installed web apps refuse the whole catalog when they meet a platform they do not know. A Linux link needs a field of its own, which older readers ignore.
+- The Linux host of a web product shows the page its web app has (PROMO-8).

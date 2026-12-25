@@ -69,7 +69,7 @@ Every monorepo has a root `tsconfig.base.json` that workspaces extend. It is the
 ### STYLE-5: C# style
 
 - **Status:** In force
-- **Applies to:** Windows, Kit
+- **Applies to:** Windows, Linux, Kit
 - **Reference:** `tray-control-for-wsl/external/winui-app-kit/WinUIAppKit/`
 - **Why:** Recording one C# style lets the `.editorconfig` and `dotnet format` hold it.
 
@@ -84,7 +84,7 @@ These go in the `.editorconfig` (STYLE-1) so that `dotnet format` applies them. 
 ### STYLE-6: Nullable and language settings are on in every .NET project
 
 - **Status:** In force
-- **Applies to:** Windows, Kit
+- **Applies to:** Windows, Linux, Kit
 - **Reference:** `tray-control-for-wsl/WslMonitor/WslMonitor.csproj`
 - **Why:** A project without nullable checking can pass a null to one that has it, and the mismatch surfaces as a crash, not a warning.
 
@@ -118,14 +118,18 @@ Warnings are errors in CI and Release builds (D-091).
 
 Android lint runs as `lint` and is part of the gate. The translation checks that phonelock sets to fatal are covered in [locales.md](locales.md). New Android code is Kotlin; phonelock's Java lock app is the existing exception.
 
-### STYLE-9: Python style for the Home Assistant integration
+### STYLE-9: Python style
 
-- **Status:** In force (D-084)
-- **Applies to:** HA
-- **Reference:** none in scope; Home Assistant core's ruff setup is the model
-- **Why:** Matching the host ecosystem's tool keeps the integration reviewable by its community at the lowest upkeep.
+- **Status:** In force (D-084, D-150)
+- **Applies to:** HA, Linux
+- **Reference:** `tray-control-for-servers/linux/pyproject.toml`; for the integration, Home Assistant core's ruff setup is the model
+- **Why:** One tool for formatting and lint is the lowest upkeep, and it is the one Home Assistant's community uses.
 
-The toolchain is ruff alone, for both formatting and lint, configured in a `pyproject.toml` beside the source in `printstream/integrations/home-assistant/` and run in printstream's gate before export. The config is not exported: the public repo keeps the generated bundle only (D-015).
+The toolchain is ruff alone, for both formatting and lint, configured in a `pyproject.toml` beside the source and run in the repo's gate.
+
+**Native Linux versions** use the configuration in `tray-control-for-servers/linux/pyproject.toml` unchanged, except for the names of Qt methods an app overrides. The user-level clarity rules (kept outside this repo) apply as they do to C#: small modules, one step per line, and a docstring on what is not obvious.
+
+**Home Assistant:** the file is in `printstream/integrations/home-assistant/`, and the check runs in printstream's gate before export. The config is not exported: the public repo keeps the generated bundle only (D-015).
 
 ### STYLE-10: UTF-8 without a byte-order mark, LF line endings
 

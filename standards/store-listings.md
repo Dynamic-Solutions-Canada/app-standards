@@ -228,7 +228,7 @@ The listing source is the reference text. These must match it:
 ### LIST-13: A UI change that a screenshot shows updates every screenshot of it
 
 - **Status:** In force (D-138)
-- **Applies to:** Windows, Web, Android, Apple
+- **Applies to:** Windows, Linux, Web, Android, Apple
 - **Reference:** `little-launcher/store-assets/README.md` for the capture, render and check commands
 - **Why:** Screenshots drift one small UI change at a time. Each change looks too minor to recapture for, and together they leave the Store, the README and the website showing an app that no longer exists, in some languages and not others.
 

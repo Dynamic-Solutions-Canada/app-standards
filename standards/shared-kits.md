@@ -180,3 +180,12 @@ Shared web UI has a package of its own, `web-app-kit` (D-005). It does not go in
 - **Native host shells** (WebView2, Electron, Capacitor) are not merged into one codebase; the contract between host and web app is written down instead (PLAT-13 in [platform.md](platform.md), D-057).
 - **Backend service skeleton:** written as a standard first and extracted when a third copy is confirmed (PLAT-15 in [platform.md](platform.md), D-082).
 - **One-app code stays in the app.** Nothing moves to a kit because it might be reused.
+
+### KIT-12: Shared code for native Linux versions
+
+- **Status:** In force (D-150)
+- **Applies to:** Linux, Kit
+- **Reference:** `tray-control-for-servers/linux/kit/` and its README
+- **Why:** The tray, popup placement, updates and sign-in took real desktops to get right, and that work should be done once.
+
+What any Linux app needs from the desktop is in the Python package `linux_app_kit`. It never names or imports the app around it. It stays in `tray-control-for-servers/linux/kit/` until a second app takes it up, and then moves to a repo of its own, pinned by tag as the other kits are (KIT-6). A new native Linux version starts from it and does not write its own.

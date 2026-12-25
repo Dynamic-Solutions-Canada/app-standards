@@ -20,6 +20,7 @@ The trees show the canonical set. An entry marked "if any" is omitted when the r
 ├── <Helper>/                   extra shipped projects, if any (for example RepilotKey/, ChatMixr.GameBar/, D-120)
 ├── tests/
 │   └── <Name>/                 one folder per test harness (see testing.md)
+├── linux/                      native Linux version, if any (LAYOUT-15)
 ├── external/
 │   ├── winui-app-kit/          submodule
 │   └── promo/                  submodule
@@ -214,7 +215,7 @@ A kit has no committed build output (LAYOUT-13) and no consumer-specific paths. 
 ### LAYOUT-7: Submodules live under `external/`
 
 - **Status:** In force
-- **Applies to:** Windows, Web
+- **Applies to:** Windows, Linux, Web
 - **Reference:** `tray-control-for-wsl/.gitmodules`
 - **Why:** One folder name tells people and tools which code is not owned by this repo.
 
@@ -316,3 +317,27 @@ A firmware image (sonarbridge's) is published as a GitHub Release asset, not com
 ### LAYOUT-14: What every repo git-ignores
 
 - **Status:** Retired. Merged into HYG-6 in [repo-hygiene.md](repo-hygiene.md), which owns the `.gitignore` file, the shared block every repo carries, and the order of its parts.
+
+### LAYOUT-15: A native Linux version lives in `linux/`
+
+- **Status:** In force (D-150)
+- **Applies to:** Linux
+- **Reference:** `tray-control-for-servers/linux/`
+- **Why:** The two versions are one product. In one repo a change to shared logic, wording or a data format reaches both, and neither can fall behind unnoticed.
+
+A native Linux version (PLAT-17) sits in `linux/` at the root of the product's repo, not in a repo of its own:
+
+```text
+linux/
+├── AGENTS.md            what differs from the root instructions
+├── pyproject.toml       format and lint settings (STYLE-9)
+├── <app>/               the interface (snake_case Python package)
+├── kit/                 what any Linux app needs, free of the app (KIT-12)
+├── core/                the shared C# built for Linux, where the app has one (PLAT-17)
+├── packaging/           container image, version locks, AppImage steps, licence texts
+└── tests/
+```
+
+- It shares the product's version source and its `v*` tag, so it is not a lane of its own (REL-3). The Linux host of a web product keeps its `linux-v` lane.
+- Catalogs, icon masters and settings formats are shared with the Windows version, not copied.
+- `docs/linux.md` holds what users get on each desktop, the limits, the data locations and every deliberate difference from Windows.

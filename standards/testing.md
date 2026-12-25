@@ -26,7 +26,7 @@ Tests use Node's built-in runner, with `tsx` for TypeScript, and Testing Library
 ### TEST-2: .NET tests are portable console harnesses
 
 - **Status:** In force (D-051)
-- **Applies to:** Windows, and Windows hosts inside Web monorepos
+- **Applies to:** Windows, Linux (its C# core), and Windows hosts inside Web monorepos
 - **Reference:** `little-launcher/tests/AGENTS.md`; `little-launcher/tests/LauncherItemReorder.Tests/README.md`
 - **Why:** A harness with no framework and no Windows-only target runs from WSL and on a Linux runner, so policy code is tested without a Windows machine.
 
@@ -82,6 +82,7 @@ Tests that need a database live behind `test:integration`, so the local `validat
 | Stack | Minimum | Runs in CI |
 | --- | --- | --- |
 | Windows | The localization check (see [locales.md](locales.md)); at least one portable harness for the app's core non-UI policy; `verify:desktop` before finishing a task; a written manual acceptance list for installed-package behaviour | Check, harnesses and compile: yes. Installed-app and pointer tests: never |
+| Linux | Harnesses for the C# core and unit tests for the interface; pictures of every window drawn without a desktop, looked at in both themes and in a long language; the package started on the oldest supported systems; a written list checked on KDE and on GNOME before a release | Tests and packaging: yes. A real desktop: never |
 | Web | Root `test` and `validate`; unit tests for shared contracts and API logic; database tests per TEST-7 | Yes, with a Postgres service |
 | Android | JVM unit tests for protocol and state logic; Gradle lint; `verify:android`; a device or emulator smoke run before a release | Unit tests and lint: yes. Emulator: optional |
 | Apple | Unit tests for the host's non-UI logic; a check of the built app's sandbox, signature, purpose strings and languages; a written TestFlight list (sign-in, notifications, starting at sign-in) | Unit tests and build checks: yes. TestFlight: never |
@@ -100,7 +101,8 @@ Use the lowest rung that can prove the thing:
 | Rung | What runs there |
 | --- | --- |
 | Linux host or the devkit container | Web tests and `validate`; portable .NET harnesses; localization checks; script tests |
-| Builder container | Gradle builds, lint and JVM unit tests for Android |
+| Builder container | Gradle builds, lint and JVM unit tests for Android; everything for a native Linux version except a real desktop |
+| Linux VM (windows-build-tools) | The tray, the popup's place, terminals, theme changes, starting at sign-in, signing out, and restarting into an update, on both KDE and GNOME |
 | Windows (host toolchain or the Windows build VM, through `scripts/windows-build`) | XAML compile (`verify:desktop`), packaging, install of the dev package, guarded native UI suites |
 | Android VM or emulator | UI checks and screenshots that need a running Android system but no real hardware |
 | Mac | Building and running the Mac and iOS apps; the iOS Simulator; a development-signed sandbox build |
@@ -115,7 +117,7 @@ The Windows and Android test VMs run on the Proxmox server, not the workstation,
 ### TEST-10: Native UI tests are guarded and never run by default
 
 - **Status:** In force
-- **Applies to:** Windows; any stack with tests that drive a real desktop or device
+- **Applies to:** Windows, Linux; any stack with tests that drive a real desktop or device
 - **Reference:** `little-launcher/tests-native/LittleLauncher.NativeDrag/README.md`; `repilot/tests-native/Repilot.InputTests/README.md`
 - **Why:** A test that moves the pointer, injects keys or replaces settings can damage the session of whoever is using the machine.
 
@@ -133,7 +135,7 @@ Each kit has its own `test` entry point and its own `ci.yml`. winui-app-kit's mi
 ### TEST-12: A test build leaves the device when its test ends
 
 - **Status:** In force (D-149)
-- **Applies to:** Windows, Android, Apple, and Capacitor apps inside Web monorepos
+- **Applies to:** Windows, Linux, Android, Apple, and Capacitor apps inside Web monorepos
 - **Reference:** DIST-3 in [distribution.md](distribution.md) for a Windows dev copy
 - **Why:** A forgotten test build can pass for a real release, may never update to one, and leaves the next tester unsure what is installed.
 

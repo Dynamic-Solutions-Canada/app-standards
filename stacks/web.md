@@ -48,6 +48,7 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 | BRAND-9: One contact | D-017 |
 | BRAND-10: Identifier and URL registry | D-036 |
 | BRAND-11: A rename keeps old URLs working | - |
+| BRAND-13: Linux app IDs | D-150 |
 
 ## [CI](../standards/ci.md)
 
@@ -114,6 +115,7 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 | --- | --- |
 | DIST-1: Windows apps ship as MSIX built from `<App>MSIX/` | D-005 |
 | DIST-5: What a GitHub Release carries | D-020, D-041, D-042 |
+| DIST-10: Self-updaters outside the stores | D-041 |
 | DIST-12: Web products deploy as one container image | D-079 |
 
 ## [Docs](../standards/docs.md)
@@ -181,6 +183,7 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 | --- | --- |
 | PROMO-5: Every shipped app has a catalog entry | D-014, D-075 |
 | PROMO-8: The page matches its host | D-019, D-075 |
+| PROMO-11: Every Linux version has the page | D-151 |
 
 ## [README](../standards/readme.md)
 
@@ -307,7 +310,6 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 | Rule | Decisions |
 | --- | --- |
 | TEST-1: JavaScript and TypeScript tests use `node --test` | - |
-| TEST-2: .NET tests are portable console harnesses | D-051 |
 | TEST-3: Android tests are JVM unit tests; the emulator is optional | D-052 |
 | TEST-5: A root `test` script that discovers tests | D-050 |
 | TEST-7: Database-backed tests never skip silently | D-049 |

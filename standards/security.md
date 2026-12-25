@@ -29,7 +29,7 @@ No credential, token, or API key is written to `settings.json` or to a log. A Wi
 ### SEC-2: Credentials and app data on Android and other native hosts
 
 - **Status:** In force (D-081)
-- **Applies to:** Android, Apple, Web (Capacitor, Electron and Linux hosts)
+- **Applies to:** Android, Apple, Linux, Web (Capacitor and Electron hosts)
 - **Reference:** `phonelock` manifests (explicit backup setting); `printstream/apps/desktop/electron/src/state-store.ts` (owner-only state files)
 - **Why:** A token copied into a cloud backup or readable by another local account has left the app's control without anyone deciding it should.
 

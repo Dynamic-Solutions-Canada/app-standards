@@ -1126,6 +1126,20 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** TEST-12 is new. DIST-3 keeps the Windows details.
 - **Reversibility:** cheap. **Repos:** all with an installable app.
 
+### D-150 Native Linux versions become a stack
+`platform` `repo-layout` `distribution` `tray` `branding` `shared-kits` `code-style` `testing` `ci`
+- **Decided (2026-12-24):** native Linux versions are covered as their own stack. Little Launcher supplied the working practice and Tray Control for Servers proved it a second time. The maintainer settled: free on GitHub as one AppImage, also where Windows is paid; KDE first, with GNOME's click opening a menu; the shared Linux code stays in the first app's repo until a second one uses it.
+- **Rejected:** writing C# logic again in Python, because every later rule change would be made twice; a C# interface, because it draws its own controls instead of the desktop's; Qt's tray icon, because it does not say where it was clicked; a separate topic file for Linux, because each rule belongs beside its Windows counterpart (as D-142).
+- **Consequence:** LAYOUT-15, PLAT-17, BRAND-13, TRAY-14, DIST-15 and KIT-12 are added; STYLE-9 covers all Python; DIST-10 accepts GitHub's release data as the manifest; existing rules and tables gain Linux; `stacks/linux.md` is generated. LOG-5 now also appears in the Android and Home Assistant indexes, which its wording had kept it out of.
+- **Reversibility:** permanent for a released app ID and AppImage name; costly for the toolkit; cheap for the rest. **Repos:** little-launcher, and any app that adds a native Linux version.
+
+### D-151 Linux versions match their Windows versions
+`ui` `promo`
+- **Decided (2026-12-24):** a Linux version follows its Windows version screen by screen, with solid surfaces instead of acrylic and without outlines on cards and buttons, and every Linux version has the "Our other apps" page.
+- **Rejected:** the desktop toolkit's default look, whose outlines on every control made the app read as a different product.
+- **Consequence:** UI-16 and PROMO-11 are new.
+- **Reversibility:** cheap. **Repos:** little-launcher; persistent for the page.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

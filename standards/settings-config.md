@@ -32,7 +32,7 @@ Related topics: what the Settings page looks like is UI-4 in [ui.md](ui.md); whe
 ### CONF-2: Atomic writes and unreadable files
 
 - **Status:** In force
-- **Applies to:** Windows, Web (Electron and Linux hosts)
+- **Applies to:** Windows, Linux, Web (Electron hosts)
 - **Reference:** winui-app-kit `Settings/JsonSettingsStore.cs`; `displayswitchr/HubDisplaySwitch/Classes/Settings/SettingsManager.cs` (`WasReset`)
 - **Why:** A crash or power loss during a plain file write leaves a truncated settings file, and silently replacing it with defaults loses the user's setup without telling them.
 
@@ -43,7 +43,7 @@ Related topics: what the Settings page looks like is UI-4 in [ui.md](ui.md); whe
 ### CONF-3: Schema version and written defaults
 
 - **Status:** In force (D-077)
-- **Applies to:** Windows, Kit
+- **Applies to:** Windows, Linux, Kit
 - **Reference:** `displayswitchr/HubDisplaySwitch/Classes/Settings/SettingsManager.cs` (`MigrateV1`, the `.v1.bak` copy) as the nearest example of one migration step
 - **Why:** With defaults omitted from the file, a `false` saved for a setting that defaults to `true` loads back as `true`. And without a version, a migration has to guess the file's age from its shape.
 
@@ -65,7 +65,7 @@ The mechanics are the kit's `JsonSettingsStore` and are documented in its README
 ### CONF-4: Reset and export
 
 - **Status:** In force (D-104)
-- **Applies to:** Windows, Web
+- **Applies to:** Windows, Linux, Web
 - **Reference:** `little-launcher/LittleLauncher/Pages/SystemPage.xaml` for export and import
 - **Why:** Without a reset, the support answer is "delete the settings file", which requires the user to find a folder that packaged apps redirect.
 
@@ -76,7 +76,7 @@ The mechanics are the kit's `JsonSettingsStore` and are documented in its README
 ### CONF-5: Credentials are never stored in the settings file
 
 - **Status:** In force
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `little-launcher/LittleLauncher/Services/ProtectedStore.cs` (DPAPI, with the reasoning in its comments)
 - **Why:** Settings files get attached to support requests, synced and exported. A token inside one leaks with it, and that cannot be patched afterwards.
 
@@ -85,7 +85,7 @@ A settings file, a preferences file or a settings export never holds an API key,
 ### CONF-6: Electron and Linux hosts
 
 - **Status:** In force
-- **Applies to:** Web (Electron and Linux hosts)
+- **Applies to:** Linux, Web (Electron hosts)
 - **Reference:** `printstream/apps/desktop/electron/src/state-store.ts` and `app-profile.ts`; `persistent/apps/electron-desktop/src/settings.ts` for validating loaded settings
 - **Why:** Hosts written separately each re-decide where state goes, and only a data folder per build channel keeps a development build from writing into a production profile.
 

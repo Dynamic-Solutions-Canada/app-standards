@@ -17,7 +17,7 @@ There are three README shapes. Pick the one that matches the repo.
 ### README-1: Product README section order
 
 - **Status:** In force (D-034)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `repilot/README.md`, `persistent/README.md`
 - **Why:** Users scan for what it is, where to get it, and what it does, in that order. Developers know to scroll to the end.
 
@@ -36,7 +36,7 @@ Use these exact headings, so the same section can be found in every repo.
 ### README-2: Centred header
 
 - **Status:** In force (D-034, D-132)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `repilot/README.md` lines 1 to 31; `displayswitchr/README.md` for the main image
 
 A centred HTML block with: the app icon (one size, from the repo's asset folder; see [assets.md](assets.md)), `<h1>` with the product name, a one-sentence tagline, the store badges or primary call to action, the main image, and up to three supporting images. The product name (D-012) and tagline must match the store listing (see [store-listings.md](store-listings.md)).
@@ -48,7 +48,7 @@ A centred HTML block with: the app icon (one size, from the repo's asset folder;
 ### README-3: Store badges and download badges
 
 - **Status:** In force (D-134)
-- **Applies to:** Windows, Web, Android, Apple apps with a store listing or a direct download
+- **Applies to:** Windows, Linux, Web, Android, Apple apps with a store listing or a direct download
 - **Reference:** `persistent/README.md` (Play, Microsoft Store, Linux and web app)
 - **Why:** Badges from four sources in four styles make the header look unfinished; one set, at one height, reads as one product.
 

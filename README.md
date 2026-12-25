@@ -6,7 +6,7 @@ Every rule here is in force. This repo defines the rules; it does not track whic
 
 ## Who it applies to
 
-The apps and shared projects listed in [SCOPE.md](SCOPE.md). Each rule names the stacks it applies to: **Windows** (WinUI tray and desktop apps), **Web** (Node monorepos), **Android**, **Apple** (Mac App Store and iOS apps), **HA** (Home Assistant integration), and **Kit** (shared projects such as winui-app-kit, apps-promo, and devkit).
+The apps and shared projects listed in [SCOPE.md](SCOPE.md). Each rule names the stacks it applies to: **Windows** (WinUI tray and desktop apps), **Linux** (native Linux versions of those apps), **Web** (Node monorepos), **Android**, **Apple** (Mac App Store and iOS apps), **HA** (Home Assistant integration), and **Kit** (shared projects such as winui-app-kit, apps-promo, and devkit).
 
 ## How an app uses these standards
 

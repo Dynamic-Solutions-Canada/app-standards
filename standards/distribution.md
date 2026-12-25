@@ -117,12 +117,12 @@ A Play app that has no reason to ship outside Play attaches no APK: its GitHub R
 ### DIST-10: Self-updaters outside the stores
 
 - **Status:** In force (D-041)
-- **Applies to:** Android flavours not on Play; Linux desktop builds; any direct-download build
+- **Applies to:** Android, Linux, Web (Android flavours not on Play; Linux desktop builds; any direct-download build)
 - **Reference:** `persistent/apps/electron-desktop/` (update manifest published with the Release, install only with consent); `phonelock/tools/publish-release.sh` (version file beside the assets)
 - **Why:** Outside a store the app is the only thing that can tell the user about an update, and whatever it fetches becomes a permanent interface.
 
 - A store build has no self-updater. Play and Apple's stores forbid one; on Android it exists only in the non-Play flavour (DIST-7).
-- A direct-download build may update itself. It reads a small version manifest published with the Release, verifies what it downloads (same signer on Android, checksum elsewhere), and installs only with the user's consent.
+- A direct-download build may update itself. It reads a small version manifest published with the Release, or GitHub's own release data (version, file name, size and SHA-256 digest), verifies what it downloads (same signer on Android, checksum elsewhere), and installs only with the user's consent.
 - Every URL and asset name an installed copy fetches is recorded in the identifier registry (BRAND-10 in [branding.md](branding.md)) and treated as permanent: a repo move or an asset rename keeps the old name working.
 
 ### DIST-11: The Home Assistant integration ships through HACS
@@ -172,3 +172,17 @@ Container conventions for development belong to devkit; see `devkit/README.md`.
 - **Why:** App Review questions vague purpose strings, and a person who sees one should learn what will happen. Frameworks add their own: Electron ships "This app needs access to the microphone" in every app.
 
 Every `NS…UsageDescription` in the built app says in plain words what this app does with the permission. Where a framework adds one for something the app never uses, it is replaced with text saying so, not removed, because Apple can require the string when bundled code links the API. A unit test checks the replacements, and the store workflow fails if the built app still has a framework's default text.
+
+### DIST-15: Native Linux versions ship as one AppImage
+
+- **Status:** In force (D-150)
+- **Applies to:** Linux
+- **Reference:** `tray-control-for-servers/linux/packaging/` and `.github/workflows/linux-appimage.yml`
+- **Why:** One file covers every desktop and distribution the family supports, with one thing to build, test and update.
+
+- The AppImage is free and attached to the product's GitHub Release with `SHA256SUMS`, also where the Windows version is paid (DIST-5, D-020). No `.deb`, `.rpm`, Flatpak or Snap is offered.
+- It is built in a pinned Debian 12 container. The packaging step has no network, and the AppImage runtime is locked by checksum.
+- Every bundled library has its licence in the third-party notices, and packaging fails when one is missing (HYG-3).
+- It is started on the oldest supported systems (PLAT-17) before a release.
+- It updates itself under DIST-10. It may look for an update in the background, but downloads and installs only on a click, and keeps the previous file beside the new one.
+- An AppImage has no uninstaller, so `docs/linux.md` lists every file the app leaves behind.

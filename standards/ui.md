@@ -185,7 +185,7 @@ New Android apps use Jetpack Compose. sonarbridge stays on programmatic Views an
 ### UI-13: Empty states
 
 - **Status:** In force
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `printstream/apps/web/src/components/EmptyState.tsx`; `tray-control-for-wsl/WslMonitor/Controls/DistroList.cs`
 - **Why:** An empty list with no explanation looks broken. Grey text in one place and a designed message in the next makes one product look like several.
 
@@ -194,13 +194,14 @@ Any surface that can have nothing to show uses the app's one empty-state compone
 ### UI-14: Accessibility baseline
 
 - **Status:** In force
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `little-launcher/LittleLauncher/` (`AutomationProperties` and high-contrast handling); `printstream/apps/web/` for `aria-*` and `prefers-reduced-motion` use
 - **Why:** These are cheap to do while building a screen and expensive to retrofit, and store reviews increasingly check them.
 
 | Stack | Minimum |
 | --- | --- |
 | Windows | Every icon-only control has an `AutomationProperties.Name`; every action is reachable by keyboard; the window is usable in high contrast and at 200% text scaling |
+| Linux | Every icon-only control has an accessible name; every action is reachable by keyboard |
 | Web | Every icon-only button has an accessible name; dialogs trap and restore focus; motion respects `prefers-reduced-motion`; `eslint-plugin-jsx-a11y` runs in lint |
 | Android | Every icon-only control has a `contentDescription` (or is marked decorative); text uses scalable units |
 
@@ -209,7 +210,7 @@ Each stack gets one lint or check for this in [code-style.md](code-style.md) and
 ### UI-15: First run and change notices
 
 - **Status:** In force
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `little-launcher/LittleLauncher/Classes/Settings/SettingsManager.cs` (`RaiseUpgradeNotices`); `displayswitchr/HubDisplaySwitch/` for telling first run apart from a settings reset
 - **Why:** Windows 11 hides new tray icons, so a resident app that starts silently looks like it did nothing. And a "what changed" notice shown to someone who never saw the old behaviour is noise.
 
@@ -217,3 +218,18 @@ Each stack gets one lint or check for this in [code-style.md](code-style.md) and
 - **Setup before use.** An app that cannot work until configured opens on the page where that is done.
 - **Change notices go only to users who had the previous version.** Fresh installs and new accounts never see them.
 - **Permissions are explained before they are requested.** On Android, each permission is described before its system prompt or settings screen opens (`persistent/apps/web/src/native/permissions/PermissionOnboarding.tsx` is the reference).
+
+### UI-16: A Linux version looks like its Windows version
+
+- **Status:** In force (D-151)
+- **Applies to:** Linux
+- **Reference:** `tray-control-for-servers/linux/tray_control/style.py` and `docs/linux.md`, "How it compares with Windows"
+- **Why:** Someone who uses both should not have to learn the app twice, and "roughly the same" drifts further with every screen.
+
+- **Every screen follows its Windows counterpart:** the same navigation, order, sizes, wording and controls (UI-2 to UI-5). Compare the two side by side, in both themes, before a screen is finished.
+- **Surfaces are solid.** Acrylic and Mica are not imitated.
+- **No outlines on surfaces.** Cards, tiles and buttons stand out by their fill, as on Windows. The light theme may add a very faint edge. Text fields keep their bottom line, keyboard focus stays clearly visible, and what floats, such as a menu, keeps a thin line.
+- **The desktop keeps what is its own:** font, light or dark theme, window frame and file dialogs, and on KDE its colours and accent colour. A change of theme applies while the app runs. Test this on GNOME too: Qt reports its dark theme only after the start and does not change the colours by itself.
+- **Enter never confirms what cannot be undone** (UI-6): Cancel is the default and has the keyboard focus. In a form the focus starts in the first field, and Tab reaches the buttons last.
+- **Icons are the app's own drawings** where Windows takes them from a font that may not be shipped.
+- **Every deliberate difference is listed** in `docs/linux.md`. One that is not listed is a defect.

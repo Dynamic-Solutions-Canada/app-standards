@@ -36,7 +36,7 @@ This rule is about documents, not configuration files. D-035 also allows a root 
 ### DOCS-2: Developer guide
 
 - **Status:** In force (D-035)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `persistent/docs/development.md`; `repilot/docs/development.md` for the right size in a small app
 - **Why:** The README's Developers section links here (README-4), so the target must exist under one name.
 
@@ -96,7 +96,7 @@ Documentation for something shared (the Windows build bridge, devkit, winui-app-
 ### DOCS-8: Privacy policy
 
 - **Status:** In force (D-017)
-- **Applies to:** Windows, Web, Android, Apple
+- **Applies to:** Windows, Linux, Web, Android, Apple
 - **Reference:** `phonelock/PRIVACY.md` for the outline; Persistent's page on its own domain for hosting
 - **Why:** Stores register the policy URL, so it must survive a repo move, and reviewers read it.
 
@@ -109,7 +109,7 @@ This rule owns the privacy policy; LOG-10 in [logging.md](logging.md) was merged
 ### DOCS-9: Data handling statements
 
 - **Status:** In force (D-023, D-025)
-- **Applies to:** Windows, Web, Android, HA
+- **Applies to:** Windows, Linux, Web, Android, HA
 - **Reference:** `phonelock/PRIVACY.md` "The short version"
 - **Why:** Users, store reviewers, and self-hosters each ask what is collected and what is left behind, and the answer must be written where they look.
 

@@ -23,6 +23,7 @@ const stacksDir = join(repoRoot, 'stacks')
 /** The stacks that get an index, with the heading and description used in each file. */
 const STACKS = [
   { key: 'Windows', file: 'windows.md', title: 'Windows apps', blurb: 'WinUI tray and desktop apps, including Windows desktop hosts inside web monorepos.' },
+  { key: 'Linux', file: 'linux.md', title: 'Native Linux apps', blurb: 'Native Linux versions of the Windows apps, in the same repo. The Linux host of a web product is Electron and follows the web index (PLAT-13).' },
   { key: 'Web', file: 'web.md', title: 'Web apps', blurb: 'Node and TypeScript monorepos.' },
   { key: 'Android', file: 'android.md', title: 'Android apps', blurb: 'Native Android apps and Android shells of web products.' },
   { key: 'Apple', file: 'apple.md', title: 'Apple apps', blurb: 'Mac App Store and iOS App Store apps, including the Electron and Capacitor shells of web products.' },

@@ -137,6 +137,7 @@ Native Android apps and Android shells of web products. Every rule below is in f
 
 | Rule | Decisions |
 | --- | --- |
+| LOG-5: Logs on other hosts | - |
 | LOG-6: What must not be logged | - |
 | LOG-8: How a user exports diagnostics | D-023, D-086 |
 | LOG-9: No telemetry and no hosted crash reporting | D-023, D-117, D-119 |

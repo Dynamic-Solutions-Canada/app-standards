@@ -57,7 +57,7 @@ Each stack's pins are reviewed once a quarter and moved together (D-095). A secu
 ### PLAT-2: One .NET SDK pin
 
 - **Status:** In force (D-053)
-- **Applies to:** Windows, Kit (winui-app-kit)
+- **Applies to:** Windows, Linux, Kit (winui-app-kit)
 - **Reference:** `repilot/global.json`
 - **Why:** A second SDK band in the family can predate the runtime fix that PLAT-3 requires.
 
@@ -249,3 +249,22 @@ The skeleton is written down here first and extracted into a shared package only
 - **An iOS app** is built by Xcode, so its workflow selects an Xcode version by number; a runner image holds several and its default changes. App Store Connect sets a minimum SDK for iOS uploads and announces each deadline, so it is treated like Play's `targetSdk` (PLAT-11).
 - The workflow names its runner image by version (`macos-15`), never `macos-latest`.
 
+### PLAT-17: Native Linux versions: toolkit, shared logic and supported systems
+
+- **Status:** In force (D-150)
+- **Applies to:** Linux
+- **Reference:** `tray-control-for-servers/linux/` (interface and C# core); `little-launcher/linux/` (interface alone)
+- **Why:** Logic written a second time in another language has to be changed twice forever, and the copy nobody is looking at is the one that goes wrong.
+
+| Part | Choice |
+| --- | --- |
+| Interface | Python and Qt Widgets (`PySide6-Essentials`). Electron is only for the hosts of web products (PLAT-13) |
+| Logic that already exists in C# | The same source files, compiled for Linux as a separate process that the interface starts |
+| Between the two | One JSON message per line over standard input and output, written down as a contract (DOCS-10) |
+| Oldest systems | Debian 12 and Ubuntu 24.04, x64. The package is built on the oldest of them |
+| Desktops | KDE Plasma first, then GNOME, on Wayland |
+
+- Rules, figures and finished texts come from the C# core. The interface draws what it is sent. Code that both versions need moves out of the Windows app into a part free of Windows APIs, and both use it there.
+- The core ends when its input closes. The interface starts it again when it ends by itself, waiting longer each time.
+- An app with little logic to share, as Little Launcher, may be Python alone. It still shares catalogs and data formats.
+- Python packages are pinned exactly in a requirements file in the packaging folder, where Dependabot sees them; the container image is pinned by digest (PLAT-1, PLAT-10).

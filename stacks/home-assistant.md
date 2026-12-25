@@ -64,7 +64,7 @@ Home Assistant integrations, including ones generated from a parent repo. Every 
 | --- | --- |
 | STYLE-1: One `.editorconfig` at every repo root | D-016 |
 | STYLE-2: Formatting is checked by a tool, not by habit | D-016 |
-| STYLE-9: Python style for the Home Assistant integration | D-084 |
+| STYLE-9: Python style | D-084, D-150 |
 | STYLE-11: Names of repos, projects and packages | D-093 |
 
 ## [Dev scripts](../standards/dev-scripts.md)
@@ -113,6 +113,7 @@ Home Assistant integrations, including ones generated from a parent repo. Every 
 
 | Rule | Decisions |
 | --- | --- |
+| LOG-5: Logs on other hosts | - |
 | LOG-6: What must not be logged | - |
 | LOG-9: No telemetry and no hosted crash reporting | D-023, D-117, D-119 |
 

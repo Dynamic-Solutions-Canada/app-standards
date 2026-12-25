@@ -23,7 +23,7 @@ Nine identities, seven wording catalogs. This table is the single statement of t
 ### LOC-1: The supported set is the nine-locale set
 
 - **Status:** In force
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `persistent/packages/shared/src/locales.ts`
 - **Why:** One set across the family means one translation pass per string, one listing matrix, and a user who changes app keeps their language.
 
@@ -58,7 +58,7 @@ The exemptions, decided in D-010: printstream is exempt until its localization s
 ### LOC-4: Default, fallback and resolution
 
 - **Status:** In force
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `persistent/packages/shared/src/locales.ts` (`resolveLocale`)
 - **Why:** The edge cases (a Traditional Chinese user, a French-speaking Swiss user, a key missing from one catalog) should behave the same in every app.
 
@@ -74,7 +74,7 @@ On Android and with `.resw`, the platform's own resource resolution provides mos
 ### LOC-5: Aliases are a mapping, not duplicated files
 
 - **Status:** In force (D-068)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `persistent/packages/shared/src/locales.ts` (`localeCatalogs`); `phonelock/companion/src/main/res/` for Android
 - **Why:** A duplicated catalog is hundreds of strings to keep in step by hand for no visible difference.
 
@@ -83,7 +83,7 @@ On Android and with `.resw`, the platform's own resource resolution provides mos
 ### LOC-6: Resource mechanism per stack
 
 - **Status:** In force (D-005, D-067)
-- **Applies to:** Windows, Web, Android, HA
+- **Applies to:** Windows, Linux, Web, Android, HA
 - **Reference:** see table
 - **Why:** Each extra mechanism means another checker and no shared tooling. One per stack is the minimum the platforms allow.
 
@@ -92,6 +92,7 @@ On Android and with `.resw`, the platform's own resource resolution provides mos
 | Windows | JSON catalogs embedded as resources, read through winui-app-kit's `UiText` and `SupportedLanguages`. See the kit README for usage. | `tray-control-for-wsl/WslMonitor/Classes/AppLanguages.cs` |
 | Windows, accepted second mechanism | `.resw` with `x:Uid`, for an app with no resident UI that does not need live language switching | `repilot/Repilot/Strings/<locale>/Resources.resw` |
 | Windows manifest strings | `.resw`, since the package manifest requires it; generated from the catalogs at package time, not hand-kept | `persistent/apps/desktop/tools/localization-resources` |
+| Linux (native) | The Windows version's catalogs, plus a small set beside them for text only Linux has or that is wrong there, under `linux.` keys or the key it replaces | `tray-control-for-servers/linux/core/Catalogs/` |
 | Web, and native hosts of a web product | One set of JSON catalogs in the shared package, loaded by `i18next` on web and read directly by each native host | `persistent/packages/shared/src/messages/` |
 | Android (native) | `strings.xml` resources, split by area once a file grows past a screenful | `phonelock/companion/src/main/res/values/` |
 | HA | Home Assistant's `strings.json` with `translations/en.json` generated from it, not hand-kept as a pair | `printstream/integrations/home-assistant/custom_components/printstream/` |
@@ -103,7 +104,7 @@ No user-facing string is a literal in code or markup in a localized app. Symbols
 ### LOC-7: Key style and placeholder syntax
 
 - **Status:** In force (D-067, D-099)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `tray-control-for-wsl/WslMonitor/Localization/Catalogs/en-US.json`
 - **Why:** A dotted key survives a wording fix; an English sentence used as the key changes in every catalog each time the English is corrected. Named placeholders let a translator reorder a sentence.
 
@@ -125,7 +126,7 @@ Shared labels that every app shows (D-072: Settings, About and tray wording such
 ### LOC-8: Catalog location and file names
 
 - **Status:** In force (D-067)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `displayswitchr/HubDisplaySwitch/Localization/Catalogs/`
 - **Why:** The folder is where every agent and translator looks first; a different name in each app costs a search each time.
 
@@ -133,6 +134,7 @@ Shared labels that every app shows (D-072: Settings, About and tray wording such
 | --- | --- | --- |
 | Windows (kit catalogs) | `<App>/Localization/Catalogs/` | `<identity>.json`, full identity (`fr-FR.json`) |
 | Windows with a shared non-Windows client | `Shared/Localization/` at the repo root | `<identity>/<area>.json` or `<identity>.json` |
+| Linux additions | `linux/core/Catalogs/` | `<identity>.json` |
 | Web | `packages/shared/src/messages/` | `<identity>.json` |
 | Android | `res/values/` (English) and `res/values-<qualifier>/` | the platform's qualifiers: `values-es`, `values-fr`, `values-de`, `values-pt`, `values-ja`, `values-b+zh+Hans` |
 
@@ -141,7 +143,7 @@ Seven files or folders, one per wording catalog; none for the two aliases (LOC-5
 ### LOC-9: A catalog check runs in the normal validate step
 
 - **Status:** In force (D-067)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `winui-app-kit/scripts/check-localization.py` (the one script every WinUI app runs); `phonelock/android/companion/build.gradle.kts` `lint` block (Android)
 - **Why:** A missing key is invisible in English testing and shows as English text, or a raw key, to exactly the users the translation was for.
 
@@ -182,7 +184,7 @@ The locale set of the interface, the package declaration, the store listing and 
 ### LOC-12: Translations are marked as unreviewed until a native speaker reviews them
 
 - **Status:** In force (D-100)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `persistent/docs/localization.md`
 - **Why:** Catalogs start AI-drafted. Recording that honestly tells a future reviewer what has and has not been checked, and stops a draft being mistaken for approved copy.
 
@@ -191,7 +193,7 @@ Every localized app states in writing which catalogs are AI-drafted and which ha
 ### LOC-13: Text that stays English is listed, not accidental
 
 - **Status:** In force (D-101)
-- **Applies to:** Windows, Web, Android, Kit
+- **Applies to:** Windows, Linux, Web, Android, Kit
 - **Reference:** `persistent/docs/localization.md` (states what stays English and why)
 - **Why:** An untranslated screen in a localized app looks like a bug unless it is a stated choice, and a translation table copied into each host is a shape that should be extracted.
 
@@ -202,7 +204,7 @@ Every localized app states in writing which catalogs are AI-drafted and which ha
 ### LOC-14: German addresses the user as "du"
 
 - **Status:** In force (D-124)
-- **Applies to:** Windows, Web, Android, Kit
+- **Applies to:** Windows, Linux, Web, Android, Kit
 - **Why:** One product family should speak to a German user one way; a mix of "du" and "Sie" across apps, or within one, reads as careless.
 
 German interface text, listing text, hero text and release notes use informal "du" and its forms, including imperatives ("Wähle eine Aktion", not "Wählen Sie eine Aktion"). Product names and quoted Windows terms stay as Windows writes them.
@@ -210,7 +212,7 @@ German interface text, listing text, hero text and release notes use informal "d
 ### LOC-15: Shared terms are the same in every app
 
 - **Status:** In force (D-129)
-- **Applies to:** Windows, Web, Android, Kit
+- **Applies to:** Windows, Linux, Web, Android, Kit
 - **Why:** A user who runs two of the family's apps should not see two words for the same thing. Without a shared list, the same English term ends up translated differently between apps, and within an app that has no glossary.
 
 Each app keeps a glossary (usually `docs/localization.md`) and these family-wide terms win over any per-app choice:

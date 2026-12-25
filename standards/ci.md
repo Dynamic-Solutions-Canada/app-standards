@@ -11,6 +11,7 @@ The files every repo of a stack carries. Rules below define each column.
 | Stack | `ci.yml` (push to `main`, pull requests) | `codeql.yml` | Release workflows | Also |
 | --- | --- | --- | --- | --- |
 | Windows | Linux job: localization check and every portable test harness. Windows job: compile for x64 and ARM64 (CI-3) | `csharp` and `actions`, buildless, on `ubuntu-latest` | `build-msix.yml` and `store-publish.yml` on `v*` tags, both gated (CI-4) | `dependabot.yml` (nuget, github-actions); credential-expiry reminder |
+| Linux | The interface's checks and tests with the repo's other harnesses; the AppImage is packaged when something it is made from changed | adds `python` to the repo's languages | the product's `build-msix.yml` calls a reusable `linux-appimage.yml` and attaches its output | `dependabot.yml` gains pip and docker |
 | Web | `npm ci`, Postgres service where the app uses one, build, `validate`, integration tests | `javascript-typescript` | Deploy stays a local script; any publishing workflow is gated | `dependabot.yml` (npm grouped, github-actions) |
 | Android | Gradle lint and JVM unit tests, plus `node --test` for repo scripts | optional (`java-kotlin`) | `release.yml` on `v*` tags calling a reusable `play-publish.yml`, gated | `play-check.yml`; `dependabot.yml` (gradle, github-actions) |
 | Apple | Unit tests for the host's logic; they run in the repo's normal gate | With the host's language | `mac-app-store.yml` or `ios-app-store.yml`, dispatched by hand, building by default and uploading on request, gated (CI-4) | The credential-expiry reminder covers the certificates |
@@ -103,11 +104,11 @@ Runner images move too: `ubuntu-latest` moved to Ubuntu 26 from 2026-10-19. A jo
 ### CI-8: CodeQL
 
 - **Status:** In force
-- **Applies to:** Windows, Web; optional for Android and Kit
+- **Applies to:** Windows, Linux, Web; optional for Android and Kit
 - **Reference:** `immich-drive/.github/workflows/codeql.yml` (buildless on the cheaper runner)
 - **Why:** It reviews the workflows themselves as well as the code.
 
-`codeql.yml` runs on push to `main`, on pull requests, and weekly. C# repos scan `csharp` and `actions` in buildless mode on `ubuntu-latest`; web repos scan JavaScript and TypeScript. The trigger branch must be the repo's actual default branch.
+`codeql.yml` runs on push to `main`, on pull requests, and weekly. C# repos scan `csharp` and `actions` in buildless mode on `ubuntu-latest`; web repos scan JavaScript and TypeScript; a native Linux version adds `python`. The trigger branch must be the repo's actual default branch.
 
 A repo that consumes kits as submodules checks them out so calls resolve, but scans only its own code (`paths-ignore: [external/**]` in the CodeQL config); each kit is scanned in its own repo.
 

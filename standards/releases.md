@@ -36,7 +36,7 @@ Copy the named part of each reference.
 ### REL-2: The bump is one commit that carries the notes
 
 - **Status:** In force (D-097)
-- **Applies to:** Apple, Windows, Web, Kit; Android has no file to bump
+- **Applies to:** Apple, Windows, Linux, Web, Kit; Android has no file to bump
 - **Reference:** `printstream/.agents/skills/release/SKILL.md` (notes approved before version files change)
 - **Why:** One commit that holds both the version and its notes makes the tag self-describing and lets CI check the pair.
 
@@ -50,6 +50,7 @@ The notes for the version are written and approved first (REL-6). Then the versi
 - **Why:** One rule lets a reader tell what a tag released without knowing the repo's history.
 
 - `vX.Y.Z` is the product's primary deliverable.
+- A native Linux version is part of the primary deliverable: same version, same `v*` tag, same Release (LAYOUT-15).
 - Every other deliverable in the same repo is a lane, tagged `<lane>-vX.Y.Z` (`desktop-v1.2.3`, `android-v1.2.3`, `linux-v1.2.3`, `mac-v1.2.3`, `ios-v1.2.3`). The `v` is always present.
 - Tags a person or release script pushes are annotated, always, and sit on the default branch. A tag a workflow creates through the Releases API (a CI-built lane such as printstream's desktop or server packages) may be lightweight.
 - Tags produced by automation for content-addressed builds (printstream's server packages) are outside this rule, as D-060 notes.
@@ -187,6 +188,7 @@ Additions per stack:
 | --- | --- |
 | Windows | Version in `Directory.Build.props`. CI builds x64 and ARM64 and prepares the Store upload; the Store "What's new" text is the notes file. Assets follow [distribution.md](distribution.md). Before the bump commit: apps-promo pinned to its newest tag in the same major (PROMO-3). Post-release: promo catalog, website page, and winui-app-kit bumps when kit code changed |
 | Web | Version in the root `package.json`, mirrored to workspaces and checked. Deploy staging, then production, with the deploy script; tag the deployed commit (REL-4). Companion apps follow the Windows or Android list on their own lane tag. Post-release: exports and mirrors |
+| Linux | Ships with its Windows version, from the same tag. Before the bump commit: the package started on the oldest supported systems, and the desktop list of TEST-8 checked on KDE and GNOME. CI attaches the AppImage and `SHA256SUMS` |
 | Android | No file to bump for new apps; the tag is the version (REL-1). CI runs unit tests, builds the bundle, uploads to Play with the notes for each listing locale (REL-6; text over the store's limit fails the run), then attaches the Play-signed APK. Post-release: track status check, website and promo |
 | Apple | Bump the host's version and merge. The tag comes last instead of fourth: run the store workflow in upload mode from that commit, wait for Apple to process the build, test it from TestFlight on a real device, attach it to the version, submit (REL-7), then tag the submitted commit. The store's "What's New" is the notes file; a first version has none. Post-release: turn off reviewer access (SEC-14), website and promo |
 | HA | Bump `manifest.json` in the parent. Run the parent's tests, then the export. Pushing the export creates the tag and Release (REL-10) |

@@ -63,7 +63,7 @@ A move is planned against the registry (BRAND-10) and follows BRAND-11.
 ### BRAND-5: Links in shipped apps name the current owner
 
 - **Status:** In force
-- **Applies to:** Windows, Web, Android, HA, Kit
+- **Applies to:** Windows, Linux, Web, Android, HA, Kit
 - **Reference:** `little-launcher/LittleLauncher/Services/UpdateService.cs` (owner and repo as two constants)
 - **Why:** An installed app keeps the URL it shipped with, so a stale owner string turns a GitHub redirect into a dependency.
 
@@ -92,7 +92,7 @@ A new Android app uses `ca.dynamicsolutions.<app>`, or the reversed product doma
 ### BRAND-8: About block and support links
 
 - **Status:** In force (D-086)
-- **Applies to:** Windows, Web, Android
+- **Applies to:** Windows, Linux, Web, Android
 - **Reference:** `persistent/apps/desktop/Persistent.Desktop/Pages/AboutPage.xaml`; `printstream/apps/web/src/components/HelpFeedbackDialog.tsx` for a web product
 - **Why:** With no telemetry (D-023), a user who can find the logs and a place to send them is the only diagnostic channel there is.
 
@@ -120,6 +120,7 @@ Labels use the same wording in every app, on every stack. The wording is winui-a
 Where each stack shows them:
 
 - **Windows:** winui-app-kit's shared About page (UI-5 in [ui.md](ui.md)).
+- **Linux:** a page with the Windows cards in the same order.
 - **Android:** an "About" screen reached from the last row of Settings, with the same sections in the same order as Material list items (product name and version as the header, then Updates, Links, Diagnostics where the user can share logs). Play-distributed builds omit "Check for updates" when Play handles updates.
 - **Web:** an "About" dialog or page reached from the main menu, with the same sections in the same order, plus a privacy link in the footer. "Check for updates" becomes the app's own update notice where it is a PWA, and is omitted otherwise.
 
@@ -150,6 +151,7 @@ Visibility is the target set in D-004. Store identities must be confirmed agains
 | DisplaySwitchr (renamed from Hub Display Switch 2026-11-23, D-121; written as two words in 1.1.0) | DisplaySwitchr | `Dynamic-Solutions-Canada/displayswitchr` (was `hub-display-switch`, then `display-switchr`, both renamed 2026-11-23; GitHub redirects the old names) | Public | Store ID `9P1S2QJFXZFW`, package identity `DynamicSolutionsCA.HubDisplaySwitch`, publisher `CN=B55B96A5-F10C-49D3-8D0B-7260EDBE7625`, package family `DynamicSolutionsCA.HubDisplaySwitch_3y7xdm7hdtb94` (reserved 2026-11-16; the dev build keeps `TechnicallyReal.HubDisplaySwitch`, DIST-3); tray GUID `5b0f1c7e-3c1a-4e8e-9a35-6f1d2a7c4b11`; host window "Hub Display Switch Host"; single-instance mutex `HubDisplaySwitch`; startup task `HubDisplaySwitchStartup` | Privacy policy `/privacy/displayswitchr` (old `/privacy/hub-display-switch` redirects); promo catalog |
 | Tray Control for WSL (renamed from WSL Monitor 2026-11-20, D-118, then from WSL Status 2026-11-23, D-122) | Tray Control for WSL | `Dynamic-Solutions-Canada/tray-control-for-wsl` (was `wsl-status`, renamed 2026-11-23; GitHub redirects the old name) | Public | Store ID `9MTQWTX87B8J` (Store name "Tray Control for WSL" reserved 2026-11-23; "WSL Monitor" and "WSL Status" were rejected under policy 10.1.1.1), package identity `DynamicSolutionsCA.WSLMonitor`, publisher `CN=B55B96A5-F10C-49D3-8D0B-7260EDBE7625`, package family `DynamicSolutionsCA.WSLMonitor_3y7xdm7hdtb94` (reserved 2026-11-16; the dev build keeps `TechnicallyReal.WslMonitor`, DIST-3); tray GUID `d3b6a0f2-6c4e-4f0b-9a7e-2f51c8e4a913`; host window "WSL Monitor Host"; single-instance mutex `WslMonitor`; startup task `WslMonitorStartup` | Privacy policy `/privacy/tray-control-for-wsl` (old `/privacy/wsl-status` redirects); promo catalog |
 | ChatMixr | ChatMixr | `Dynamic-Solutions-Canada/chatmixr` | Public | Store ID `9N3F55DFWLQP` (first published 2026-11-22), package identity `DynamicSolutionsCA.ChatMixr`, publisher `CN=B55B96A5-F10C-49D3-8D0B-7260EDBE7625`; tray GUID `aaa7cb25-cd98-4752-a141-a38f3a23df04`; host window "ChatMixr Host"; single-instance mutex `ChatMixr`; startup task `ChatMixrStartup` | Privacy policy `/privacy/chatmixr` (D-017); promo catalog |
+| Tray Control for Servers | Tray Control for Servers | `Dynamic-Solutions-Canada/tray-control-for-servers` | Public | Store ID `9NCH8BGX7TRD`, package identity `DynamicSolutionsCA.TrayControlforServers` (small "for", as assigned), publisher `CN=B55B96A5-F10C-49D3-8D0B-7260EDBE7625`; tray GUID `5b450fbb-a6ed-49ef-9d3b-8f67f7ebc80d`; host window "Tray Control for Servers Host"; single-instance mutex and data folder `TrayControlForServers`; startup task `TrayControlForServersStartup`; Linux app ID `ca.dynamicsolutions.traycontrolforservers` (not released yet) | Privacy policy `/privacy/tray-control-for-servers`; Release check on the repo, fetching `TrayControlForServers-<version>-linux-x64.AppImage` by name on Linux; About source link; promo catalog |
 | Little Launcher | Little Launcher | `Dynamic-Solutions-Canada/little-launcher` | Public | Store identity `27766TechnicallyReal.LittleLauncher`; Linux desktop app ID `io.github.RyanEwen.LittleLauncher` (and `.Web`), which keys menu and autostart entries, the KWin helper's window matching and the OneDrive wallet entry, so it is kept | Release check on the repo; About source link; promo catalog |
 | Repilot | Repilot | `Dynamic-Solutions-Canada/repilot` | Public | Store identity `27766TechnicallyReal.CopilotKeyRemapper`, an old product name kept permanently | Release check and About link (older installed copies query the previous owner, which GitHub redirects); promo catalog |
 | ImmichDrive | ImmichDrive (D-012) | `Dynamic-Solutions-Canada/immich-drive` | Public | Store identity `27766TechnicallyReal.ImmichDrive`; tray GUID `48633E3A-477E-41D2-8596-F1851C4D2045`; host window "ImmichDrive Host"; single-instance mutex `ImmichDrive.Instance`; startup task `ImmichDriveAutoStart` | Release check and About link on `Dynamic-Solutions-Canada/immich-drive`; promo catalog |
@@ -206,3 +208,12 @@ Release assets that an updater fetches by file name are covered the same way; se
 - The App Store name is unique across the store, so it may need a descriptive suffix ("Persistent: Reminders That Nag"). The name under the app's icon stays the product name (BRAND-1).
 - The apps are published from the maintainer's individual Apple developer account, so the store shows that account holder's name as the seller. The copyright line follows BRAND-3.
 - The bundle ID and the App Store's numeric app ID are permanent and are recorded in the registry (BRAND-10).
+
+### BRAND-13: Linux app IDs
+
+- **Status:** In force (D-150)
+- **Applies to:** Linux, Web (its Linux host)
+- **Reference:** `tray-control-for-servers/linux/tray_control/`
+- **Why:** The ID names the menu entry, the login entry, the data folder and the window class, so changing it leaves the old ones behind on every computer.
+
+A new Linux app uses `ca.dynamicsolutions.<app>`, or the reversed product domain when the product has its own, as BRAND-7 sets for Android. `<app>` is the product name in lower case without separators. Published IDs are permanent, keep their old form (Little Launcher's and Persistent's do), and are recorded in the registry (BRAND-10) together with the AppImage name that installed copies look for.

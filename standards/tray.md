@@ -1,6 +1,6 @@
 # Tray
 
-How a resident Windows app lives in the notification area: its icon, clicks, menu, flyout, host window, and how it starts and exits. TRAY-13 covers the menu bar on macOS.
+How a resident Windows app lives in the notification area: its icon, clicks, menu, flyout, host window, and how it starts and exits. TRAY-13 covers the menu bar on macOS and TRAY-14 the Linux desktops.
 
 These rules apply to resident WinUI apps. repilot is deliberately not resident (its key press is handled by a separate short-lived process), so it has no tray icon and only TRAY-9 applies to it. Android's nearest equivalent, the foreground-service notification, is not covered here.
 
@@ -201,3 +201,23 @@ The block 6720 to 6729 sits inside 6717 to 6766, which IANA listed as unassigned
 | Standard shortcuts | An application menu exists although it is never shown, because Cmd+C, Cmd+V and Cmd+Q work only through it |
 | Starting at sign-in | The system's own login item. It is off until the user turns it on, as App Review requires. The switch shows the state read from macOS, never a stored copy (the D-073 principle) |
 | Icon states | The menu bar may also show short text, for example the title of a ringing reminder, when the state matters more than the space |
+
+### TRAY-14: The tray on Linux
+
+- **Status:** In force (D-150)
+- **Applies to:** Linux
+- **Reference:** `tray-control-for-servers/linux/kit/linux_app_kit/` (`tray.py`, `tray_absence.py`, `kwin.py`, `autostart.py`, `single_instance.py`)
+- **Why:** Each desktop allows something different, and some have no tray at all. An app that assumes one of them is unreachable on another.
+
+| Concern | On Linux |
+| --- | --- |
+| Icon | The desktop's StatusNotifierItem protocol, spoken directly. Qt's own tray icon does not say where it was clicked |
+| Click | KDE: opens or closes the popup, as TRAY-4. GNOME opens the menu instead, so the first menu item does what a click does elsewhere |
+| Menu | The order of TRAY-5, and enough to do everything a click can |
+| Popup beside the icon | KDE only, through a small KWin script. It is off until the user turns it on, and loaded only while the app runs. Elsewhere the popup is an ordinary window |
+| No tray | The main window opens once, about 10 seconds after the start, and says why. A panel may only be starting until then |
+| Closing a window, one copy | As TRAY-8 and TRAY-9 |
+| Starting at sign-in | An XDG autostart entry, on by default as on Windows. The switch shows the entry's real state, and the app never turns back on what the user turned off in the desktop's settings (the D-073 principle) |
+| Menu and autostart entries | Point at the AppImage file, never at its temporary mount |
+| Signing out | The app ends quietly when its files or the desktop's bus disappear. An AppImage's mount can go first, and otherwise every sign-out leaves a crash report |
+| Starting other programs | Without the AppImage's own environment, which breaks them |

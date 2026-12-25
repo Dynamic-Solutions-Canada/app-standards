@@ -156,7 +156,7 @@ Native Android apps and Android shells of web products. Every rule below is in f
 
 | Rule | Decisions |
 | --- | --- |
-| PROMO-5: Every shipped app has a catalog entry | D-014, D-075 |
+| PROMO-5: Every shipped app has a catalog entry | D-014, D-075, D-152 |
 | PROMO-9: No promo surface on Android | D-075 |
 
 ## [README](../standards/readme.md)

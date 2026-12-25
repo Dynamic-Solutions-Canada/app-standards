@@ -147,7 +147,7 @@ Native Linux versions of the Windows apps, in the same repo. The Linux host of a
 | Rule | Decisions |
 | --- | --- |
 | PROMO-3: Pin policy | D-005, D-130 |
-| PROMO-5: Every shipped app has a catalog entry | D-014, D-075 |
+| PROMO-5: Every shipped app has a catalog entry | D-014, D-075, D-152 |
 | PROMO-6: The manifest URL is a permanent identifier | - |
 | PROMO-8: The page matches its host | D-019, D-075 |
 | PROMO-11: Every Linux version has the page | D-151 |

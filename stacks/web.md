@@ -181,7 +181,7 @@ Node and TypeScript monorepos. Every rule below is in force for this stack. Gene
 
 | Rule | Decisions |
 | --- | --- |
-| PROMO-5: Every shipped app has a catalog entry | D-014, D-075 |
+| PROMO-5: Every shipped app has a catalog entry | D-014, D-075, D-152 |
 | PROMO-8: The page matches its host | D-019, D-075 |
 | PROMO-11: Every Linux version has the page | D-151 |
 

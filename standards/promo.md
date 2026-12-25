@@ -63,13 +63,15 @@ The page is a footer item of the settings window's `NavigationView`, directly ab
 
 ### PROMO-5: Every shipped app has a catalog entry
 
-- **Status:** In force (D-014, D-075)
+- **Status:** In force (D-014, D-075, D-152)
 - **Applies to:** Windows, Linux, Web, Android (as catalog entries), Kit
 - **Reference:** `ids.json` and `Assets/PromotedApps/apps.json` in apps-promo
 - **Why:** An app missing from the catalog is not promoted by any of its siblings, and nobody notices because the page still looks full.
 
 - Every app with a public listing (Microsoft Store, Google Play, or a public product site) has an entry, added when the listing goes live. Internal or client-specific apps are not listed.
-- An entry has a stable `appId` that never changes when a product is renamed, one link per platform the product ships on, and appears exactly once in `appOrder`, which is alphabetical by display name, ignoring case. A renamed product keeps its `appId` (DisplaySwitchr is still `hub-display-switch`).
+- An entry has a stable `appId` that never changes when a product is renamed, and appears exactly once in `appOrder`, which is alphabetical by display name, ignoring case. A renamed product keeps its `appId` (DisplaySwitchr is still `hub-display-switch`).
+- An entry opens the product's page on `https://www.dynamic-solutions.ca/`, never a store: `destination` and its one link are both that page, so the page exists before the entry does. The page offers every store and download the product has. The link is listed under the platform the product is mainly for (D-152).
+- **`links` never gets a new platform name.** Installed web apps refuse the whole catalog when they meet a platform they do not know.
 - The display name is the product's canonical name (D-012, see [branding.md](branding.md)).
 - Icons are 256 px, supplied through `iconUrl`, not the Store's 50 px logo (D-070, see [assets.md](assets.md)).
 - Adding or updating the entry and running `scripts/refresh-catalog.ps1` is a step of every release (D-063, see [releases.md](releases.md)), followed by an apps-promo patch tag (PROMO-3, D-130).
@@ -134,6 +136,5 @@ The native Android apps do not show sibling apps. They still appear in the catal
 
 - A native Linux version shows "Our other apps" where Windows has it, directly above About (PROMO-4), with the same apps in the same order.
 - The catalog comes from the one submodule already in the repo and is packaged with the app. The page fetches the public manifest when it opens, not before (PROMO-6), and shows the last copy when that fails.
-- A button opens what is useful on Linux: the app's Linux link where the catalog has one, then its website, then its Microsoft Store page.
-- **`links` never gets a "Linux" platform.** Installed web apps refuse the whole catalog when they meet a platform they do not know. A Linux link needs a field of its own, which older readers ignore.
+- A button opens the app's product page, which offers its Linux download where it has one (PROMO-5).
 - The Linux host of a web product shows the page its web app has (PROMO-8).

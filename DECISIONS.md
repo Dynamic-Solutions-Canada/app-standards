@@ -1140,6 +1140,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** UI-16 and PROMO-11 are new.
 - **Reversibility:** cheap. **Repos:** little-launcher; persistent for the page.
 
+### D-152 Promoted apps open their page on the company site
+`promo`
+- **Decided (2026-12-24):** every entry in the "Our other apps" catalog opens the app's page on dynamic-solutions.ca instead of a store. One address then works on every platform, Linux included, and the page decides which downloads to offer.
+- **Rejected:** a separate Linux link per app, which each reader would have to learn; and keeping the direct Store link on Windows, which saves a click there but leaves two kinds of link to maintain.
+- **Consequence:** PROMO-5 and PROMO-11 change. An app needs a product page before it can be listed. Installed apps follow at once, because they fetch the live catalog.
+- **Reversibility:** cheap. **Repos:** apps-promo.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

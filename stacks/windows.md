@@ -170,7 +170,7 @@ WinUI tray and desktop apps, including Windows desktop hosts inside web monorepo
 | PROMO-2: Submodule path and canonical URL | - |
 | PROMO-3: Pin policy | D-005, D-130 |
 | PROMO-4: Placement in navigation | - |
-| PROMO-5: Every shipped app has a catalog entry | D-014, D-075 |
+| PROMO-5: Every shipped app has a catalog entry | D-014, D-075, D-152 |
 | PROMO-6: The manifest URL is a permanent identifier | - |
 | PROMO-7: Localization goes through the page's own hook | D-101 |
 | PROMO-8: The page matches its host | D-019, D-075 |

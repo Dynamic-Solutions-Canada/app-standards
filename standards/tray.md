@@ -214,7 +214,7 @@ The block 6720 to 6729 sits inside 6717 to 6766, which IANA listed as unassigned
 | Icon | The desktop's StatusNotifierItem protocol, spoken directly. Qt's own tray icon does not say where it was clicked |
 | Click | KDE: opens or closes the popup, as TRAY-4. GNOME opens the menu instead, so the first menu item does what a click does elsewhere |
 | Menu | The order of TRAY-5, and enough to do everything a click can |
-| Popup beside the icon | KDE only, through a small KWin script. It is off until the user turns it on, and loaded only while the app runs. Elsewhere the popup is an ordinary window |
+| Popup beside the icon | KDE only, through a small KWin script. It is on by default, loaded only while the app runs, and a switch in Settings turns it off. Elsewhere the popup is an ordinary window |
 | No tray | The main window opens once, about 10 seconds after the start, and says why. A panel may only be starting until then |
 | Closing a window, one copy | As TRAY-8 and TRAY-9 |
 | Starting at sign-in | An XDG autostart entry, on by default as on Windows. The switch shows the entry's real state, and the app never turns back on what the user turned off in the desktop's settings (the D-073 principle) |

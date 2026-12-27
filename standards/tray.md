@@ -137,9 +137,16 @@ Mechanics, all provided by the kit's `StartupRegistration`:
 - A manifest startup task, enabled by default, launching with `--silent`. The task id is fixed for the life of the product.
 - A Run-key fallback with `--silent` when the app runs unpackaged, and removal of stale Run entries when it runs packaged.
 - The app never re-enables startup that the user disabled in Windows.
-- `RegisterApplicationRestart("--silent")` at startup, so a restart after an update comes back quietly.
 
 State (D-073): the switch shows the live `StartupStatus` read from Windows and is disabled, with the reason, when Windows Settings or a policy decides. Any copy kept in `settings.json` is overwritten with the live state and never competes with it, and "reset settings" leaves the startup task alone (see CONF-4 in [settings-config.md](settings-config.md)).
+
+**Coming back after an update.** Every resident app calls `RegisterApplicationRestart("--silent", 0)` once at every startup, as soon as its hidden host exists. A background Store update can close the running app, and Windows reopens only apps that asked for it; without the call the app stays closed until the next sign-in, and nobody is told (ImmichDrive 0.3.0, closed for 38 hours in December 2026).
+
+- The call is the app's own: the kit declares it (`WinUIAppKit.Interop.NativeMethods`) but does not make it, and `StartupRegistration` does not cover it.
+- It is made at startup, not only when the app starts an update itself, because the Store updates apps on its own.
+- It applies to every resident Windows app, including one with its own hidden host and one not built with WinUI. An app that is not resident (Repilot) does not register.
+- Electron has no API for it, and a helper process cannot make the call for the app: it registers the process that makes it. PrintStream loads a small native add-on (`printstream/apps/desktop/electron/windows/restart-registration.cpp`) and passes its own silent argument, `--tray`.
+- Windows does not restart an app that ran for less than 60 seconds, so a test lets the app run longer before updating over it, then checks that it is back in the tray with no window open.
 
 The switch is labelled "Start with Windows" (D-072) and sits on the Settings page (UI-4 in [ui.md](ui.md)). A non-resident app has no startup switch and no startup setting.
 

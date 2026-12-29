@@ -12,6 +12,7 @@ Projects held to these standards, as approved on 2026-11-15.
 | repilot | Windows (WinUI) |
 | immich-drive | Windows (WinUI) |
 | chatmixr | Windows (WinUI); added 2026-11-22 after its first Store release, so rule counts written before then leave it out |
+| tray-control-for-servers (local folder `tray-control-for-ssh`) | Windows (WinUI) plus a native Linux version; added 2026-12-29 after its first Store release, so rule counts written before then leave it out |
 | persistent | Web monorepo with Windows, Linux, Android and macOS apps; iOS in progress |
 | printstream | Web monorepo |
 | game-is-up | Web monorepo |

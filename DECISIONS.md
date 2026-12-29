@@ -1147,6 +1147,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** PROMO-5 and PROMO-11 change. An app needs a product page before it can be listed. Installed apps follow at once, because they fetch the live catalog.
 - **Reversibility:** cheap. **Repos:** apps-promo.
 
+### D-153 A window reopens the way it was left, maximized included
+`ui` `shared-kits`
+- **Decided (2026-12-25):** an app's main window comes back maximized when it was closed maximized, on Windows and on Linux. The shared kit saved nothing for a maximized window, so it came back at an older, smaller size every time.
+- **Rejected:** always opening at the last normal size, which makes someone who works maximized do it again at every start.
+- **Consequence:** UI-1 and UI-16 say so. winui-app-kit's `WindowPlacement` gains the maximized state, so a Windows app that uses it follows with its next kit update and no code of its own.
+- **Reversibility:** cheap. **Repos:** winui-app-kit, the Windows apps that save a window placement, and the native Linux versions.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).

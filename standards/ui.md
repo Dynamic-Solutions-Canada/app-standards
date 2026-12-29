@@ -20,7 +20,7 @@ Every app with a UI keeps a written guide at `.agents/guides/ui-conventions.md` 
 
 ### UI-1: Settings window shell
 
-- **Status:** In force
+- **Status:** In force (D-153)
 - **Applies to:** Windows
 - **Reference:** `tray-control-for-wsl/WslMonitor/DetailsWindow.xaml` and `.xaml.cs`; `displayswitchr/HubDisplaySwitch/SettingsWindow.xaml` for an app whose window is named `SettingsWindow`
 - **Why:** The main window is the first thing users compare between apps, and a shape shared by copy and paste drifts unless it is written down.
@@ -30,7 +30,7 @@ Every app's main window has:
 - A Mica backdrop with content extended into the title bar, and a transparent `NavigationViewContentBackground` override in `App.xaml`.
 - A 48 px custom title bar holding a 16 px app icon and the caption text.
 - A left-pane `NavigationView` with the back button hidden and the built-in Settings item switched on. The open pane is at least 240 wide and grows to its widest label, up to 320, so translated labels are never clipped (winui-app-kit v2.10.1 does this for every app).
-- One instance of the window per process (`ShowInstance()` or equivalent), with its size and position remembered and ignored when the monitor is gone.
+- One instance of the window per process (`ShowInstance()` or equivalent), that reopens the way the user left it: its size, its position (ignored when the monitor is gone), and whether it was maximized. A maximized window also keeps the size it had before, so Restore goes back to that. A window closed while minimized keeps what was saved before.
 
 The window class is `SettingsWindow`. Window icon, saved placement and bring-to-front come from winui-app-kit (`WindowIcon`, `WindowChrome`, `WindowPlacement`), not from local Win32 code. Navigation and card icons are `FontIcon` glyphs from the system icon font; no icon library is added. The app icon ships as `Resources/<App>.ico` plus a 256 px `<App>.png` for in-app images, because XAML decodes an `.ico` at its 16 px frame; see [assets.md](assets.md).
 
@@ -221,12 +221,13 @@ Each stack gets one lint or check for this in [code-style.md](code-style.md) and
 
 ### UI-16: A Linux version looks like its Windows version
 
-- **Status:** In force (D-151)
+- **Status:** In force (D-151, D-153)
 - **Applies to:** Linux
 - **Reference:** `tray-control-for-servers/linux/tray_control/style.py` and `docs/linux.md`, "How it compares with Windows"
 - **Why:** Someone who uses both should not have to learn the app twice, and "roughly the same" drifts further with every screen.
 
 - **Every screen follows its Windows counterpart:** the same navigation, order, sizes, wording and controls (UI-2 to UI-5). Compare the two side by side, in both themes, before a screen is finished.
+- **The window reopens the way it was left** (UI-1): its size and whether it was maximized. Wayland does not let an app place its window, so the position is left to the desktop.
 - **Surfaces are solid.** Acrylic and Mica are not imitated.
 - **No outlines on surfaces.** Cards, tiles and buttons stand out by their fill, as on Windows. The light theme may add a very faint edge. Text fields keep their bottom line, keyboard focus stays clearly visible, and what floats, such as a menu, keeps a thin line.
 - **The desktop keeps what is its own:** font, light or dark theme, window frame and file dialogs, and on KDE its colours and accent colour. A change of theme applies while the app runs. Test this on GNOME too: Qt reports its dark theme only after the start and does not change the colours by itself.

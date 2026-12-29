@@ -266,4 +266,4 @@ Native Linux versions of the Windows apps, in the same repo. The Linux host of a
 | UI-13: Empty states | - |
 | UI-14: Accessibility baseline | - |
 | UI-15: First run and change notices | - |
-| UI-16: A Linux version looks like its Windows version | D-151 |
+| UI-16: A Linux version looks like its Windows version | D-151, D-153 |

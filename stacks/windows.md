@@ -319,7 +319,7 @@ WinUI tray and desktop apps, including Windows desktop hosts inside web monorepo
 
 | Rule | Decisions |
 | --- | --- |
-| UI-1: Settings window shell | - |
+| UI-1: Settings window shell | D-153 |
 | UI-2: Navigation order and footer | - |
 | UI-3: Page layout and cards | D-019 |
 | UI-4: Settings page | D-072 |

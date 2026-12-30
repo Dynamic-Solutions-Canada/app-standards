@@ -87,7 +87,7 @@ Native Linux versions of the Windows apps, in the same repo. The Linux host of a
 | --- | --- |
 | DIST-5: What a GitHub Release carries | D-020, D-041, D-042 |
 | DIST-10: Self-updaters outside the stores | D-041 |
-| DIST-15: Native Linux versions ship as one AppImage | D-150 |
+| DIST-15: Native Linux versions ship as one AppImage | D-150, D-154 |
 
 ## [Docs](../standards/docs.md)
 

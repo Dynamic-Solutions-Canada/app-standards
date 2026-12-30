@@ -175,7 +175,7 @@ Every `NS…UsageDescription` in the built app says in plain words what this app
 
 ### DIST-15: Native Linux versions ship as one AppImage
 
-- **Status:** In force (D-150)
+- **Status:** In force (D-150, D-154)
 - **Applies to:** Linux
 - **Reference:** `tray-control-for-servers/linux/packaging/` and `.github/workflows/linux-appimage.yml`
 - **Why:** One file covers every desktop and distribution the family supports, with one thing to build, test and update.
@@ -185,4 +185,5 @@ Every `NS…UsageDescription` in the built app says in plain words what this app
 - Every bundled library has its licence in the third-party notices, and packaging fails when one is missing (HYG-3).
 - It is started on the oldest supported systems (PLAT-17) before a release.
 - It updates itself under DIST-10. It may look for an update in the background, but downloads and installs only on a click, and keeps the previous file beside the new one.
+- It works when the user manages it with Gear Lever or AppImageLauncher, which move and rename the file and add a menu entry of their own. So the app never depends on its own file name, updates the file it runs from, and hides its own menu entry (`NoDisplay=true`, without `StartupWMClass`) while another shown entry opens the same file. It hides the entry instead of leaving it out, because a manager's entry may lack `StartupWMClass`, and KDE then ties the window to the entry inside the AppImage's temporary mount. The entry inside the AppImage has `StartupWMClass` set to the app ID, because managers copy it and both desktops then group the window under theirs. `linux_app_kit/registration.py` does this (KIT-12).
 - An AppImage has no uninstaller, so `docs/linux.md` lists every file the app leaves behind.

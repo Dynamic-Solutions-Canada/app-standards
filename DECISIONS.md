@@ -1154,6 +1154,13 @@ These entries were offered as "adopted unless vetoed". None was vetoed, so each 
 - **Consequence:** UI-1 and UI-16 say so. winui-app-kit's `WindowPlacement` gains the maximized state, so a Windows app that uses it follows with its next kit update and no code of its own.
 - **Reversibility:** cheap. **Repos:** winui-app-kit, the Windows apps that save a window placement, and the native Linux versions.
 
+### D-154 Linux apps leave the menu to an AppImage manager
+`distribution`
+- **Decided (2026-12-30):** when Gear Lever or AppImageLauncher already put an app in the menu, the app hides its own entry, so the user sees one. Both entries showed before, because each app adds one so that it is in the menu without such a tool.
+- **Rejected:** never adding an entry, because most users have no manager; leaving the app's own entry out, because KDE then ties the window to the AppImage's temporary mount when the manager's entry lacks `StartupWMClass`, as those made from earlier versions do; relying on the `DESKTOPINTEGRATION` variable, because Gear Lever sets it only when the app is started from its entry; and naming an update source in the AppImage, because two updaters would then compete (DIST-10).
+- **Consequence:** DIST-15 says so. Apps that use `linux_app_kit` follow with its code; Little Launcher has the same check in its own code until it uses the kit. Persistent's AppImage adds no menu entry, so nothing changes there.
+- **Reversibility:** cheap. **Repos:** tray-control-for-servers, little-launcher.
+
 ## Source coverage
 
 Every numbered divergence in the audit reports maps to an entry here or to the audit's defect list (`FIXES.md`, retired by D-144).
